@@ -1,0 +1,676 @@
+{
+  "version": "0.32.2",
+  "sourceSha256": "4297f4908a5d36b84421ff07e69e35903a39ee6da88661d9279bb33b95299850",
+  "cards": [
+    {
+      "id": "A01",
+      "name": "灵感管理",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/A01.png",
+      "rulesHtml": "<p class=\"\">执行时：在空夜放<span class=\"amount\"><span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>×1</span>，可叠加。</p>"
+    },
+    {
+      "id": "A02",
+      "name": "集中创作",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/A02.png",
+      "rulesHtml": "<p class=\"\">执行时：消耗一个夜晚的全部<span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>，每枚换<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>。</p>"
+    },
+    {
+      "id": "A03",
+      "name": "冥思苦想",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/A03.png",
+      "rulesHtml": "<p class=\"\">执行时：在空夜放<span class=\"amount\"><span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>×2</span>，可叠加。</p>"
+    },
+    {
+      "id": "A04",
+      "name": "阅读",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/A04.png",
+      "rulesHtml": "<p class=\"\">执行时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>；在空夜放<span class=\"amount\"><span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>×1</span>，可叠加。</p>"
+    },
+    {
+      "id": "A05",
+      "name": "日常写作",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/A05.png",
+      "rulesHtml": "<p class=\"\">执行时：消耗<span class=\"amount\"><span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>×1</span>；获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>3</span>。</p>"
+    },
+    {
+      "id": "A06",
+      "name": "专栏写作",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/A06.png",
+      "rulesHtml": "<p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥6：额外<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "A07",
+      "name": "灵感搜寻",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/A07.png",
+      "rulesHtml": "<p class=\"\">执行时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>；在空夜放<span class=\"amount\"><span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>×1</span>，可叠加。</p>"
+    },
+    {
+      "id": "A08",
+      "name": "专栏签约",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/A08.png",
+      "rulesHtml": "<p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>3</span>；可消耗任意枚<span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>，每枚换<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥6：额外<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "A09",
+      "name": "流窜艺人",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/A09.png",
+      "rulesHtml": "<p class=\"\">打出时：转入至多<span class=\"amount\"><span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>×3</span>；撤回时移除。</p><p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>；本牌每枚<span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>额外获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥8：额外<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "A10",
+      "name": "灵感采风",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/A10.png",
+      "rulesHtml": "<p class=\"\">执行时：消耗<span class=\"amount\"><span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>×1</span>；<span class=\"amount\"><span class=\"icon\" title=\"观看\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"观看\"><path d=\"M2 16Q16-3 30 16Q16 35 2 16Z\"/><circle cx=\"16\" cy=\"16\" r=\"4\"/></svg></span> <span class=\"amount\"><span class=\"icon\" title=\"一级牌\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"一级牌\"><rect x=\"6\" y=\"3\" width=\"20\" height=\"26\" rx=\"1\"/><path d=\"M16 10v12\"/></svg></span>×2</span></span>，免费取至多1张。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥6：改看3张。</p>"
+    },
+    {
+      "id": "A11",
+      "name": "画画",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/A11.png",
+      "rulesHtml": "<p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>；掷<span class=\"icon\" title=\"六面骰\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"六面骰\"><rect x=\"4\" y=\"4\" width=\"24\" height=\"24\" rx=\"3\"/><circle cx=\"10\" cy=\"10\" r=\"1\" fill=\"currentColor\"/><circle cx=\"22\" cy=\"10\" r=\"1\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"16\" r=\"1\" fill=\"currentColor\"/><circle cx=\"10\" cy=\"22\" r=\"1\" fill=\"currentColor\"/><circle cx=\"22\" cy=\"22\" r=\"1\" fill=\"currentColor\"/></svg></span>：1–3点<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>0</span>，4–6点<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥8：收益骰掷2次取高。</p>"
+    },
+    {
+      "id": "A12",
+      "name": "城市出游",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/A12.png",
+      "rulesHtml": "<p class=\"\">维持时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>5</span>。</p>"
+    },
+    {
+      "id": "A13",
+      "name": "带薪驻留",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/A13.png",
+      "rulesHtml": "<p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>3</span>。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥6：额外<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "A14",
+      "name": "自费出版",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/A14.png",
+      "rulesHtml": "<p class=\"\">打出时：消耗<span class=\"amount\"><span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>×1</span>。</p><p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>3</span>；可额外消耗<span class=\"amount\"><span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>×1</span>，获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>。</p>"
+    },
+    {
+      "id": "A15",
+      "name": "作品发行",
+      "route": "A",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/A15.png",
+      "rulesHtml": "<p class=\"\">执行时：消耗<span class=\"amount\"><span class=\"icon\" title=\"自动指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"自动指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#237c6b\" stroke=\"#237c6b\" stroke-width=\"1.3\"/></svg></span>×1</span>；获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>5</span>。</p>"
+    },
+    {
+      "id": "B01",
+      "name": "学习技术",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/B01.png",
+      "rulesHtml": "<p class=\"\">执行时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "B02",
+      "name": "买课",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/B02.png",
+      "rulesHtml": "<p class=\"\">执行时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "B03",
+      "name": "零散开发",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/B03.png",
+      "rulesHtml": "<p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "B04",
+      "name": "技术交流",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/B04.png",
+      "rulesHtml": "<p class=\"\">执行时：任选<span class=\"icon\" title=\"一级牌\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"一级牌\"><rect x=\"6\" y=\"3\" width=\"20\" height=\"26\" rx=\"1\"/><path d=\"M16 10v12\"/></svg></span>/<span class=\"icon\" title=\"二级牌\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"二级牌\"><rect x=\"6\" y=\"3\" width=\"20\" height=\"26\" rx=\"1\"/><path d=\"M12 10v12m8-12v12\"/></svg></span>牌堆，<span class=\"icon\" title=\"观看\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"观看\"><path d=\"M2 16Q16-3 30 16Q16 35 2 16Z\"/><circle cx=\"16\" cy=\"16\" r=\"4\"/></svg></span>2张，原价买至多1张。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥6：额外<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>；改看4张。</p>"
+    },
+    {
+      "id": "B05",
+      "name": "自动管线",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/B05.png",
+      "rulesHtml": "<p class=\"\">执行时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>；选右邻一张没有<span class=\"icon\" title=\"自动指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"自动指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#237c6b\" stroke=\"#237c6b\" stroke-width=\"1.3\"/></svg></span>的牌，放<span class=\"amount\"><span class=\"icon\" title=\"自动指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"自动指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#237c6b\" stroke=\"#237c6b\" stroke-width=\"1.3\"/></svg></span>×1</span>。</p><p class=\"extra\">可从归档区再次安排。</p>"
+    },
+    {
+      "id": "B06",
+      "name": "数据收集",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/B06.png",
+      "rulesHtml": "<p class=\"\">执行时：选下邻一张有<span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>的牌，本周成功执行时<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>+1</span>。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥6：下邻加成改为<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>+2</span>。</p>"
+    },
+    {
+      "id": "B07",
+      "name": "日志分析",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/B07.png",
+      "rulesHtml": "<p class=\"\">执行时：左邻须有<span class=\"icon\" title=\"自动指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"自动指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#237c6b\" stroke=\"#237c6b\" stroke-width=\"1.3\"/></svg></span>；任选<span class=\"icon\" title=\"一级牌\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"一级牌\"><rect x=\"6\" y=\"3\" width=\"20\" height=\"26\" rx=\"1\"/><path d=\"M16 10v12\"/></svg></span>/<span class=\"icon\" title=\"二级牌\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"二级牌\"><rect x=\"6\" y=\"3\" width=\"20\" height=\"26\" rx=\"1\"/><path d=\"M12 10v12m8-12v12\"/></svg></span>牌堆，<span class=\"icon\" title=\"观看\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"观看\"><path d=\"M2 16Q16-3 30 16Q16 35 2 16Z\"/><circle cx=\"16\" cy=\"16\" r=\"4\"/></svg></span>3张，原价买至多1张。</p>"
+    },
+    {
+      "id": "B08",
+      "name": "兴趣编程",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/B08.png",
+      "rulesHtml": "<p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "B09",
+      "name": "订阅产品",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/B09.png",
+      "rulesHtml": "<p class=\"\">执行时：前2次获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>，之后<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>3</span>；撤回保留进度。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥6：额外<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "B10",
+      "name": "Agent商业化",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/B10.png",
+      "rulesHtml": "<p class=\"condition\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥4才能执行。</p><p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>；日程中每张有<span class=\"icon\" title=\"自动指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"自动指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#237c6b\" stroke=\"#237c6b\" stroke-width=\"1.3\"/></svg></span>的牌额外<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>，至多<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>3</span>。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥8：额外<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "B11",
+      "name": "卖课",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/B11.png",
+      "rulesHtml": "<p class=\"\">执行时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>；每张已归档牌获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "B12",
+      "name": "企业试点",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/B12.png",
+      "rulesHtml": "<p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>3</span>；本牌有<span class=\"icon\" title=\"自动指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"自动指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#237c6b\" stroke=\"#237c6b\" stroke-width=\"1.3\"/></svg></span>：额外<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "B13",
+      "name": "云端托管",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/B13.png",
+      "rulesHtml": "<p class=\"\">打出时：消耗<span class=\"amount\"><span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>×1</span>。</p><p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>2</span>。</p>"
+    },
+    {
+      "id": "B14",
+      "name": "创意原型",
+      "route": "B",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/B14.png",
+      "rulesHtml": "<p class=\"\">执行时：消耗<span class=\"amount\"><span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>×1</span>；获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>3</span>。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥6：抽<span class=\"icon\" title=\"一级牌\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"一级牌\"><rect x=\"6\" y=\"3\" width=\"20\" height=\"26\" rx=\"1\"/><path d=\"M16 10v12\"/></svg></span>×1入手。</p>"
+    },
+    {
+      "id": "C01",
+      "name": "社交",
+      "route": "C",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/C01.png",
+      "rulesHtml": "<p class=\"\">执行时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "C02",
+      "name": "小本生意",
+      "route": "C",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/C02.png",
+      "rulesHtml": "<p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "C03",
+      "name": "炒股",
+      "route": "C",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/C03.png",
+      "rulesHtml": "<p class=\"\">执行时：可按当前汇率买入或卖出至多<span class=\"amount\"><span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>×2</span>。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥6：额外<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "C04",
+      "name": "中本生意",
+      "route": "C",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/C04.png",
+      "rulesHtml": "<p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>2</span>；掷<span class=\"icon\" title=\"六面骰\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"六面骰\"><rect x=\"4\" y=\"4\" width=\"24\" height=\"24\" rx=\"3\"/><circle cx=\"10\" cy=\"10\" r=\"1\" fill=\"currentColor\"/><circle cx=\"22\" cy=\"10\" r=\"1\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"16\" r=\"1\" fill=\"currentColor\"/><circle cx=\"10\" cy=\"22\" r=\"1\" fill=\"currentColor\"/><circle cx=\"22\" cy=\"22\" r=\"1\" fill=\"currentColor\"/></svg></span>：1–3点<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>0</span>，4–6点<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥6：额外<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "C05",
+      "name": "商业模式学习",
+      "route": "C",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/C05.png",
+      "rulesHtml": "<p class=\"\">执行时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>。</p>"
+    },
+    {
+      "id": "C06",
+      "name": "投资",
+      "route": "C",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/C06.png",
+      "rulesHtml": "<p class=\"\">打出时：装入至多<span class=\"amount\"><span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>×3</span>；不足的按汇率购买。</p><p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>；本牌每枚<span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>额外获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥8：额外<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "C07",
+      "name": "招募伙伴",
+      "route": "C",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/C07.png",
+      "rulesHtml": "<p class=\"\">执行时：选市场中一张其他流派的可归档牌。支付牌价＋全部执行费＋<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>，直接归档，不发完成奖励。</p>"
+    },
+    {
+      "id": "C08",
+      "name": "逢低布局",
+      "route": "C",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/C08.png",
+      "rulesHtml": "<p class=\"\">执行时：可按当前汇率−1（最低1）买入至多<span class=\"amount\"><span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>×2</span>。</p>"
+    },
+    {
+      "id": "C09",
+      "name": "获利了结",
+      "route": "C",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/C09.png",
+      "rulesHtml": "<p class=\"\">执行时：可按当前汇率+1卖出至多<span class=\"amount\"><span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>×2</span>。</p>"
+    },
+    {
+      "id": "C10",
+      "name": "兴趣小店",
+      "route": "C",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/C10.png",
+      "rulesHtml": "<p class=\"\">打出时：装入至多<span class=\"amount\"><span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>×1</span>；不足的按汇率购买。</p><p class=\"\">执行时：本牌每枚<span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "C11",
+      "name": "概念预售",
+      "route": "C",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/C11.png",
+      "rulesHtml": "<p class=\"\">执行时：消耗<span class=\"amount\"><span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>×1</span>；获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>3</span>；可按当前汇率买入至多<span class=\"amount\"><span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>×1</span>；本次所得可立即用于买入。</p>"
+    },
+    {
+      "id": "C12",
+      "name": "自动补货",
+      "route": "C",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/C12.png",
+      "rulesHtml": "<p class=\"\">打出时：装入至多<span class=\"amount\"><span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>×2</span>；不足的按汇率购买。</p><p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>；本牌每枚<span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>额外获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>；本牌有<span class=\"icon\" title=\"自动指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"自动指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#237c6b\" stroke=\"#237c6b\" stroke-width=\"1.3\"/></svg></span>且装满槽位：额外<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "C13",
+      "name": "企业团购",
+      "route": "C",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/C13.png",
+      "rulesHtml": "<p class=\"\">打出时：消耗<span class=\"amount\"><span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>×1</span>。</p><p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>3</span>。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥6：额外<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "W01",
+      "name": "加班",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/W01.png",
+      "rulesHtml": "<p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "W02",
+      "name": "猛烈加班",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/W02.png",
+      "rulesHtml": "<p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>3</span>。</p>"
+    },
+    {
+      "id": "W03",
+      "name": "极其猛烈加班",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/W03.png",
+      "rulesHtml": "<p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>5</span>。</p>"
+    },
+    {
+      "id": "W04",
+      "name": "集中攻坚",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/W04.png",
+      "rulesHtml": "<p class=\"condition\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥2才能执行。</p><p class=\"\">执行时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p><p class=\"extra\">归档时：获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>；获得<span class=\"amount\"><span class=\"icon\" title=\"履职指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"履职指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#fffdf7\" stroke=\"#8a8a7d\" stroke-width=\"1.3\"/></svg></span>×1</span>。</p>"
+    },
+    {
+      "id": "W05",
+      "name": "工作交接",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/W05.png",
+      "rulesHtml": "<p class=\"\">执行时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>；获得<span class=\"amount\"><span class=\"icon\" title=\"履职指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"履职指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#fffdf7\" stroke=\"#8a8a7d\" stroke-width=\"1.3\"/></svg></span>×1</span>。</p>"
+    },
+    {
+      "id": "W06",
+      "name": "例行汇报",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/W06.png",
+      "rulesHtml": "<p class=\"\">执行时：获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>；<span class=\"amount\"><span class=\"icon\" title=\"观看\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"观看\"><path d=\"M2 16Q16-3 30 16Q16 35 2 16Z\"/><circle cx=\"16\" cy=\"16\" r=\"4\"/></svg></span> <span class=\"amount\"><span class=\"icon\" title=\"一级牌\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"一级牌\"><rect x=\"6\" y=\"3\" width=\"20\" height=\"26\" rx=\"1\"/><path d=\"M16 10v12\"/></svg></span>×2</span></span>，原价买至多1张。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≥6：额外<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "W09",
+      "name": "争取双休",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/W09.png",
+      "rulesHtml": "<p class=\"\">执行时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>；本牌放<span class=\"amount\"><span class=\"icon\" title=\"履职指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"履职指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#fffdf7\" stroke=\"#8a8a7d\" stroke-width=\"1.3\"/></svg></span>×1</span>，仅记次数，不可转移。</p><p class=\"extra\">归档时：下周起永久双休，基础<span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>+2。</p>"
+    },
+    {
+      "id": "W10",
+      "name": "下楼遛弯",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/W10.png",
+      "rulesHtml": "<p class=\"\">维持时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>。</p>"
+    },
+    {
+      "id": "W11",
+      "name": "提案汇报",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/W11.png",
+      "rulesHtml": "<p class=\"\">执行时：消耗<span class=\"amount\"><span class=\"icon\" title=\"灵感指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"灵感指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#cf5945\" stroke=\"#cf5945\" stroke-width=\"1.3\"/></svg></span>×1</span>；获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>。</p><p class=\"extra\">归档时：获得<span class=\"amount\"><span class=\"icon\" title=\"履职指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"履职指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#fffdf7\" stroke=\"#8a8a7d\" stroke-width=\"1.3\"/></svg></span>×1</span>。</p>"
+    },
+    {
+      "id": "W12",
+      "name": "垫资推进",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/W12.png",
+      "rulesHtml": "<p class=\"\">打出时：消耗<span class=\"amount\"><span class=\"icon\" title=\"本金指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"本金指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#b87822\" stroke=\"#b87822\" stroke-width=\"1.3\"/></svg></span>×1</span>。</p><p class=\"extra\">归档时：获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>5</span>；获得<span class=\"amount\"><span class=\"icon\" title=\"履职指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"履职指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#fffdf7\" stroke=\"#8a8a7d\" stroke-width=\"1.3\"/></svg></span>×1</span>。</p>"
+    },
+    {
+      "id": "W13",
+      "name": "流程验收",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/W13.png",
+      "rulesHtml": "<p class=\"\">执行时：消耗<span class=\"amount\"><span class=\"icon\" title=\"自动指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"自动指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#237c6b\" stroke=\"#237c6b\" stroke-width=\"1.3\"/></svg></span>×1</span>；获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>；获得<span class=\"amount\"><span class=\"icon\" title=\"履职指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"履职指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#fffdf7\" stroke=\"#8a8a7d\" stroke-width=\"1.3\"/></svg></span>×1</span>。</p>"
+    },
+    {
+      "id": "W14",
+      "name": "向上管理",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/W14.png",
+      "rulesHtml": "<p class=\"\">执行时：支付<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>；掷<span class=\"icon\" title=\"六面骰\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"六面骰\"><rect x=\"4\" y=\"4\" width=\"24\" height=\"24\" rx=\"3\"/><circle cx=\"10\" cy=\"10\" r=\"1\" fill=\"currentColor\"/><circle cx=\"22\" cy=\"10\" r=\"1\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"16\" r=\"1\" fill=\"currentColor\"/><circle cx=\"10\" cy=\"22\" r=\"1\" fill=\"currentColor\"/><circle cx=\"22\" cy=\"22\" r=\"1\" fill=\"currentColor\"/></svg></span>：获得当前工资；4–6点再加<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>。</p>"
+    },
+    {
+      "id": "W15",
+      "name": "砸烂地球",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/W15.png",
+      "rulesHtml": "<p class=\"condition\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≤1才能生效。</p><p class=\"\">锁定后、查岗前：揭示2张事件，选1张替换自己的事件，另1张替换其他所有玩家的事件。汇率不变，弃置本牌。</p>"
+    },
+    {
+      "id": "W16",
+      "name": "暗图大事",
+      "route": "W",
+      "copies": 4,
+      "widthMm": 63,
+      "heightMm": 176,
+      "file": "cards/W16.png",
+      "rulesHtml": "<p class=\"\">打出时：从工资区转入至多<span class=\"amount\"><span class=\"icon\" title=\"履职指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"履职指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#fffdf7\" stroke=\"#8a8a7d\" stroke-width=\"1.3\"/></svg></span>×3</span>；撤回时返还。</p><p class=\"\">执行时：本牌每枚<span class=\"icon\" title=\"履职指示物\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"履职指示物\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#fffdf7\" stroke=\"#8a8a7d\" stroke-width=\"1.3\"/></svg></span>获得<span class=\"amount\"><span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>1</span>。</p>"
+    },
+    {
+      "id": "E01",
+      "name": "例行巡查",
+      "route": "E",
+      "copies": 2,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/E01.png",
+      "rulesHtml": "<p class=\"\">查岗1轮：掷骰查当天白天。查中继续追查；落空或重复，结束本轮。</p>"
+    },
+    {
+      "id": "E02",
+      "name": "加强巡查",
+      "route": "E",
+      "copies": 1,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/E02.png",
+      "rulesHtml": "<p class=\"\">查岗2轮：掷骰查当天白天。查中继续追查；落空或重复，结束本轮。</p>"
+    },
+    {
+      "id": "E03",
+      "name": "专项整顿",
+      "route": "E",
+      "copies": 1,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/E03.png",
+      "rulesHtml": "<p class=\"\">查岗3轮：掷骰查当天白天。查中继续追查；落空或重复，结束本轮。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≤0：自选弃置1张<span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≤0的多次活动。</p>"
+    },
+    {
+      "id": "E04",
+      "name": "周日晨间团建",
+      "route": "E",
+      "copies": 1,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/E04.png",
+      "rulesHtml": "<p class=\"\">在职玩家：周日上午不可安排活动。</p>"
+    },
+    {
+      "id": "E05",
+      "name": "周日午后团建",
+      "route": "E",
+      "copies": 1,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/E05.png",
+      "rulesHtml": "<p class=\"\">在职玩家：周日下午不可安排活动。</p>"
+    },
+    {
+      "id": "E06",
+      "name": "发放奖金",
+      "route": "E",
+      "copies": 1,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/E06.png",
+      "rulesHtml": "<p class=\"\">周末获得<span class=\"amount\"><span class=\"icon\" title=\"资金\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"资金\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e9b94f\"/><path d=\"M11 16h10\"/></svg></span>2</span>，不计入<span class=\"icon\" title=\"副业收入\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"副业收入\"><path d=\"M8 5h21v17M5 8h21v17\"/><rect x=\"2\" y=\"11\" width=\"21\" height=\"17\" rx=\"1\" fill=\"#e9b94f\"/><circle cx=\"12.5\" cy=\"19.5\" r=\"4\"/></svg></span>。</p>"
+    },
+    {
+      "id": "E07",
+      "name": "本周双休",
+      "route": "E",
+      "copies": 1,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/E07.png",
+      "rulesHtml": "<p class=\"\">本周周六放假；不获得永久双休奖励。</p>"
+    },
+    {
+      "id": "E08",
+      "name": "巡查与精力涣散",
+      "route": "E",
+      "copies": 1,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/E08.png",
+      "rulesHtml": "<p class=\"\">查岗1轮：掷骰查当天白天。查中继续追查；落空或重复，结束本轮。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≤3：自选弃1张手牌。</p>"
+    },
+    {
+      "id": "E09",
+      "name": "巡查与临时就医",
+      "route": "E",
+      "copies": 1,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/E09.png",
+      "rulesHtml": "<p class=\"\">查岗1轮：掷骰查当天白天。查中继续追查；落空或重复，结束本轮。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≤2：掷<span class=\"icon\" title=\"六面骰\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"六面骰\"><rect x=\"4\" y=\"4\" width=\"24\" height=\"24\" rx=\"3\"/><circle cx=\"10\" cy=\"10\" r=\"1\" fill=\"currentColor\"/><circle cx=\"22\" cy=\"10\" r=\"1\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"16\" r=\"1\" fill=\"currentColor\"/><circle cx=\"10\" cy=\"22\" r=\"1\" fill=\"currentColor\"/><circle cx=\"22\" cy=\"22\" r=\"1\" fill=\"currentColor\"/></svg></span>决定周一至周六，当天全部活动暂停。</p>"
+    },
+    {
+      "id": "E10",
+      "name": "赶工与无力维持",
+      "route": "E",
+      "copies": 1,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/E10.png",
+      "rulesHtml": "<p class=\"\">查岗2轮：掷骰查当天白天。查中继续追查；落空或重复，结束本轮。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≤2：自选1张<span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≤0的多次活动，撤回手牌。</p>"
+    },
+    {
+      "id": "E11",
+      "name": "赶工与临时就医",
+      "route": "E",
+      "copies": 1,
+      "widthMm": 63,
+      "heightMm": 88,
+      "file": "cards/E11.png",
+      "rulesHtml": "<p class=\"\">查岗2轮：掷骰查当天白天。查中继续追查；落空或重复，结束本轮。</p><p class=\"extra\"><span class=\"icon\" title=\"理智\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"理智\"><path d=\"M16 28 4 16C-3 6 9-1 16 8 23-1 35 6 28 16Z\"/></svg></span>≤2：掷<span class=\"icon\" title=\"六面骰\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" role=\"img\" aria-label=\"六面骰\"><rect x=\"4\" y=\"4\" width=\"24\" height=\"24\" rx=\"3\"/><circle cx=\"10\" cy=\"10\" r=\"1\" fill=\"currentColor\"/><circle cx=\"22\" cy=\"10\" r=\"1\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"16\" r=\"1\" fill=\"currentColor\"/><circle cx=\"10\" cy=\"22\" r=\"1\" fill=\"currentColor\"/><circle cx=\"22\" cy=\"22\" r=\"1\" fill=\"currentColor\"/></svg></span>决定周一至周六，当天全部活动暂停。</p>"
+    }
+  ]
+}

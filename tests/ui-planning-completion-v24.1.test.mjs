@@ -44,41 +44,26 @@ test('opening help interrupts pending automatic passes until the dialog is close
  });
 });
 
-test('Monday row refresh UI blocks ordinary actions, changes only its row, then hands over',async()=>{
- const g=make(),before=g.market[4].filter(c=>c.marketRow===0).map(c=>c.uid),other=Object.values(g.market).flat().filter(c=>c.marketRow!==0).map(c=>c.uid);
+test('refresh picker can cancel freely and confirms two neighbors as one action',async()=>{
+ const g=make(),targets=[E.marketCell(g,'W',0).uid,E.marketCell(g,'A',0).uid];
  await harness(g,async({click,saved,root})=>{
-  assert.equal((root.innerHTML.match(/class="route-market-title /g)||[]).length,4);
-  assert(root.innerHTML.includes('II 级混合'));
-  click('pass');assert.equal(saved().marketRefresh,null);click('pass');assert.equal(saved().marketRefresh.player,0);assert.equal(saved().actionCount,2);
-  assert.equal((root.innerHTML.match(/data-action="market-row"/g)||[]).length,2);
-  assert.equal((root.innerHTML.match(/data-action="market-card"/g)||[]).length,4);
-  assert(!root.innerHTML.includes('data-action="learn"'));
-  assert(root.innerHTML.includes('data-action="pass" disabled'));
-  click('market-row',{row:'0'});const changed=saved();
-  assert.equal(E.activeBuyer(changed),1);assert.equal(changed.actionCount,2);assert.equal(changed.marketRefresh.player,1);assert(E.refreshProtected(changed,0));
-  const all=Object.values(changed.market).flat().map(c=>c.uid);assert(before.every(id=>!all.includes(id)));assert(other.every(id=>all.includes(id)));
-  assert.equal((root.innerHTML.match(/data-action="market-row"/g)||[]).length,1);
-  assert.equal(saved().marketRefresh.player,1);click('market-keep');assert.equal(saved().phase,'planning');assert.equal(saved().day,1);
+  assert(root.innerHTML.includes('data-action="refresh-start"'));
+  click('refresh-start');assert(root.innerHTML.includes('data-action="refresh-confirm" disabled'));
+  click('refresh-pick',{uid:targets[0]});assert(root.innerHTML.includes('refresh-neighbor'));
+  click('refresh-cancel');assert.equal(saved().actionCount,0);
+  click('refresh-start');for(const uid of targets)click('refresh-pick',{uid});
+  assert(root.innerHTML.includes('确认刷新 2 张'));click('refresh-confirm');
+  assert.equal(saved().actionCount,1);assert.equal(E.activeBuyer(saved()),1);assert.equal(saved().marketRefresh,null);
+  assert(targets.every(uid=>!saved().market[4].some(c=>c.uid===uid)));
  });
 });
-test('reload with a pending refresh restores controls for its owner only',async()=>{
- const g=make();E.pass(g,0);E.pass(g,1);
- await harness(g,async({click,saved,root,timers})=>{
-  assert(root.innerHTML.includes('data-action="market-keep"'));assert.equal(timers.size,0);
-  click('player',{id:'1'});assert(!root.innerHTML.includes('data-action="market-keep"'));
-  click('player',{id:'0'});click('market-keep');assert.equal(E.activeBuyer(saved()),1);
- });
-});
-
-test('II refresh button replaces only the selected card and uses the single free choice',async()=>{
- const g=make(),target=E.marketCell(g,2,3).uid,others=Object.values(g.market).flat().filter(c=>c.uid!==target).map(c=>c.uid);
+test('II picker selects one card and consumes the normal action',async()=>{
+ const g=make(),target=g.market[8][0].uid;
  await harness(g,async({click,saved,root})=>{
-  click('pass');click('pass');assert(!root.innerHTML.includes('data-action="market-row" data-row="3"'));
-  click('market-card',{route:'2'});const after=saved(),ids=Object.values(after.market).flat().map(c=>c.uid);
-  assert(!ids.includes(target));assert(others.every(id=>ids.includes(id)));assert.equal(after.marketRefresh.player,1);assert(E.refreshProtected(after,3,2));assert.equal(after.actionCount,2);assert.equal(E.activeBuyer(after),1);
+  click('refresh-start');click('refresh-pick',{uid:target});assert(root.innerHTML.includes('确认刷新 1 张'));click('refresh-confirm');
+  assert.equal(saved().actionCount,1);assert(!saved().market[8].some(c=>c.uid===target));
  });
 });
-
 
 test('one settlement run handles bot choices, can pause, and keeps the human view',async()=>{
  const g=make({mode:'bots'});rig(g,g.players[1],[['B04',0]]);lock(g);
@@ -105,7 +90,7 @@ test('a human choice pauses the runner and completing it resumes settlement',asy
   assert.equal([...timers.values()].filter(t=>t.ms===180).length,0);
   click('opp-skip');assert.equal(saved().opportunity,null);
   for(let i=0;i<40&&saved().phase==='resolving';i++)tick(180);
-  assert.equal(saved().phase,'escape');assert(root.innerHTML.includes('本周统一领取'));
+  assert.equal(saved().phase,'escape');assert(root.innerHTML.includes('本周累计收入'));
  });
 });
 
@@ -116,5 +101,24 @@ test('card details expose costs before art, help starts with action guidance',as
   assert(root.innerHTML.includes('维护费'));assert(root.innerHTML.includes('副业 +1'));
   click('close');click('rules');assert(root.innerHTML.includes('怎么赢'));assert(root.innerHTML.includes('当前能做什么'));
   assert(root.innerHTML.indexOf('help-start')<root.innerHTML.indexOf('icon-help'));
+ });
+});
+
+test('weekly event pauses bots until dismissed and can reopen without spending an action',async()=>{
+ const g=make({mode:'bots'});g.eventRevealPending=true;g.turn=1;
+ await harness(g,async({click,saved,root,timers})=>{
+  assert(root.innerHTML.includes('event-dialog'));assert.equal(timers.size,0);
+  click('close');assert.equal(saved().eventRevealPending,false);assert.equal(saved().actionCount,0);
+  assert.equal([...timers.values()].filter(t=>t.ms===420).length,1);
+  click('event');assert(root.innerHTML.includes('event-dialog'));assert.equal(timers.size,0);
+  click('close');assert.equal(saved().actionCount,0);
+ });
+});
+test('next week reveals its event before any new action',async()=>{
+ const g=make();g.phase='escape';g.escapeDecisions=Object.fromEntries(g.players.map(p=>[p.id,false]));
+ await harness(g,async({click,saved,root,timers})=>{
+  click('next-week');assert.equal(saved().week,2);assert.equal(saved().eventRevealPending,true);
+  assert(root.innerHTML.includes('event-dialog'));assert.equal(saved().actionCount,0);assert.equal(timers.size,0);
+  click('close');assert.equal(saved().eventRevealPending,false);
  });
 });

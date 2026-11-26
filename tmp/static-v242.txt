@@ -1,0 +1,438 @@
+{
+  "cards": 32,
+  "sourceCounts": {
+    "W": 2,
+    "A": 2,
+    "B": 2,
+    "C": 2
+  },
+  "byHours": [
+    {
+      "hours": 4,
+      "count": 23
+    },
+    {
+      "hours": 8,
+      "count": 9
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "early-basic",
+      "income": 2,
+      "sanity": 3,
+      "cards": 2,
+      "dayHalfSlots": 2,
+      "nightSlots": 0,
+      "purchase": 2,
+      "capital": 0,
+      "upkeep": 0,
+      "minimumCommittedAndFee": 2,
+      "pass": false
+    },
+    {
+      "id": "early-capital",
+      "income": 1,
+      "sanity": 6,
+      "cards": 2,
+      "dayHalfSlots": 2,
+      "nightSlots": 0,
+      "purchase": 3,
+      "capital": 3,
+      "upkeep": 1,
+      "minimumCommittedAndFee": 7,
+      "pass": false
+    },
+    {
+      "id": "mid-a",
+      "income": 3,
+      "sanity": 8,
+      "cards": 5,
+      "dayHalfSlots": 5,
+      "nightSlots": 0,
+      "purchase": 9,
+      "capital": 0,
+      "upkeep": 1,
+      "minimumCommittedAndFee": 12,
+      "pass": false
+    },
+    {
+      "id": "mid-b",
+      "income": 3,
+      "sanity": 6,
+      "cards": 4,
+      "dayHalfSlots": 3,
+      "nightSlots": 0,
+      "purchase": 7,
+      "capital": 0,
+      "upkeep": 1,
+      "minimumCommittedAndFee": 10,
+      "pass": false
+    },
+    {
+      "id": "late-a",
+      "income": 10,
+      "sanity": 6,
+      "cards": 4,
+      "dayHalfSlots": 7,
+      "nightSlots": 0,
+      "purchase": 19,
+      "capital": 0,
+      "upkeep": 0,
+      "minimumCommittedAndFee": 22,
+      "pass": true
+    },
+    {
+      "id": "late-b",
+      "income": 10,
+      "sanity": 6,
+      "cards": 5,
+      "dayHalfSlots": 8,
+      "nightSlots": 0,
+      "purchase": 18,
+      "capital": 0,
+      "upkeep": 1,
+      "minimumCommittedAndFee": 22,
+      "pass": true
+    },
+    {
+      "id": "late-c",
+      "income": 10,
+      "sanity": 6,
+      "cards": 4,
+      "dayHalfSlots": 7,
+      "nightSlots": 0,
+      "purchase": 13,
+      "capital": 9,
+      "upkeep": 0,
+      "minimumCommittedAndFee": 25,
+      "pass": true
+    },
+    {
+      "id": "late-w",
+      "income": 10,
+      "sanity": 8,
+      "cards": 5,
+      "dayHalfSlots": 8,
+      "nightSlots": 0,
+      "purchase": 18,
+      "capital": 0,
+      "upkeep": 1,
+      "minimumCommittedAndFee": 27,
+      "pass": true
+    },
+    {
+      "id": "late-ab",
+      "income": 10,
+      "sanity": 8,
+      "cards": 5,
+      "dayHalfSlots": 6,
+      "nightSlots": 0,
+      "purchase": 24,
+      "capital": 0,
+      "upkeep": 1,
+      "minimumCommittedAndFee": 33,
+      "pass": true
+    },
+    {
+      "id": "late-ac",
+      "income": 10,
+      "sanity": 7,
+      "cards": 4,
+      "dayHalfSlots": 7,
+      "nightSlots": 0,
+      "purchase": 18,
+      "capital": 3,
+      "upkeep": 0,
+      "minimumCommittedAndFee": 26,
+      "pass": true
+    },
+    {
+      "id": "late-wc",
+      "income": 10,
+      "sanity": 6,
+      "cards": 4,
+      "dayHalfSlots": 7,
+      "nightSlots": 0,
+      "purchase": 19,
+      "capital": 3,
+      "upkeep": 0,
+      "minimumCommittedAndFee": 29,
+      "pass": true
+    },
+    {
+      "id": "zero-repeat",
+      "income": 10,
+      "sanity": 7,
+      "cards": 10,
+      "dayHalfSlots": 14,
+      "nightSlots": 0,
+      "purchase": 16,
+      "capital": 6,
+      "upkeep": 4,
+      "minimumCommittedAndFee": 26,
+      "pass": true
+    },
+    {
+      "id": "old-two-high",
+      "income": 6,
+      "sanity": 7,
+      "cards": 3,
+      "dayHalfSlots": 6,
+      "nightSlots": 0,
+      "purchase": 13,
+      "capital": 0,
+      "upkeep": 2,
+      "minimumCommittedAndFee": 18,
+      "pass": false
+    },
+    {
+      "id": "two-high-two-mid",
+      "income": 8,
+      "sanity": 7,
+      "cards": 4,
+      "dayHalfSlots": 6,
+      "nightSlots": 0,
+      "purchase": 18,
+      "capital": 0,
+      "upkeep": 0,
+      "minimumCommittedAndFee": 21,
+      "pass": false
+    },
+    {
+      "id": "night-support",
+      "income": 0,
+      "sanity": 4,
+      "cards": 1,
+      "dayHalfSlots": 0,
+      "nightSlots": 1,
+      "purchase": 2,
+      "capital": 0,
+      "upkeep": 1,
+      "minimumCommittedAndFee": 3,
+      "pass": false
+    },
+    {
+      "id": "night-growth",
+      "income": 0,
+      "sanity": 1,
+      "cards": 1,
+      "dayHalfSlots": 0,
+      "nightSlots": 1,
+      "purchase": 2,
+      "capital": 0,
+      "upkeep": 0,
+      "minimumCommittedAndFee": 2,
+      "pass": false
+    }
+  ],
+  "bounds": [
+    {
+      "players": 2,
+      "minCards": 10,
+      "best": {
+        "ids": [
+          "W-S",
+          "A-E",
+          "A-E",
+          "A-L",
+          "A-L",
+          "B-E",
+          "B-E",
+          "B-S",
+          "C-E",
+          "C-E"
+        ],
+        "cards": 10,
+        "income": 10,
+        "sanity": 6,
+        "daySlots": 13,
+        "nights": 0,
+        "upkeep": 3,
+        "purchase": 15,
+        "capital": 6,
+        "firstFeeIncluded": 24
+      }
+    },
+    {
+      "players": 3,
+      "minCards": 10,
+      "best": {
+        "ids": [
+          "W-S",
+          "A-E",
+          "A-E",
+          "A-E",
+          "A-L",
+          "A-L",
+          "B-E",
+          "B-E",
+          "B-E",
+          "B-S"
+        ],
+        "cards": 10,
+        "income": 10,
+        "sanity": 6,
+        "daySlots": 13,
+        "nights": 0,
+        "upkeep": 3,
+        "purchase": 15,
+        "capital": 0,
+        "firstFeeIncluded": 18
+      }
+    },
+    {
+      "players": 4,
+      "minCards": 10,
+      "best": {
+        "ids": [
+          "W-S",
+          "A-E",
+          "A-E",
+          "A-L",
+          "A-L",
+          "B-E",
+          "B-E",
+          "B-E",
+          "B-E",
+          "B-S"
+        ],
+        "cards": 10,
+        "income": 10,
+        "sanity": 6,
+        "daySlots": 13,
+        "nights": 0,
+        "upkeep": 3,
+        "purchase": 15,
+        "capital": 0,
+        "firstFeeIncluded": 18
+      }
+    }
+  ],
+  "oneSkill": [
+    {
+      "skills": {
+        "W": 1,
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "minCards": 9,
+      "best": {
+        "ids": [
+          "W-M",
+          "W-M",
+          "W-M",
+          "W-M",
+          "A-L",
+          "A-L",
+          "B-E",
+          "B-E",
+          "B-S"
+        ],
+        "cards": 9,
+        "income": 10,
+        "sanity": 6,
+        "daySlots": 11,
+        "nights": 0,
+        "upkeep": 1,
+        "purchase": 20,
+        "capital": 0,
+        "firstFeeIncluded": 21
+      }
+    },
+    {
+      "skills": {
+        "W": 0,
+        "A": 1,
+        "B": 0,
+        "C": 0
+      },
+      "minCards": 9,
+      "best": {
+        "ids": [
+          "A-L",
+          "A-L",
+          "A-M",
+          "A-M",
+          "A-M",
+          "A-M",
+          "B-E",
+          "B-E",
+          "B-S"
+        ],
+        "cards": 9,
+        "income": 10,
+        "sanity": 6,
+        "daySlots": 11,
+        "nights": 0,
+        "upkeep": 1,
+        "purchase": 20,
+        "capital": 0,
+        "firstFeeIncluded": 21
+      }
+    },
+    {
+      "skills": {
+        "W": 0,
+        "A": 0,
+        "B": 1,
+        "C": 0
+      },
+      "minCards": 9,
+      "best": {
+        "ids": [
+          "W-S",
+          "W-S",
+          "A-L",
+          "A-L",
+          "A-L",
+          "A-L",
+          "B-E",
+          "B-M",
+          "B-S"
+        ],
+        "cards": 9,
+        "income": 10,
+        "sanity": 6,
+        "daySlots": 14,
+        "nights": 0,
+        "upkeep": 5,
+        "purchase": 20,
+        "capital": 0,
+        "firstFeeIncluded": 25
+      }
+    },
+    {
+      "skills": {
+        "W": 0,
+        "A": 0,
+        "B": 0,
+        "C": 1
+      },
+      "minCards": 9,
+      "best": {
+        "ids": [
+          "W-S",
+          "W-S",
+          "A-L",
+          "A-L",
+          "A-L",
+          "B-E",
+          "B-E",
+          "B-E",
+          "C-M"
+        ],
+        "cards": 9,
+        "income": 10,
+        "sanity": 6,
+        "daySlots": 14,
+        "nights": 0,
+        "upkeep": 4,
+        "purchase": 17,
+        "capital": 2,
+        "firstFeeIncluded": 23
+      }
+    }
+  ]
+}

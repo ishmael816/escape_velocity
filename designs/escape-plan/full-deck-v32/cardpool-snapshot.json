@@ -1,0 +1,1690 @@
+{
+  "version": "0.32.7",
+  "rulesVersion": 32,
+  "rules": {
+    "version": 32
+  },
+  "defaults": {
+    "playerCount": 3,
+    "mode": "bots",
+    "startMoney": 8,
+    "startSanity": 3,
+    "maxSanity": 10,
+    "salary": 3,
+    "nightStress4": 1,
+    "sundayStress": 2,
+    "escapeIncome": 10,
+    "escapeSanity": 6,
+    "inspectionFine": 1,
+    "seed": 20261009
+  },
+  "market": {
+    "4": 8,
+    "8": 4
+  },
+  "copiesPerCard": 4,
+  "events": [
+    {
+      "id": "E01",
+      "name": "例行巡查",
+      "copies": 2,
+      "inspectionCount": 1
+    },
+    {
+      "id": "E02",
+      "name": "加强巡查",
+      "copies": 1,
+      "inspectionCount": 2
+    },
+    {
+      "id": "E03",
+      "name": "专项整顿",
+      "copies": 1,
+      "inspectionCount": 3,
+      "wellbeing": {
+        "max": 0,
+        "effect": "discard"
+      }
+    },
+    {
+      "id": "E04",
+      "name": "周日晨间团建",
+      "copies": 1,
+      "inspectionCount": 0,
+      "blocked": {
+        "day": 7,
+        "slot": "am"
+      }
+    },
+    {
+      "id": "E05",
+      "name": "周日午后团建",
+      "copies": 1,
+      "inspectionCount": 0,
+      "blocked": {
+        "day": 7,
+        "slot": "pm"
+      }
+    },
+    {
+      "id": "E06",
+      "name": "发放奖金",
+      "copies": 1,
+      "inspectionCount": 0,
+      "cash": 2
+    },
+    {
+      "id": "E07",
+      "name": "本周双休",
+      "copies": 1,
+      "inspectionCount": 0,
+      "temporaryWeekend": true
+    },
+    {
+      "id": "E08",
+      "name": "巡查与精力涣散",
+      "copies": 1,
+      "inspectionCount": 1,
+      "wellbeing": {
+        "max": 3,
+        "effect": "hand"
+      }
+    },
+    {
+      "id": "E09",
+      "name": "巡查与临时就医",
+      "copies": 1,
+      "inspectionCount": 1,
+      "wellbeing": {
+        "max": 2,
+        "effect": "hospital"
+      }
+    },
+    {
+      "id": "E10",
+      "name": "赶工与无力维持",
+      "copies": 1,
+      "inspectionCount": 2,
+      "wellbeing": {
+        "max": 2,
+        "effect": "withdraw"
+      }
+    },
+    {
+      "id": "E11",
+      "name": "赶工与临时就医",
+      "copies": 1,
+      "inspectionCount": 2,
+      "wellbeing": {
+        "max": 2,
+        "effect": "hospital"
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "A01",
+      "name": "灵感管理",
+      "route": "A",
+      "hours": 4,
+      "price": 2,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "mechanic": {
+        "generate": 1
+      }
+    },
+    {
+      "id": "A02",
+      "name": "集中创作",
+      "route": "A",
+      "hours": 4,
+      "price": 3,
+      "requires": "",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "progress": 3,
+      "mechanic": {
+        "wholeNight": 2
+      }
+    },
+    {
+      "id": "A03",
+      "name": "冥思苦想",
+      "route": "A",
+      "hours": 4,
+      "price": 3,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 1,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "mechanic": {
+        "generate": 2
+      }
+    },
+    {
+      "id": "A04",
+      "name": "阅读",
+      "route": "A",
+      "hours": 4,
+      "price": 1,
+      "requires": "",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {
+        "money": 1
+      },
+      "gain": {},
+      "progress": 3,
+      "mechanic": {
+        "generate": 1
+      }
+    },
+    {
+      "id": "A05",
+      "name": "日常写作",
+      "route": "A",
+      "hours": 4,
+      "price": 2,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "cash": 3
+      },
+      "mechanic": {
+        "spend": "inspiration"
+      }
+    },
+    {
+      "id": "A06",
+      "name": "专栏写作",
+      "route": "A",
+      "hours": 4,
+      "price": 2,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "profit": 1
+      },
+      "mechanic": {
+        "focus": {
+          "min": 6,
+          "cash": 1
+        }
+      }
+    },
+    {
+      "id": "A07",
+      "name": "灵感搜寻",
+      "route": "A",
+      "hours": 4,
+      "price": 2,
+      "requires": "",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {
+        "money": 1
+      },
+      "gain": {},
+      "progress": 2,
+      "mechanic": {
+        "generate": 1
+      }
+    },
+    {
+      "id": "A08",
+      "name": "专栏签约",
+      "route": "A",
+      "hours": 8,
+      "price": 5,
+      "requires": "AA",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "profit": 3
+      },
+      "mechanic": {
+        "convert": 1,
+        "focus": {
+          "min": 6,
+          "cash": 1
+        }
+      }
+    },
+    {
+      "id": "A09",
+      "name": "流窜艺人",
+      "route": "A",
+      "hours": 8,
+      "price": 5,
+      "requires": "AAA",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 1,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "profit": 2
+      },
+      "mechanic": {
+        "artist": "onePerNight",
+        "focus": {
+          "min": 8,
+          "cash": 1
+        }
+      }
+    },
+    {
+      "id": "A10",
+      "name": "灵感采风",
+      "route": "A",
+      "hours": 4,
+      "price": 2,
+      "requires": "A",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "opportunity": {
+        "count": 2,
+        "free": true,
+        "lane": 4
+      },
+      "mechanic": {
+        "spend": "inspiration",
+        "focus": {
+          "min": 6,
+          "look": 3
+        }
+      }
+    },
+    {
+      "id": "A11",
+      "name": "画画",
+      "route": "A",
+      "hours": 4,
+      "price": 5,
+      "requires": "A",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 1,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "profit": 1
+      },
+      "mechanic": {
+        "focus": {
+          "min": 8,
+          "reroll": true
+        }
+      },
+      "dice": {
+        "resource": "salary",
+        "faces": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "A12",
+      "name": "城市出游",
+      "route": "A",
+      "hours": 8,
+      "price": 5,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 4,
+      "upkeep": 5,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "mechanic": {}
+    },
+    {
+      "id": "B01",
+      "name": "学习技术",
+      "route": "B",
+      "hours": 4,
+      "price": 1,
+      "requires": "",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {
+        "money": 1
+      },
+      "gain": {},
+      "progress": 3,
+      "mechanic": {}
+    },
+    {
+      "id": "B02",
+      "name": "买课",
+      "route": "B",
+      "hours": 4,
+      "price": 3,
+      "requires": "",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {
+        "money": 1
+      },
+      "gain": {},
+      "progress": 2,
+      "mechanic": {}
+    },
+    {
+      "id": "B03",
+      "name": "零散开发",
+      "route": "B",
+      "hours": 4,
+      "price": 2,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "profit": 1
+      },
+      "mechanic": {}
+    },
+    {
+      "id": "B04",
+      "name": "技术交流",
+      "route": "B",
+      "hours": 4,
+      "price": 3,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "opportunity": {
+        "count": 2
+      },
+      "mechanic": {
+        "focus": {
+          "min": 6,
+          "look": 4,
+          "cash": 1
+        }
+      }
+    },
+    {
+      "id": "B05",
+      "name": "自动管线",
+      "route": "B",
+      "hours": 4,
+      "price": 3,
+      "requires": "B",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {
+        "money": 1
+      },
+      "gain": {},
+      "progress": 1,
+      "mechanic": {
+        "rightAuto": true,
+        "replay": true
+      }
+    },
+    {
+      "id": "B06",
+      "name": "数据收集",
+      "route": "B",
+      "hours": 4,
+      "price": 2,
+      "requires": "B",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "mechanic": {
+        "belowBonus": 1,
+        "focus": {
+          "min": 6,
+          "belowBonus": 2
+        }
+      }
+    },
+    {
+      "id": "B07",
+      "name": "日志分析",
+      "route": "B",
+      "hours": 4,
+      "price": 2,
+      "requires": "B",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "progress": 2,
+      "opportunity": {
+        "count": 3
+      },
+      "mechanic": {
+        "leftAuto": true
+      }
+    },
+    {
+      "id": "B08",
+      "name": "兴趣编程",
+      "route": "B",
+      "hours": 4,
+      "price": 3,
+      "requires": "B",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 1,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "profit": 1
+      },
+      "mechanic": {}
+    },
+    {
+      "id": "B09",
+      "name": "订阅产品",
+      "route": "B",
+      "hours": 8,
+      "price": 3,
+      "requires": "B",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "maturation": {
+        "steps": 2,
+        "initial": 1,
+        "mature": 3
+      },
+      "mechanic": {
+        "focus": {
+          "min": 6,
+          "cash": 1
+        }
+      }
+    },
+    {
+      "id": "B10",
+      "name": "Agent商业化",
+      "route": "B",
+      "hours": 8,
+      "price": 5,
+      "requires": "BBB",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 4,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "profit": 2
+      },
+      "mechanic": {
+        "agent": 2,
+        "relayBelow": true,
+        "focus": {
+          "min": 8,
+          "cash": 1
+        }
+      }
+    },
+    {
+      "id": "B11",
+      "name": "卖课",
+      "route": "B",
+      "hours": 4,
+      "price": 3,
+      "requires": "B",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {
+        "money": 1
+      },
+      "gain": {},
+      "progress": 1,
+      "mechanic": {
+        "sellCourse": 1
+      }
+    },
+    {
+      "id": "W01",
+      "name": "加班",
+      "route": "W",
+      "hours": 4,
+      "price": 0,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "cash": 1
+      },
+      "offHours": true,
+      "mechanic": {}
+    },
+    {
+      "id": "W02",
+      "name": "猛烈加班",
+      "route": "W",
+      "hours": 4,
+      "price": 0,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 1,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "cash": 3
+      },
+      "offHours": true,
+      "mechanic": {}
+    },
+    {
+      "id": "W03",
+      "name": "极其猛烈加班",
+      "route": "W",
+      "hours": 4,
+      "price": 0,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 2,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "cash": 5
+      },
+      "offHours": true,
+      "mechanic": {}
+    },
+    {
+      "id": "W04",
+      "name": "集中攻坚",
+      "route": "W",
+      "hours": 4,
+      "price": 3,
+      "requires": "",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 2,
+      "maxSanity": 10,
+      "professional": true,
+      "parallel": false,
+      "advanced": false,
+      "cost": {
+        "money": 1
+      },
+      "gain": {},
+      "progress": 2,
+      "mechanic": {
+        "completion": {
+          "cash": 2,
+          "duty": 1
+        }
+      }
+    },
+    {
+      "id": "W05",
+      "name": "工作交接",
+      "route": "W",
+      "hours": 4,
+      "price": 2,
+      "requires": "",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": true,
+      "parallel": false,
+      "advanced": false,
+      "cost": {
+        "money": 2
+      },
+      "gain": {},
+      "progress": 2,
+      "mechanic": {
+        "duty": 1
+      }
+    },
+    {
+      "id": "W06",
+      "name": "例行汇报",
+      "route": "W",
+      "hours": 4,
+      "price": 3,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 1,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": true,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "cash": 2
+      },
+      "mechanic": {
+        "focus": {
+          "min": 6,
+          "cash": 1
+        }
+      },
+      "opportunity": {
+        "count": 2,
+        "free": false,
+        "lane": 4
+      }
+    },
+    {
+      "id": "W09",
+      "name": "争取双休",
+      "route": "W",
+      "hours": 8,
+      "price": 6,
+      "requires": "WW",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": true,
+      "parallel": false,
+      "advanced": true,
+      "cost": {
+        "money": 2
+      },
+      "gain": {},
+      "progress": 3,
+      "mechanic": {
+        "projectDuty": true,
+        "completion": {
+          "weekend": true
+        }
+      }
+    },
+    {
+      "id": "W10",
+      "name": "下楼遛弯",
+      "route": "W",
+      "hours": 4,
+      "price": 3,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 2,
+      "upkeep": 2,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "offHours": true,
+      "mechanic": {}
+    },
+    {
+      "id": "C01",
+      "name": "社交",
+      "route": "C",
+      "hours": 4,
+      "price": 2,
+      "requires": "",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {
+        "money": 1
+      },
+      "gain": {},
+      "progress": 2,
+      "mechanic": {}
+    },
+    {
+      "id": "C02",
+      "name": "小本生意",
+      "route": "C",
+      "hours": 4,
+      "price": 2,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "profit": 1
+      },
+      "mechanic": {}
+    },
+    {
+      "id": "C03",
+      "name": "摆摊换货",
+      "route": "C",
+      "hours": 4,
+      "price": 2,
+      "requires": "",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "mechanic": {
+        "trade": {
+          "limit": 2,
+          "mode": "either",
+          "price": 3
+        },
+        "focus": {
+          "min": 6,
+          "cash": 1
+        }
+      }
+    },
+    {
+      "id": "C04",
+      "name": "中本生意",
+      "route": "C",
+      "hours": 4,
+      "price": 5,
+      "requires": "C",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "profit": 2
+      },
+      "dice": {
+        "resource": "salary",
+        "faces": [
+          0,
+          0,
+          0,
+          2,
+          2,
+          2
+        ]
+      },
+      "mechanic": {
+        "focus": {
+          "min": 6,
+          "cash": 1
+        }
+      }
+    },
+    {
+      "id": "C05",
+      "name": "商业模式学习",
+      "route": "C",
+      "hours": 4,
+      "price": 3,
+      "requires": "",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {
+        "money": 2
+      },
+      "gain": {},
+      "progress": 1,
+      "mechanic": {}
+    },
+    {
+      "id": "C06",
+      "name": "经营卖场",
+      "route": "C",
+      "hours": 8,
+      "price": 3,
+      "requires": "CCC",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "profit": 1
+      },
+      "mechanic": {
+        "capital": 3,
+        "fullSale": 4,
+        "focus": {
+          "min": 8,
+          "cash": 1
+        }
+      }
+    },
+    {
+      "id": "C07",
+      "name": "招募伙伴",
+      "route": "C",
+      "hours": 4,
+      "price": 2,
+      "requires": "C",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "progress": 2,
+      "hireFee": 1,
+      "mechanic": {
+        "hire": true
+      }
+    },
+    {
+      "id": "C08",
+      "name": "批发进货",
+      "route": "C",
+      "hours": 4,
+      "price": 3,
+      "requires": "C",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "mechanic": {
+        "trade": {
+          "limit": 2,
+          "mode": "buy",
+          "price": 2
+        }
+      }
+    },
+    {
+      "id": "C09",
+      "name": "零售出货",
+      "route": "C",
+      "hours": 4,
+      "price": 3,
+      "requires": "C",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "mechanic": {
+        "trade": {
+          "limit": 2,
+          "mode": "sell",
+          "price": 4
+        }
+      }
+    },
+    {
+      "id": "C10",
+      "name": "兴趣小店",
+      "route": "C",
+      "hours": 4,
+      "price": 2,
+      "requires": "C",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 1,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "mechanic": {
+        "capital": 1
+      }
+    },
+    {
+      "id": "A13",
+      "name": "带薪驻留",
+      "route": "A",
+      "hours": 8,
+      "price": 6,
+      "requires": "WA",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 1,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": true,
+      "cost": {},
+      "gain": {
+        "profit": 3
+      },
+      "mechanic": {
+        "focus": {
+          "min": 6,
+          "cash": 1
+        }
+      },
+      "offHours": false
+    },
+    {
+      "id": "A14",
+      "name": "自费出版",
+      "route": "A",
+      "hours": 8,
+      "price": 4,
+      "requires": "AC",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": true,
+      "cost": {},
+      "gain": {
+        "profit": 3
+      },
+      "mechanic": {
+        "playSpend": "principal",
+        "optionalInspirationCash": 2
+      },
+      "offHours": false
+    },
+    {
+      "id": "A15",
+      "name": "作品发行",
+      "route": "A",
+      "hours": 4,
+      "price": 3,
+      "requires": "A",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "cash": 5
+      },
+      "mechanic": {
+        "spend": "auto"
+      }
+    },
+    {
+      "id": "B12",
+      "name": "企业试点",
+      "route": "B",
+      "hours": 8,
+      "price": 5,
+      "requires": "WB",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": true,
+      "cost": {},
+      "gain": {
+        "profit": 3
+      },
+      "mechanic": {
+        "autoProfit": 1
+      },
+      "offHours": false
+    },
+    {
+      "id": "B13",
+      "name": "云端托管",
+      "route": "B",
+      "hours": 4,
+      "price": 4,
+      "requires": "B",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "profit": 2
+      },
+      "mechanic": {
+        "playFee": 3
+      }
+    },
+    {
+      "id": "B14",
+      "name": "创意原型",
+      "route": "B",
+      "hours": 8,
+      "price": 5,
+      "requires": "AAB",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": true,
+      "cost": {},
+      "gain": {
+        "profit": 3
+      },
+      "mechanic": {
+        "spend": "inspiration",
+        "focusDraw": 6,
+        "automatedLook": 3,
+        "autoProfit": 1
+      },
+      "offHours": false
+    },
+    {
+      "id": "W11",
+      "name": "提案汇报",
+      "route": "W",
+      "hours": 4,
+      "price": 2,
+      "requires": "W",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": true,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "cash": 2
+      },
+      "progress": 2,
+      "mechanic": {
+        "spend": "inspiration",
+        "completion": {
+          "duty": 1
+        }
+      }
+    },
+    {
+      "id": "W12",
+      "name": "垫资推进",
+      "route": "W",
+      "hours": 4,
+      "price": 3,
+      "requires": "W",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": true,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "progress": 2,
+      "mechanic": {
+        "completion": {
+          "cash": 5,
+          "duty": 1
+        },
+        "playFee": 3
+      }
+    },
+    {
+      "id": "W13",
+      "name": "流程验收",
+      "route": "W",
+      "hours": 4,
+      "price": 3,
+      "requires": "W",
+      "kind": "growth",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": true,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "cash": 2
+      },
+      "progress": 2,
+      "mechanic": {
+        "spend": "auto",
+        "duty": 1
+      }
+    },
+    {
+      "id": "C11",
+      "name": "概念预售",
+      "route": "C",
+      "hours": 4,
+      "price": 3,
+      "requires": "C",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {
+        "cash": 3
+      },
+      "mechanic": {
+        "spend": "inspiration",
+        "trade": {
+          "limit": 1,
+          "mode": "buy",
+          "price": 3
+        },
+        "advanceCash": true
+      }
+    },
+    {
+      "id": "C12",
+      "name": "自动补货",
+      "route": "C",
+      "hours": 8,
+      "price": 4,
+      "requires": "BCC",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": true,
+      "cost": {},
+      "gain": {
+        "profit": 1
+      },
+      "mechanic": {
+        "capital": 2,
+        "autoProfit": 1,
+        "autoRequiresFull": true,
+        "autoRestock": true
+      },
+      "offHours": false
+    },
+    {
+      "id": "C13",
+      "name": "企业团购",
+      "route": "C",
+      "hours": 8,
+      "price": 4,
+      "requires": "WC",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": true,
+      "cost": {},
+      "gain": {
+        "profit": 3
+      },
+      "mechanic": {
+        "playSpend": "principal",
+        "focus": {
+          "min": 6,
+          "cash": 1
+        }
+      },
+      "offHours": false
+    },
+    {
+      "id": "W14",
+      "name": "向上管理",
+      "route": "W",
+      "hours": 8,
+      "price": 8,
+      "requires": "W",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": true,
+      "parallel": false,
+      "advanced": true,
+      "cost": {
+        "money": 2
+      },
+      "gain": {},
+      "mechanic": {
+        "salaryDice": true
+      }
+    },
+    {
+      "id": "W15",
+      "name": "砸烂地球",
+      "route": "W",
+      "hours": 4,
+      "price": 4,
+      "requires": "WW",
+      "kind": "once",
+      "copies": 4,
+      "stress": 0,
+      "support": 0,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 1,
+      "professional": false,
+      "parallel": false,
+      "advanced": false,
+      "cost": {},
+      "gain": {},
+      "mechanic": {
+        "eventSplit": true
+      }
+    },
+    {
+      "id": "W16",
+      "name": "暗图大事",
+      "route": "W",
+      "hours": 8,
+      "price": 4,
+      "requires": "W",
+      "kind": "repeat",
+      "copies": 4,
+      "stress": 0,
+      "support": 2,
+      "upkeep": 0,
+      "capital": 0,
+      "minSanity": 0,
+      "maxSanity": 10,
+      "professional": false,
+      "parallel": false,
+      "advanced": true,
+      "cost": {},
+      "gain": {},
+      "mechanic": {
+        "salaryTransfer": 3
+      },
+      "offHours": true
+    }
+  ]
+}

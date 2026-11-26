@@ -1,0 +1,11 @@
+# 卡面样张 v4
+
+文件：samples-v4.html（可编辑排版）、samples-v4.png（整组预览）、illustration-atlas-v4.png（无字插画）。
+
+5张牌：A04阅读、W06例行汇报、B05自动管线、C12自动补货、W09争取双休。数据直接核对当前data/cardpool-v31.json，不采用旧牌表。W06当前仅看2张I级牌，理智≥6仅增加奖金，不增加看牌数。
+
+插画使用内置image_gen生成，文字和尺寸使用HTML/CSS独立排版。生成提示词：Create one illustration atlas for a sophisticated contemporary tabletop game about escaping office work. EXACTLY FIVE EQUAL WIDTH vertical panels in a single horizontal row, edge to edge, NO gutters, NO frames, NO text, NO letters, NO numbers, NO typography, NO card UI. Each panel is an independent composition sharing the same art direction. Wide landscape canvas. Crisp editorial screenprint comic illustration, expressive anthropomorphic brown macaque office workers, confident dark navy contours, graphic shapes, limited rich coral, teal, mustard, deep navy and warm ivory, lightly textured printed ink, atmospheric but NOT childish cute clipart, NOT 3D. Strong coherent silhouettes and beautiful composition reminiscent of premium illustrated boardgames. Panel 1: thoughtful monkey in coral cardigan reading a book by a sunlit window with leafy plant, close-up. Panel 2: tired monkey office worker presenting rising charts without any labels to colleagues, holding a stack of papers, slate blue office, close-up. Panel 3: clever monkey engineer operating an automated conveyor with a laptop and mechanical arm carrying a small glowing gear, mint teal laboratory, close-up. Panel 4: full-body monkey shop owner with an automated stock delivery robot and neatly stacked parcels, warm ochre shop with teal machinery, tall composition. Panel 5: full-body monkey in office shirt and loosened tie walking joyfully out of office doorway into a lush park, sun and blue sky, navy/coral/green, tall composition. Important: five perfectly equal-width panels, all illustrated fully to edges, no separating lines. This is only the illustration layer; deterministic card typography will be added separately.
+
+浏览器实测：全部卡牌宽238.109375 CSS像素，短牌高332.59375，长牌高665.1875，比值严格2；正文11pt；无已检测的文字横向溢出，底栏均在卡内。已视觉检查整组和复杂短牌。脚本render-v4.mjs可重新渲染，结果samples-v4-check.json。
+
+本轮是5张选型样张，不是全卡池印刷终稿。成长圆点是进度；长牌的本金/自动与履职是实物承载位。尚未验证具体实体指示物直径与打印试读。A/B/W/C暂用数据里的路线字母，底栏另有图例；选型后可替换为统一路线图形。尚未替换游戏界面，也未改动任何玩法数据。

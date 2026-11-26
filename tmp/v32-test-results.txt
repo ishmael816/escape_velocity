@@ -1,0 +1,974 @@
+
+> escape-velocity-demo@0.32.0 test
+> node --test tests/*.test.mjs
+
+✔ 2–4 players: only a whole day of passes locks the week, with no free resources (6.6814ms)
+✖ one non-pass continues planning; passes across two different days do not combine (1.8206ms)
+✔ reload preserves partial-day passes, and rotated next week resets them (1.8075ms)
+✖ early finish executes later days, inspections and support exactly like a full locked week (0.4243ms)
+✔ only active players act; a single pass does not lock that player out (0.5162ms)
+✔ an old partial-day save without pass tracking waits for a fully observed day (0.2141ms)
+✖ studio preserves every source card, event and mechanic in JSON round trips (1.603ms)
+✔ new cards have distinct IDs and invalid engine combinations cannot be applied (9.778ms)
+✖ edited special-effect values appear in both preview and generated documentation (0.4092ms)
+✖ edited inspiration search count is used by the actual settlement engine (0.1143ms)
+✖ local apply backs up source, updates all generated files and rejects stale writes (43.9136ms)
+✖ 2–4 players: refresh only after every Monday action, with no extra money or action (2.7254ms)
+✔ a public purchase by either the first or last Monday player prevents the refresh (0.8069ms)
+✖ arranging, moving and withdrawing do not veto refresh (0.6128ms)
+✔ escaped players cannot prevent refresh by purchasing (0.6601ms)
+✔ failed purchase is atomic and does not count as a Monday purchase (0.8126ms)
+✔ old offers go below remaining deck; depleted lanes reuse old offers without loss (0.4416ms)
+✔ discard supplies replacements before set-aside old offers are returned (0.3144ms)
+✖ purchase status survives reload, resets next week, and later days never trigger a refresh (1.9329ms)
+✔ voluntary planning completion uses ordinary passes, never skips an unmarked player (5.3451ms)
+✔ completion can be cancelled between turns, survives reload, and expires after its week (1.8344ms)
+✖ completion stops before resolution and cannot consume a pending human search (0.7525ms)
+✔ completion cannot mark another turn, a bot, or a finished phase (1.8038ms)
+✔ staggered winners leave play; N−1 ends without an extra week (4.3574ms)
+✖ retired board stays frozen through events, support fees, search and reload (0.5279ms)
+✔ rotated rounds skip two retired seats and preserve partial passes on reload (1.5793ms)
+✖ early settlement still executes Sunday for remaining players (1.1165ms)
+✖ v23 UI: explicit protection target, growth action, old-save preservation and correct export version (26.8965ms)
+✖ UI feedback clears after a valid action, new game and timeout; failed actions retain the latest error (47.4169ms)
+✖ UI completion requires explicit risk confirmation, stops before dice, and leaves search to the player (1.5079ms)
+✖ UI reload pauses before bot actions; resume and cancel do not buy or erase prior consent (27.1594ms)
+✖ opening help interrupts pending automatic passes until the dialog is closed (16.9989ms)
+✖ v31 fixed supply, empty starts, 4h/8h markets and unified price/skill gates (1.4799ms)
+✖ 集中创作: pay on every successful execution, archive only at completion (5.0802ms)
+✖ 阅读: pay on every successful execution, archive only at completion (0.9578ms)
+✖ 灵感搜寻: pay on every successful execution, archive only at completion (1.0237ms)
+✖ 学习技术: pay on every successful execution, archive only at completion (1.71ms)
+✔ 买课: pay on every successful execution, archive only at completion (2.3647ms)
+✖ 自动管线: pay on every successful execution, archive only at completion (0.2901ms)
+✖ 日志分析: pay on every successful execution, archive only at completion (0.2181ms)
+✔ 卖课: pay on every successful execution, archive only at completion (0.7275ms)
+✖ 集中攻坚: pay on every successful execution, archive only at completion (0.4354ms)
+✖ 工作交接: pay on every successful execution, archive only at completion (0.2882ms)
+✖ 成果汇报: pay on every successful execution, archive only at completion (0.193ms)
+✖ 弹性授权: pay on every successful execution, archive only at completion (0.1752ms)
+✖ 争取双休: pay on every successful execution, archive only at completion (0.1563ms)
+✔ 社交: pay on every successful execution, archive only at completion (1.1426ms)
+✔ 商业模式学习: pay on every successful execution, archive only at completion (0.459ms)
+✖ 招募伙伴: pay on every successful execution, archive only at completion (0.1489ms)
+✖ 提案汇报: pay on every successful execution, archive only at completion (0.1035ms)
+✖ 垫资推进: pay on every successful execution, archive only at completion (0.0916ms)
+✖ 流程验收: pay on every successful execution, archive only at completion (0.0859ms)
+✖ sanity, cash and inspection gates prevent growth progress and payment (0.3066ms)
+✖ night is -1, full Sunday -2; structural support never accumulates and unaffordable support returns (0.2644ms)
+✖ capital locks four, moving does not pay again, withdrawal refunds once (0.1933ms)
+✔ no automatic inspiration after any number of empty weeks (0.7095ms)
+✖ inspiration generation: choose position, pay once, reload, retain until occupied (0.8874ms)
+✖ residency requires two distinct empty nights and does not partly charge (0.5529ms)
+✖ newly generated inspiration enables later income in the same week; source can be skipped (7.8195ms)
+✖ creative support remains when inspiration income gate fails, but vanishes when caught (0.2506ms)
+✖ material notes spend a chosen marker, free acquisition still gates skills, leftovers discarded (0.2192ms)
+✖ draw then discard same week resumes parallel queue after every reload without duplicating income (0.1651ms)
+✖ ordinary repeated search pays before reveal, preserves market, discards leftovers and keeps source (0.1389ms)
+✖ free draw and preview do not read hidden deck or dice, and humans stay pending (0.5733ms)
+✖ B-T product: 2 successful trials, mature from third; caught does not advance; withdrawal retains (0.1626ms)
+✖ B-H product: 2 successful trials, mature from third; caught does not advance; withdrawal retains (0.0778ms)
+✖ parallel only fits two 4h in daytime and neither protects nor re-executes its partner (0.1617ms)
+✖ hiring from hand avoids charging purchase price twice; archives without executing (0.1516ms)
+✖ headhunter only hires revealed growth, discards other candidates, conserves real supply (0.1356ms)
+✖ hiring excludes permissions, products, duplicate skills and scheduled hand cards (0.2313ms)
+✖ professional low-sanity conditional bonus is cash, never escape income; overtime is risky (0.6256ms)
+✖ weekend completes after three paid successes and activates next week only (0.2236ms)
+✖ chain inspection continues only for players hit; shared rolls never extend another player risk (0.215ms)
+✖ same date and 8h each paused once; repeated inspection round never fines twice (0.1429ms)
+✖ professional, holiday, team-blocked and protected cards do not trigger further inspection (0.5475ms)
+✖ cash deferred until weekend cannot pay execution costs; escaped income has no cap (0.2004ms)
+✖ inspiration UI offers only empty nights and an explicit unpaid skip (2.0745ms)
+✖ creative search UI exposes token choice and free acquisition with skill gates (0.8889ms)
+✖ delivery UI offers unplaced hand cards without exposing scheduled cards as discard targets (0.3998ms)
+✔ 55 definitions, 220 physical cards, fixed supply and generated docs agree (7.6225ms)
+✔ same empty night stacks inspiration; whole-pile conversion progresses only on success (4.5102ms)
+✔ placing on an inspired night clears the full pile and cannot restore it (0.5793ms)
+✔ invalid choice is atomic and pending choice survives JSON reload (1.4412ms)
+✔ automatic pipeline archives, replays and does not grant immunity (6.6482ms)
+✔ same-name archives count once as skill but twice for sale course (0.3379ms)
+✔ below bonus needs touching income and successful execution, resets each week (1.0048ms)
+✔ 8h adjacency does not skip gaps and below means the night (0.2428ms)
+✔ capital placement spends exchange cash, withdrawal returns tokens not money (0.4488ms)
+✔ trading sells investment tokens and revenue is not escape income (0.7855ms)
+✔ preorder can fund its own purchase without double-crediting cash (0.5233ms)
+✔ duty attaches once and consumed duty stops protecting the card (0.2355ms)
+✔ play costs do not repeat when moving; redeployment pays again (0.2465ms)
+✔ artist transfers once, capped at four, withdrawal clears stored inspiration (0.624ms)
+✖ hire charges full target cost and only archives after two actual hires (0.4142ms)
+✔ unaffordable support withdraws; auto discounts but never makes fees negative (0.3089ms)
+✔ all 55 card definitions resolve or produce a legal resumable choice (28.2029ms)
+ℹ tests 96
+ℹ suites 0
+ℹ pass 36
+ℹ fail 60
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 735.3331
+
+✖ failing tests:
+
+test at tests\all-pass-v22.test.mjs:24:1
+✖ one non-pass continues planning; passes across two different days do not combine (1.8206ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at canPlace (file:///E:/Projects/escape_velocity/src/engine.js:164:7)
+      at Module.place (file:///E:/Projects/escape_velocity/src/engine.js:186:47)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/all-pass-v22.test.mjs:26:4)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests\all-pass-v22.test.mjs:40:1
+✖ early finish executes later days, inspections and support exactly like a full locked week (0.4243ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:17:93
+      at Array.map (<anonymous>)
+      at occupiedHours (file:///E:/Projects/escape_velocity/src/engine.js:17:65)
+      at slotHours (file:///E:/Projects/escape_velocity/src/engine.js:18:31)
+      at sundayStress (file:///E:/Projects/escape_velocity/src/engine.js:39:92)
+      at scheduleStress (file:///E:/Projects/escape_velocity/src/engine.js:40:56)
+      at sanityState (file:///E:/Projects/escape_velocity/src/engine.js:54:208)
+      at Module.syncSanity (file:///E:/Projects/escape_velocity/src/engine.js:66:42)
+      at rig (file:///E:/Projects/escape_velocity/tests/helpers.mjs:12:268)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/all-pass-v22.test.mjs:41:32)
+
+test at tests\card-studio.test.mjs:16:1
+✖ studio preserves every source card, event and mechanic in JSON round trips (1.603ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  55 !== 38
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/card-studio.test.mjs:17:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 55,
+    expected: 38,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\card-studio.test.mjs:33:1
+✖ edited special-effect values appear in both preview and generated documentation (0.4092ms)
+  TypeError: Cannot read properties of undefined (reading 'opportunity')
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/card-studio.test.mjs:35:4)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\card-studio.test.mjs:40:1
+✖ edited inspiration search count is used by the actual settlement engine (0.1143ms)
+  TypeError: Cannot read properties of undefined (reading 'opportunity')
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/card-studio.test.mjs:41:38)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\card-studio.test.mjs:52:1
+✖ local apply backs up source, updates all generated files and rejects stale writes (43.9136ms)
+  AssertionError [ERR_ASSERTION]: {"error":"保存失败，已尝试恢复原文件：EPERM: operation not permitted, rename 'C:\\Users\\luozhongqian\\AppData\\Local\\Packages\\sandbox.{494ce40f-27d3-4ead-96e3-8c5527ae22bc}\\AC\\Temp\\ev-studio-2lbgVl\\data\\cardpool-v31.json.f75d5be5-b169-4bcd-bdd5-1285f7eb56f2.tmp' -> 'C:\\Users\\luozhongqian\\AppData\\Local\\Packages\\sandbox.{494ce40f-27d3-4ead-96e3-8c5527ae22bc}\\AC\\Temp\\ev-studio-2lbgVl\\data\\cardpool-v31.json'"}
+  
+  500 !== 200
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/card-studio.test.mjs:60:100)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\monday-market-v22.test.mjs:12:1
+✖ 2–4 players: refresh only after every Monday action, with no extra money or action (2.7254ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/monday-market-v22.test.mjs:20:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\monday-market-v22.test.mjs:33:1
+✖ arranging, moving and withdrawing do not veto refresh (0.6128ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at canPlace (file:///E:/Projects/escape_velocity/src/engine.js:164:7)
+      at Module.place (file:///E:/Projects/escape_velocity/src/engine.js:186:47)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/monday-market-v22.test.mjs:38:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\monday-market-v22.test.mjs:72:1
+✖ purchase status survives reload, resets next week, and later days never trigger a refresh (1.9329ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/monday-market-v22.test.mjs:80:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\planning-completion-v24.1.test.mjs:18:1
+✖ completion stops before resolution and cannot consume a pending human search (0.7525ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:17:93
+      at Array.map (<anonymous>)
+      at occupiedHours (file:///E:/Projects/escape_velocity/src/engine.js:17:65)
+      at slotHours (file:///E:/Projects/escape_velocity/src/engine.js:18:31)
+      at sundayStress (file:///E:/Projects/escape_velocity/src/engine.js:39:92)
+      at scheduleStress (file:///E:/Projects/escape_velocity/src/engine.js:40:56)
+      at sanityState (file:///E:/Projects/escape_velocity/src/engine.js:54:208)
+      at Module.syncSanity (file:///E:/Projects/escape_velocity/src/engine.js:66:42)
+      at rig (file:///E:/Projects/escape_velocity/tests/helpers.mjs:12:268)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/planning-completion-v24.1.test.mjs:19:17)
+
+test at tests\retirement.test.mjs:26:1
+✖ retired board stays frozen through events, support fees, search and reload (0.5279ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:17:93
+      at Array.map (<anonymous>)
+      at occupiedHours (file:///E:/Projects/escape_velocity/src/engine.js:17:65)
+      at slotHours (file:///E:/Projects/escape_velocity/src/engine.js:18:31)
+      at sundayStress (file:///E:/Projects/escape_velocity/src/engine.js:39:92)
+      at scheduleStress (file:///E:/Projects/escape_velocity/src/engine.js:40:56)
+      at sanityState (file:///E:/Projects/escape_velocity/src/engine.js:54:208)
+      at Module.syncSanity (file:///E:/Projects/escape_velocity/src/engine.js:66:42)
+      at rig (file:///E:/Projects/escape_velocity/tests/helpers.mjs:12:268)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/retirement.test.mjs:29:2)
+
+test at tests\retirement.test.mjs:55:1
+✖ early settlement still executes Sunday for remaining players (1.1165ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:17:93
+      at Array.map (<anonymous>)
+      at occupiedHours (file:///E:/Projects/escape_velocity/src/engine.js:17:65)
+      at slotHours (file:///E:/Projects/escape_velocity/src/engine.js:18:31)
+      at sundayStress (file:///E:/Projects/escape_velocity/src/engine.js:39:92)
+      at scheduleStress (file:///E:/Projects/escape_velocity/src/engine.js:40:56)
+      at sanityState (file:///E:/Projects/escape_velocity/src/engine.js:54:208)
+      at Module.syncSanity (file:///E:/Projects/escape_velocity/src/engine.js:66:42)
+      at rig (file:///E:/Projects/escape_velocity/tests/helpers.mjs:12:268)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/retirement.test.mjs:57:2)
+
+test at tests\ui-experience-v23.test.mjs:5:1
+✖ v23 UI: explicit protection target, growth action, old-save preservation and correct export version (26.8965ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(root.innerHTML.includes('选择时段与目标牌'))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-experience-v23.test.mjs:19:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\ui-feedback-v23.test.mjs:5:1
+✖ UI feedback clears after a valid action, new game and timeout; failed actions retain the latest error (47.4169ms)
+  TypeError: Cannot read properties of undefined (reading 'mechanic')
+      at playOptions (file:///E:/Projects/escape_velocity/src/engine-v32.js:33:20)
+      at Object.click (file:///E:/Projects/escape_velocity/src/app.js:84:119)
+      at click (file:///E:/Projects/escape_velocity/tests/ui-feedback-v23.test.mjs:15:42)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-feedback-v23.test.mjs:20:40)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests\ui-planning-completion-v24.1.test.mjs:18:1
+✖ UI completion requires explicit risk confirmation, stops before dice, and leaves search to the player (1.5079ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:17:93
+      at Array.map (<anonymous>)
+      at occupiedHours (file:///E:/Projects/escape_velocity/src/engine.js:17:65)
+      at slotHours (file:///E:/Projects/escape_velocity/src/engine.js:18:31)
+      at sundayStress (file:///E:/Projects/escape_velocity/src/engine.js:39:92)
+      at scheduleStress (file:///E:/Projects/escape_velocity/src/engine.js:40:56)
+      at sanityState (file:///E:/Projects/escape_velocity/src/engine.js:54:208)
+      at Module.syncSanity (file:///E:/Projects/escape_velocity/src/engine.js:66:42)
+      at rig (file:///E:/Projects/escape_velocity/tests/helpers.mjs:12:268)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:19:17)
+
+test at tests\ui-planning-completion-v24.1.test.mjs:29:1
+✖ UI reload pauses before bot actions; resume and cancel do not buy or erase prior consent (27.1594ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(root.innerHTML.includes('继续自动跳过'))
+  
+      at file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:32:3
+      at harness (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:15:61)
+      at async TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:31:2)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\ui-planning-completion-v24.1.test.mjs:38:1
+✖ opening help interrupts pending automatic passes until the dialog is closed (16.9989ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:42:32
+      at harness (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:15:61)
+      at async TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:39:17)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v31-mechanics.test.mjs:9:1
+✖ v31 fixed supply, empty starts, 4h/8h markets and unified price/skill gates (1.4799ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  55 !== 38
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:10:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 55,
+    expected: 38,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 集中创作: pay on every successful execution, archive only at completion (5.0802ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 1
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:18:56)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 阅读: pay on every successful execution, archive only at completion (0.9578ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 1
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:18:56)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 灵感搜寻: pay on every successful execution, archive only at completion (1.0237ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== 1
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:18:56)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 学习技术: pay on every successful execution, archive only at completion (1.71ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  21 !== NaN
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:18:83)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 21,
+    expected: NaN,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 自动管线: pay on every successful execution, archive only at completion (0.2901ms)
+  Error: 购买缺少技能 B。
+      at Module.buy (file:///E:/Projects/escape_velocity/src/engine.js:146:258)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:17:4)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 日志分析: pay on every successful execution, archive only at completion (0.2181ms)
+  Error: 购买缺少技能 B。
+      at Module.buy (file:///E:/Projects/escape_velocity/src/engine.js:146:258)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:17:4)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 集中攻坚: pay on every successful execution, archive only at completion (0.4354ms)
+  Error: 职场履职只能放在工作白天。
+      at Module.place (file:///E:/Projects/escape_velocity/src/engine.js:186:93)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:17:29)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 工作交接: pay on every successful execution, archive only at completion (0.2882ms)
+  Error: 职场履职只能放在工作白天。
+      at Module.place (file:///E:/Projects/escape_velocity/src/engine.js:186:93)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:17:29)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 成果汇报: pay on every successful execution, archive only at completion (0.193ms)
+  Error: 购买缺少技能 W。
+      at Module.buy (file:///E:/Projects/escape_velocity/src/engine.js:146:258)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:17:4)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 弹性授权: pay on every successful execution, archive only at completion (0.1752ms)
+  Error: 购买缺少技能 W。
+      at Module.buy (file:///E:/Projects/escape_velocity/src/engine.js:146:258)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:17:4)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 争取双休: pay on every successful execution, archive only at completion (0.1563ms)
+  Error: 购买缺少技能 WW。
+      at Module.buy (file:///E:/Projects/escape_velocity/src/engine.js:146:258)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:17:4)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 招募伙伴: pay on every successful execution, archive only at completion (0.1489ms)
+  Error: 购买缺少技能 C。
+      at Module.buy (file:///E:/Projects/escape_velocity/src/engine.js:146:258)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:17:4)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 提案汇报: pay on every successful execution, archive only at completion (0.1035ms)
+  Error: 购买缺少技能 W。
+      at Module.buy (file:///E:/Projects/escape_velocity/src/engine.js:146:258)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:17:4)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 垫资推进: pay on every successful execution, archive only at completion (0.0916ms)
+  Error: 购买缺少技能 W。
+      at Module.buy (file:///E:/Projects/escape_velocity/src/engine.js:146:258)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:17:4)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:15:39
+✖ 流程验收: pay on every successful execution, archive only at completion (0.0859ms)
+  Error: 购买缺少技能 W。
+      at Module.buy (file:///E:/Projects/escape_velocity/src/engine.js:146:258)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:17:4)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:22:1
+✖ sanity, cash and inspection gates prevent growth progress and payment (0.3066ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:29:1
+✖ night is -1, full Sunday -2; structural support never accumulates and unaffordable support returns (0.2644ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:17:93
+      at Array.map (<anonymous>)
+      at occupiedHours (file:///E:/Projects/escape_velocity/src/engine.js:17:65)
+      at slotHours (file:///E:/Projects/escape_velocity/src/engine.js:18:31)
+      at sundayStress (file:///E:/Projects/escape_velocity/src/engine.js:39:92)
+      at scheduleStress (file:///E:/Projects/escape_velocity/src/engine.js:40:56)
+      at sanityState (file:///E:/Projects/escape_velocity/src/engine.js:54:208)
+      at Module.syncSanity (file:///E:/Projects/escape_velocity/src/engine.js:66:42)
+      at rig (file:///E:/Projects/escape_velocity/tests/helpers.mjs:12:268)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:30:32)
+
+test at tests\v31-mechanics.test.mjs:36:1
+✖ capital locks four, moving does not pay again, withdrawal refunds once (0.1933ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at canPlace (file:///E:/Projects/escape_velocity/src/engine.js:164:7)
+      at Module.place (file:///E:/Projects/escape_velocity/src/engine.js:186:47)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:37:51)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:45:1
+✖ inspiration generation: choose position, pay once, reload, retain until occupied (0.8874ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:17:93
+      at Array.map (<anonymous>)
+      at occupiedHours (file:///E:/Projects/escape_velocity/src/engine.js:17:65)
+      at slotHours (file:///E:/Projects/escape_velocity/src/engine.js:18:31)
+      at sundayStress (file:///E:/Projects/escape_velocity/src/engine.js:39:92)
+      at scheduleStress (file:///E:/Projects/escape_velocity/src/engine.js:40:56)
+      at sanityState (file:///E:/Projects/escape_velocity/src/engine.js:54:208)
+      at Module.syncSanity (file:///E:/Projects/escape_velocity/src/engine.js:66:42)
+      at rig (file:///E:/Projects/escape_velocity/tests/helpers.mjs:12:268)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:46:32)
+
+test at tests\v31-mechanics.test.mjs:55:1
+✖ residency requires two distinct empty nights and does not partly charge (0.5529ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:61:1
+✖ newly generated inspiration enables later income in the same week; source can be skipped (7.8195ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:66:1
+✖ creative support remains when inspiration income gate fails, but vanishes when caught (0.2506ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:71:1
+✖ material notes spend a chosen marker, free acquisition still gates skills, leftovers discarded (0.2192ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:81:1
+✖ draw then discard same week resumes parallel queue after every reload without duplicating income (0.1651ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:87:1
+✖ ordinary repeated search pays before reveal, preserves market, discards leftovers and keeps source (0.1389ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:17:93
+      at Array.map (<anonymous>)
+      at occupiedHours (file:///E:/Projects/escape_velocity/src/engine.js:17:65)
+      at slotHours (file:///E:/Projects/escape_velocity/src/engine.js:18:31)
+      at sundayStress (file:///E:/Projects/escape_velocity/src/engine.js:39:92)
+      at scheduleStress (file:///E:/Projects/escape_velocity/src/engine.js:40:56)
+      at sanityState (file:///E:/Projects/escape_velocity/src/engine.js:54:208)
+      at Module.syncSanity (file:///E:/Projects/escape_velocity/src/engine.js:66:42)
+      at rig (file:///E:/Projects/escape_velocity/tests/helpers.mjs:12:268)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:88:32)
+
+test at tests\v31-mechanics.test.mjs:91:1
+✖ free draw and preview do not read hidden deck or dice, and humans stay pending (0.5733ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at resolveSlot (file:///E:/Projects/escape_velocity/src/engine.js:295:52)
+      at run (file:///E:/Projects/escape_velocity/src/engine.js:440:740)
+      at Module.preview (file:///E:/Projects/escape_velocity/src/engine.js:440:934)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:92:147)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+
+test at tests\v31-mechanics.test.mjs:96:55
+✖ B-T product: 2 successful trials, mature from third; caught does not advance; withdrawal retains (0.1626ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:96:55
+✖ B-H product: 2 successful trials, mature from third; caught does not advance; withdrawal retains (0.0778ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:101:1
+✖ parallel only fits two 4h in daytime and neither protects nor re-executes its partner (0.1617ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at canPlace (file:///E:/Projects/escape_velocity/src/engine.js:164:7)
+      at Module.place (file:///E:/Projects/escape_velocity/src/engine.js:186:47)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:102:85)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:106:1
+✖ hiring from hand avoids charging purchase price twice; archives without executing (0.1516ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:110:1
+✖ headhunter only hires revealed growth, discards other candidates, conserves real supply (0.1356ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at offer (file:///E:/Projects/escape_velocity/tests/regression-helpers-v22.mjs:13:29)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:111:39)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:116:1
+✖ hiring excludes permissions, products, duplicate skills and scheduled hand cards (0.2313ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at offer (file:///E:/Projects/escape_velocity/tests/regression-helpers-v22.mjs:13:29)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-mechanics.test.mjs:117:78)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\v31-mechanics.test.mjs:120:1
+✖ professional low-sanity conditional bonus is cash, never escape income; overtime is risky (0.6256ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:125:1
+✖ weekend completes after three paid successes and activates next week only (0.2236ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:131:1
+✖ chain inspection continues only for players hit; shared rolls never extend another player risk (0.215ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:136:1
+✖ same date and 8h each paused once; repeated inspection round never fines twice (0.1429ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:140:1
+✖ professional, holiday, team-blocked and protected cards do not trigger further inspection (0.5475ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-mechanics.test.mjs:145:1
+✖ cash deferred until weekend cannot pay execution costs; escaped income has no cap (0.2004ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-ui.test.mjs:7:1
+✖ inspiration UI offers only empty nights and an explicit unpaid skip (2.0745ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:17:93
+      at Array.map (<anonymous>)
+      at occupiedHours (file:///E:/Projects/escape_velocity/src/engine.js:17:65)
+      at slotHours (file:///E:/Projects/escape_velocity/src/engine.js:18:31)
+      at sundayStress (file:///E:/Projects/escape_velocity/src/engine.js:39:92)
+      at scheduleStress (file:///E:/Projects/escape_velocity/src/engine.js:40:56)
+      at sanityState (file:///E:/Projects/escape_velocity/src/engine.js:54:208)
+      at Module.syncSanity (file:///E:/Projects/escape_velocity/src/engine.js:66:42)
+      at rig (file:///E:/Projects/escape_velocity/tests/helpers.mjs:12:268)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v31-ui.test.mjs:8:32)
+
+test at tests\v31-ui.test.mjs:12:1
+✖ creative search UI exposes token choice and free acquisition with skill gates (0.8889ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v31-ui.test.mjs:19:1
+✖ delivery UI offers unplaced hand cards without exposing scheduled cards as discard targets (0.3998ms)
+  TypeError: Cannot read properties of undefined (reading 'hours')
+      at file:///E:/Projects/escape_velocity/src/engine.js:26:66
+      at Array.filter (<anonymous>)
+      at resolvingCards (file:///E:/Projects/escape_velocity/src/engine.js:26:46)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:91
+      at Array.some (<anonymous>)
+      at file:///E:/Projects/escape_velocity/src/engine.js:144:83
+      at Array.filter (<anonymous>)
+      at advance (file:///E:/Projects/escape_velocity/src/engine.js:144:55)
+      at Module.pass (file:///E:/Projects/escape_velocity/src/engine.js:148:79)
+      at lock (file:///E:/Projects/escape_velocity/tests/helpers.mjs:6:54)
+
+test at tests\v32-markers.test.mjs:73:1
+✖ hire charges full target cost and only archives after two actual hires (0.4142ms)
+  Error: 请选择尚未重复持有或归档的I级成长牌。
+      at Module.chooseHire (file:///E:/Projects/escape_velocity/src/engine.js:351:26)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v32-markers.test.mjs:74:165)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)

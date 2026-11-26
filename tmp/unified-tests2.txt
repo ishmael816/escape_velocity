@@ -1,0 +1,177 @@
+✔ 2–4 players: all passes advance five stages without free resources (3.8433ms)
+✔ a Monday skip retains Tuesday purchase and later arrangement (2.0327ms)
+✔ reload preserves partial stages and next week rotates seats (1.6602ms)
+✔ skipping all stages still executes later days, inspection and support (9.7595ms)
+✔ escaped players are excluded from every fixed stage and reservation (0.3483ms)
+✔ studio preserves every source card, event and mechanic in JSON round trips (7.0492ms)
+✔ new cards have distinct IDs and invalid engine combinations cannot be applied (8.9686ms)
+✔ edited special-effect values appear in both preview and generated documentation (2.0416ms)
+✔ edited inspiration search count is used by the actual settlement engine (5.8863ms)
+✔ local apply backs up source, updates all generated files and rejects stale writes (45.8177ms)
+✔ fixed phases enforce two procurements, free Wednesday adjustments and two new placements (11.2051ms)
+✔ reservation requires an empty free morning, counts physical occupancy and excludes temporary weekends (0.9047ms)
+✔ reserve is free, refills immediately, preserves supply and cannot be replaced, used or discarded (4.3615ms)
+✔ unbought reservation persists through later weeks and is private and non-discardable (2.452ms)
+✔ weekend queue follows rotated seats and grants one choice even with both free mornings (0.7841ms)
+✔ refresh protection forbids refreshing, but still allows weekend reservation (0.4262ms)
+✔ a hit can chase once, but never follows a second hit in the same round (11.1722ms)
+✔ each advertised round gets its own chase, while a previously hit date ends a round (1.0867ms)
+✔ a miss ends only that player participation; protected cards do not trigger chasing (1.2856ms)
+✔ caught support retains sanity, waives execution fees, and cannot trigger a low sanity event (2.4843ms)
+✔ mixed income/support and negative sanity remain on the board when caught (0.4908ms)
+✔ caught growth retains its progress and does not pay or advance (0.6848ms)
+✔ only exact matching physical faces are used; revised rules use live rendering (0.6987ms)
+✔ first purchase marks only the replacement as new and renders twelve offers (2.6248ms)
+✔ restocking counts printed income and attached markers each week without accumulating income (12.1818ms)
+✔ focused delivery charges on both weeks and awards completion only once (1.5532ms)
+✔ selling courses requires prior technical growth and free inspiration search stays in level I (0.4041ms)
+✔ payroll transferred to Dark Plans stops wages, earns income once, and returns on withdrawal (1.2036ms)
+✔ weekend project pays three times, cannot accept external duty, and unlocks next week only (1.3889ms)
+✔ reporting searches only I cards and management bonus excludes escape income (4.2965ms)
+✔ all six mixed-route II cards require both archives and fit the 3–4 income band (2.7696ms)
+✔ publishing consumes one real good at placement, not inspiration every week (1.0319ms)
+✔ inspection duty protects a hit but does not cancel the rolled chase or remain attached (1.4079ms)
+✔ event split replaces own and opponents events before dice, excludes escaped players and resets weekly (1.0084ms)
+✔ four I route columns and four mixed II offers use a fixed 224-card supply (3.95ms)
+✔ refresh waits for all Monday actions, follows seat order, costs no action and defers all-pass settlement (1.3779ms)
+✔ one Monday purchase cancels the free refresh for everyone (0.4374ms)
+✔ Monday rejects arrangement; Wednesday movement is free until confirmed (0.9448ms)
+✔ protection rejects another refresh atomically and still permits buying after the queue (0.7995ms)
+✔ II refill draws from the common deck regardless of old offer color (0.5028ms)
+✔ refresh queue and protections survive reload; invalid targets do not mutate state (2.9734ms)
+✔ exhausted route reuses cards without losing supply or creating duplicates (0.7441ms)
+✔ old display migration is idempotent and preserves all cards (0.7218ms)
+✔ protection expires next week and escaped players do not join Monday refresh (1.6158ms)
+✔ 16-offer save shrinks to 12 while preserving queue, protected rows and ownership (0.6392ms)
+✔ voluntary planning completion uses ordinary passes, never skips an unmarked player (3.004ms)
+✔ completion can be cancelled between turns, survives reload, and expires after its week (2.5013ms)
+✔ completion stops before resolution and cannot consume a pending human search (3.8127ms)
+✔ completion cannot mark another turn, a bot, or a finished phase (1.2372ms)
+✔ staggered winners leave play; N−1 ends without an extra week (1.8807ms)
+✔ retired board stays frozen through events, support fees, search and reload (9.0251ms)
+✔ rotated rounds skip two retired seats and preserve partial passes on reload (0.7147ms)
+✔ early settlement still executes Sunday for remaining players (2.365ms)
+✔ all focus cards have executable rewards and explicit card text (3.4672ms)
+✔ sanity 6 rewards cash while writing and business keep printed income (6.9352ms)
+✔ technical search rewards sanity 6 with four choices and cash, without requiring skills (0.8234ms)
+✔ creative free search spends inspiration and scales from two to three I candidates (1.3753ms)
+✔ below bonus upgrades to two rather than stacking three at sanity 6 (8.2049ms)
+✔ mature subscription has three income and sanity 6 adds cash (0.6773ms)
+✔ capital investment gives cash at sanity 8 without extra escape income (0.9901ms)
+✔ painting spends one inspiration for a 50 percent four-cash bonus, never extra side income (6.9655ms)
+✔ 12 physical events preserve 8 inspections, five conditional risks, one permanent loss at zero (0.2428ms)
+✔ event eligibility uses paid support after inspection; no repeated risk checks (1.7095ms)
+✔ discard choices are atomic, resumable, cannot skip, and process multiple players once (1.6885ms)
+✔ withdraw releases principal and duty, clears progress and automatic markers, excludes support and growth (0.7884ms)
+✔ zero-sanity discard removes one board card and clears markers; no eligible target is harmless (0.7676ms)
+✔ hospital pauses all periods, refunds paused support, preserves progress and charges no fine (0.5358ms)
+✔ hospital pauses an 8h card exactly once, does not leak to next week, and ignores retired seats (0.2764ms)
+✔ forecast does not draw penalties or read dice, and labels the omitted event (1.6934ms)
+✔ studio rejects unsupported focus and dangerous permanent-loss thresholds (1.8908ms)
+✖ v23 UI: explicit protection target, growth action, old-save preservation and correct export version (36.5256ms)
+✔ UI feedback clears after a valid action, new game and timeout; failed actions retain the latest error (38.2473ms)
+✖ UI completion requires explicit risk confirmation, stops before dice, and leaves search to the player (36.4521ms)
+✔ UI reload pauses before bot actions; resume and cancel do not buy or erase prior consent (7.9115ms)
+✔ opening help interrupts pending automatic passes until the dialog is closed (11.9019ms)
+✔ Monday row refresh UI blocks ordinary actions, changes only its row, then hands over (8.8797ms)
+✔ reload with a pending refresh restores controls for its owner only (7.4867ms)
+✔ II refresh button replaces only the selected card and uses the single free choice (5.8725ms)
+✔ human event choice works after reload, advances seats, saves, and preserves the previous rules save (28.2248ms)
+✔ 56 definitions, 224 physical cards, fixed supply and generated docs agree (8.8022ms)
+✔ same empty night stacks inspiration; whole-pile conversion progresses only on success (4.1752ms)
+✔ placing on an inspired night clears the full pile and cannot restore it (0.873ms)
+✔ invalid choice is atomic and pending choice survives JSON reload (6.9854ms)
+✔ automatic pipeline archives, replays and does not grant immunity (1.0109ms)
+✔ same-name archives count once as skill but twice for sale course (0.7204ms)
+✔ below bonus needs touching income and successful execution, resets each week (1.1973ms)
+✔ 8h adjacency does not skip gaps and below means the night (0.2399ms)
+✔ goods placement costs three per missing item; withdrawal restores stock (0.5527ms)
+✔ trading sells investment tokens and revenue is not escape income (0.5973ms)
+✖ wholesale buys an indivisible batch; retail sells two and leaves one (1.0605ms)
+✔ preorder can fund its own purchase without double-crediting cash (1.0112ms)
+✔ duty stays in salary and cannot be attached during placement (0.685ms)
+✔ cash placement fee is paid on deployment only, including after withdrawal (0.568ms)
+✔ artist takes one inspiration per distinct empty night on deployment and moves at most two from distinct nights and scores the same visible pile each week (1.2903ms)
+✔ artist with an empty pile scores its base income, and saved artist markers stay on the card (0.3442ms)
+✔ a full branded counter sells one for five cash without side income (0.9462ms)
+✔ a later trade changes the displayed shelf value for the same weekly bill (0.4738ms)
+✔ Agent reads other cards existing automatic markers, without creating new ones (0.6769ms)
+✔ hire charges full target cost and only archives after two actual hires (1.3192ms)
+✔ unaffordable support withdraws; auto discounts but never makes fees negative (0.8616ms)
+✔ all 56 card definitions resolve or produce a legal resumable choice (19.5386ms)
+✔ chain inspection stops after one follow-up even when it hits (9.3934ms)
+✔ 8h hit and repeated inspection charge each actual activity only once (0.7616ms)
+✔ duty and working professional cards do not extend an inspection chain (1.9192ms)
+✔ earlier income cannot pay a later growth execution fee before weekly payout (0.6717ms)
+✔ empty nights never generate inspiration automatically (1.7821ms)
+✔ night and full Sunday costs use occupancy; support does not accumulate (1.7429ms)
+✔ discarding a replayable archive preserves one physical card and clears markers (0.378ms)
+✔ marker selection UI exposes sources and occupied nights are excluded (0.6713ms)
+✔ shelf placement shows fixed unit price, capacity and duty choice even with a legacy rate (0.2595ms)
+ℹ tests 110
+ℹ suites 0
+ℹ pass 107
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 559.6632
+
+✖ failing tests:
+
+test at tests\ui-experience-v23.test.mjs:6:1
+✖ v23 UI: explicit protection target, growth action, old-save preservation and correct export version (36.5256ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(download.includes('v34'))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-experience-v23.test.mjs:29:187)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\ui-planning-completion-v24.1.test.mjs:18:1
+✖ UI completion requires explicit risk confirmation, stops before dice, and leaves search to the player (36.4521ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'choose' !== 'lane'
+  
+      at file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:25:55
+      at harness (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:15:61)
+      at async TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:20:2)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'choose',
+    expected: 'lane',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v32-markers.test.mjs:63:1
+✖ wholesale buys an indivisible batch; retail sells two and leaves one (1.0605ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  50 !== 55
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v32-markers.test.mjs:67:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 50,
+    expected: 55,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

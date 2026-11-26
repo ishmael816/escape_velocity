@@ -1,0 +1,11 @@
+{
+  "name": "escape-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "verify": "node verify.mjs",
+    "verify:combos": "node verify-combos.mjs",
+    "verify:trace": "node verify-trace.mjs"
+  }
+}

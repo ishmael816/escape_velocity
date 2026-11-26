@@ -1,0 +1,100 @@
+{
+  "paired": {
+    "games": 168,
+    "ended": 167,
+    "gameWeeksMean": 7.7023809523809526,
+    "mixedShare": 0.5104166666666666,
+    "policies": {
+      "basic": {
+        "n": 48,
+        "escapeN": 27,
+        "share": 0.46875,
+        "week": 9.222222222222221,
+        "cards": 7.222222222222222,
+        "maintenance": 2.259259259259259,
+        "idleP90": 3
+      },
+      "W": {
+        "n": 48,
+        "escapeN": 34,
+        "share": 0.5520833333333334,
+        "week": 7.764705882352941,
+        "cards": 6.323529411764706,
+        "maintenance": 1.6176470588235294,
+        "idleP90": 2
+      },
+      "A": {
+        "n": 48,
+        "escapeN": 35,
+        "share": 0.6875,
+        "week": 7.0285714285714285,
+        "cards": 6.714285714285714,
+        "maintenance": 1.1428571428571428,
+        "idleP90": 2
+      },
+      "B": {
+        "n": 48,
+        "escapeN": 34,
+        "share": 0.5833333333333334,
+        "week": 7.676470588235294,
+        "cards": 6.676470588235294,
+        "maintenance": 2.323529411764706,
+        "idleP90": 2
+      },
+      "C": {
+        "n": 48,
+        "escapeN": 36,
+        "share": 0.6770833333333334,
+        "week": 7.055555555555555,
+        "cards": 6.611111111111111,
+        "maintenance": 1.9444444444444444,
+        "idleP90": 2
+      },
+      "mixed": {
+        "n": 48,
+        "escapeN": 32,
+        "share": 0.5104166666666666,
+        "week": 7.53125,
+        "cards": 5.75,
+        "maintenance": 1.59375,
+        "idleP90": 1
+      },
+      "repeat": {
+        "n": 48,
+        "escapeN": 0,
+        "share": 0,
+        "week": null,
+        "cards": null,
+        "maintenance": null,
+        "idleP90": 4
+      }
+    }
+  },
+  "pairedConstruction": {
+    "1": 7,
+    "2": 66,
+    "3": 88,
+    "4": 36,
+    "5": 1
+  },
+  "multiplayer": {
+    "games": 126,
+    "ended": 126,
+    "endedBy24": 126,
+    "escaped": 313,
+    "construction": {
+      "0": 8,
+      "1": 10,
+      "2": 54,
+      "3": 146,
+      "4": 89,
+      "5": 5,
+      "6": 1
+    },
+    "weeksMean": 8.61111111111111,
+    "weekRange": [
+      5,
+      15
+    ]
+  }
+}

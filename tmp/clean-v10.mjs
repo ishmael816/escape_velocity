@@ -1,0 +1,8 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+function edit(path,fn){writeFileSync(path,fn(readFileSync(path,'utf8')));}
+edit('src/cards.js',s=>s.replace('inspectionAccountability:1,',''));
+edit('src/engine.js',s=>s.replaceAll('accountability:0,','').replaceAll('p.accountability=0;',''));
+edit('src/app.js',s=>s.replace(' / 每张 +${game.config.inspectionAccountability}问责','').replace(' · 当周问责 ${E.sanityState(game,p).accountability}','').replace('；每张问责 +${game.config.inspectionAccountability}，整项暂停','；整项暂停（罚款为首测值）').replace('－日程压力－问责','－日程压力').replace('撤回释放压力，问责下周清零。','撤回释放压力。').replace("inspectionAccountability:'每张抓包问责',",'').replace("caught=(full?E.coveredSlots(getCard(list[0]),s):[s]).some(t=>E.inspected(game,p,t))","caught=list.some(c=>!getCard(c).professional&&E.coveredSlots(getCard(c),s).some(t=>E.inspected(game,p,t)&&!(getCard(c).hours===2&&p.protectedSlot===slotKey(t))))"));
+edit('scripts/simulate.mjs',s=>s.replace("STARTERS:['nap']","STARTERS:['A02']").replace('income:g.players.map(p=>p.income)','income:g.history.at(-1).players.map(p=>p.income)'));
+edit('docs/dice-design-v0.10.md',s=>s.replace('抓包罚款及问责幅度仍待按小额经济重标。本稿不沿用旧大数值宣称平衡，也不视为取消处罚。概率检查只验证命中，不模拟未定的处罚链。','抓包暂停活动并按每 2h 罚 1 钱（首测可调）；不改变理智，没有问责指标。概率检查只验证命中。').replace('避免“暂停收入＋罚钱＋问责”叠加导致连续几周无法发展','观察暂停收入和罚钱是否导致连续几周无法发展'));
+edit('docs/cardpool-design-v0.10.md',s=>s.replaceAll('－当周问责','').replace('罚款与问责仍待按新币值重标。','首测罚款每 2h 为 1 钱，活动暂停；无额外理智惩罚。').replace('6. 无色最低理智：问责可能恰好帮助低门槛牌触发，但查中的活动仍失败、罚款照付；检验是否出现故意挨罚获利。不为此提前增加另一条隐藏理智轨道。','6. 无色最低理智：通过在场压力达到上限门槛；抓包不改变理智。检验履职牌归档解除压力后，是否影响后续低理智牌。').replace('事件罚款及问责尚未重标，不能直接拿旧事件数值宣称测试通过','事件罚款采用首测值，不能据此宣称平衡'));

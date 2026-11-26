@@ -1,0 +1,71 @@
+{
+  "games": 168,
+  "ended": 168,
+  "gameWeeksMean": 7.875,
+  "mixedShare": 0.6770833333333334,
+  "policies": {
+    "basic": {
+      "n": 48,
+      "escapeN": 24,
+      "share": 0.4166666666666667,
+      "week": 9.333333333333334,
+      "cards": 7.083333333333333,
+      "maintenance": 2.5833333333333335,
+      "idleP90": 2
+    },
+    "W": {
+      "n": 48,
+      "escapeN": 30,
+      "share": 0.5104166666666666,
+      "week": 7.766666666666667,
+      "cards": 5.9,
+      "maintenance": 2.1666666666666665,
+      "idleP90": 2
+    },
+    "A": {
+      "n": 48,
+      "escapeN": 34,
+      "share": 0.59375,
+      "week": 7.705882352941177,
+      "cards": 6.764705882352941,
+      "maintenance": 1.3529411764705883,
+      "idleP90": 2
+    },
+    "B": {
+      "n": 48,
+      "escapeN": 36,
+      "share": 0.6145833333333334,
+      "week": 8.25,
+      "cards": 6.388888888888889,
+      "maintenance": 2.8333333333333335,
+      "idleP90": 2
+    },
+    "C": {
+      "n": 48,
+      "escapeN": 39,
+      "share": 0.6875,
+      "week": 7.615384615384615,
+      "cards": 6.512820512820513,
+      "maintenance": 2.3846153846153846,
+      "idleP90": 2
+    },
+    "mixed": {
+      "n": 48,
+      "escapeN": 40,
+      "share": 0.6770833333333334,
+      "week": 7.425,
+      "cards": 5.575,
+      "maintenance": 1.5,
+      "idleP90": 1
+    },
+    "repeat": {
+      "n": 48,
+      "escapeN": 0,
+      "share": 0,
+      "week": null,
+      "cards": null,
+      "maintenance": null,
+      "idleP90": 5
+    }
+  }
+}

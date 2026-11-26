@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import {CARDS,ADVANCED} from '../src/cards.js';
+let c=fs.readFileSync('src/cards.js','utf8');
+for(const d of CARDS.filter(d=>d.skill&&d.income))delete d.income;
+c=c.replace(/export const CARDS = [\s\S]*?;/,`export const CARDS = ${JSON.stringify(CARDS,null,2)};`);fs.writeFileSync('src/cards.js',c);
+let s=fs.readFileSync('scripts/audit-v8.mjs','utf8').replaceAll('v0.8','v0.9');
+s=s.replace("import {getCard} from '../src/cards.js';","import {getCard} from '../src/cards.js';\nimport assert from 'node:assert/strict';");
+s=s.replace('E.botAct(g);',"E.botAct(g);\n   for(const q of g.players)assert.equal(q.sanity,E.sanityState(g,q).value,'derived sanity invariant');");
+s=s.replace('const startResolve=g.logs.length;E.resolveAll(g);','const startResolve=g.logs.length;E.resolveAll(g);for(const q of g.players)assert.equal(q.sanity,E.sanityState(g,q).value);');
+fs.writeFileSync('scripts/audit-v9.mjs',s);
+let basic=fs.readFileSync('scripts/audit-basic-v8.mjs','utf8').replaceAll('v0.8','v0.9');
+basic=basic.replace('and one-shot recovery','and no recovery');
+basic=basic.replace("const lane=p.sanity<4?'4':supply<demand+1?'4':", "const lane=supply<demand+1?'4':");
+fs.writeFileSync('scripts/audit-basic-v9.mjs',basic);

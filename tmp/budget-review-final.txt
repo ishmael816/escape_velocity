@@ -1,0 +1,94 @@
+{
+  "paired": {
+    "escaped": 195,
+    "successfulIncomeCardsRequiringTwoSkills": {
+      "1": 2,
+      "2": 73,
+      "3": 86,
+      "4": 34
+    },
+    "threeOrFour": 120,
+    "meanCash": 27.646153846153847
+  },
+  "mixed": {
+    "escaped": 29,
+    "successfulIncomeCardsRequiringTwoSkills": {
+      "2": 2,
+      "3": 14,
+      "4": 13
+    },
+    "threeOrFour": 27,
+    "meanCash": 21.620689655172413
+  },
+  "multiplayer": {
+    "games": 126,
+    "ended": 126,
+    "endedBy24": 126,
+    "meanWeeks": 8.492063492063492,
+    "weeks": [
+      5,
+      15
+    ],
+    "construction": {
+      "escaped": 307,
+      "successfulIncomeCardsRequiringTwoSkills": {
+        "0": 7,
+        "1": 7,
+        "2": 60,
+        "3": 143,
+        "4": 89,
+        "5": 1
+      },
+      "threeOrFour": 232,
+      "meanCash": 31.47231270358306
+    },
+    "byPlayerCount": {
+      "2": {
+        "escaped": 33,
+        "successfulIncomeCardsRequiringTwoSkills": {
+          "1": 1,
+          "2": 12,
+          "3": 15,
+          "4": 5
+        },
+        "threeOrFour": 20,
+        "meanCash": 25.90909090909091
+      },
+      "3": {
+        "escaped": 92,
+        "successfulIncomeCardsRequiringTwoSkills": {
+          "0": 2,
+          "1": 2,
+          "2": 17,
+          "3": 43,
+          "4": 27,
+          "5": 1
+        },
+        "threeOrFour": 70,
+        "meanCash": 31.282608695652176
+      },
+      "4": {
+        "escaped": 182,
+        "successfulIncomeCardsRequiringTwoSkills": {
+          "0": 5,
+          "1": 4,
+          "2": 31,
+          "3": 85,
+          "4": 57
+        },
+        "threeOrFour": 142,
+        "meanCash": 32.57692307692308
+      }
+    }
+  },
+  "demoBots": {
+    "games": 36,
+    "ended": 36,
+    "meanWeeks": 7.888888888888889,
+    "weeks": [
+      6,
+      11
+    ],
+    "cashAtEscape": 18.35164835164835
+  }
+}

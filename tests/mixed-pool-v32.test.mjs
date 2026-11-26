@@ -45,7 +45,7 @@ test('weekend project pays three times, cannot accept external duty, and unlocks
  (E.findPlacement(g.players[0],c.uid)?adjustmentTurn:placementTurn)(g);E.place(g,0,c.uid,{day:0,period:0});
  for(let week=1;week<=3;week++){
   const money=p.money;finish(g);assert.equal(p.money,money-2+g.config.salary+5+(week===3?3:0));assert.equal(p.weekend,false);assert.equal(p.duty,5);
-  if(week<3){assert.equal(c.progress,week);assert.equal(c.progressCoins,week);assert(E.findPlacement(p,c.uid));}
+  if(week<3){assert.equal(c.progress,week);assert.equal(c.progressCoins,undefined);assert(E.findPlacement(p,c.uid));}
   else{assert.equal(p.weekendFrom,4);assert(p.skills.some(x=>x.uid===c.uid));assert.equal(E.findPlacement(p,c.uid),null);}
   next(g);
  }
@@ -83,9 +83,9 @@ test('inspection duty protects a hit but does not cancel the rolled chase or rem
 
 test('event split replaces own and opponents events before dice, excludes escaped players and resets weekly',()=>{
  const g=make({playerCount:3,startMoney:60,startSanity:1}),p=g.players[0],c=scheduled(g,'W15',0);g.players[2].escaped=true;
- const bonus=EVENTS.findIndex(e=>e.kind==='bonus'),check=EVENTS.findIndex(e=>e.inspectionCount===1);g.inspectionDeck=[check,bonus];lock(g);E.resolveAll(g);
+ const bonus=EVENTS.findIndex(e=>e.effect==='bonus'),check=EVENTS.findIndex(e=>e.inspectionCount===1);g.inspectionDeck=[check,bonus];lock(g);E.resolveAll(g);
  assert.equal(g.opportunity.stage,'event-split');assert.equal(g.inspectionResolved,false);const before=structuredClone(g);assert.throws(()=>E.chooseActivity(g,0,7));assert.deepEqual(g,before);
  E.chooseActivity(g,0,0);assert.equal(E.eventFor(g,p).kind,'bonus');assert.equal(E.eventFor(g,g.players[1]).inspectionCount,1);assert.equal(g.eventOverrides[2],undefined);assert(!p.cards.includes(c));assert(!p.skills.includes(c));
- finish(g);assert.equal(p.settlement.eventMoney,EVENTS[bonus].gain.money);assert.equal(g.players[1].settlement.eventMoney,0);assert.equal(g.inspection.chains.length,1);
+ finish(g);assert.equal(p.settlement.eventMoney,0);assert.equal(g.players[1].settlement.eventMoney,0);assert.equal(g.inspection.chains.length,1);
  next(g);assert.deepEqual(g.eventOverrides,{});
 });

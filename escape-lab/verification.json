@@ -1,0 +1,3991 @@
+{
+  "version": "0.3.0",
+  "checks": [
+    "64张单一牌堆与固定种子复现",
+    "左侧同层同色连接、列内从上到下、每回合一张",
+    "每条竖接点生产1、横接点传递1，按列兑现",
+    "一次性先弃置；失去上方或左方支撑的牌连锁回手",
+    "未执行的一次性保留；已执行的一次性不会因失去支撑回手",
+    "回手超过上限时整理手牌，再领奖和记录且只结算一次",
+    "常驻跨五次逃离保留，无剩余次数字段",
+    "封顶、双10胜利、奖励有效收益门槛",
+    "结算中序列化恢复一致",
+    "弃二换一仅进左列、长期抽牌回收与卡牌守恒",
+    "第七列第二层需要14张支撑、七列收益表",
+    "公共奖励最多四份、每次逃离只给一份",
+    "四色接口完整、等量、可互通；白色不是万能接口"
+  ],
+  "policy": "每两轮准备后逃离；优先永久、纵向匹配、未满轨道；最多前四列；自动结算同界面。500手截断；非最优策略。",
+  "summary": [
+    {
+      "players": 1,
+      "runs": 50,
+      "finished": 46,
+      "min": 5,
+      "median": 9,
+      "max": 24,
+      "in5to7": 15,
+      "meanTurns": 36.5
+    },
+    {
+      "players": 2,
+      "runs": 50,
+      "finished": 49,
+      "min": 5,
+      "median": 8,
+      "max": 20,
+      "in5to7": 23,
+      "meanTurns": 27.7
+    },
+    {
+      "players": 3,
+      "runs": 50,
+      "finished": 50,
+      "min": 5,
+      "median": 7,
+      "max": 20,
+      "in5to7": 28,
+      "meanTurns": 23.7
+    },
+    {
+      "players": 4,
+      "runs": 50,
+      "finished": 50,
+      "min": 4,
+      "median": 8,
+      "max": 20,
+      "in5to7": 20,
+      "meanTurns": 15.4
+    }
+  ],
+  "sample": [
+    {
+      "players": 1,
+      "seed": 1,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        3,
+        3,
+        4,
+        4,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 2,
+      "maxCols": 4,
+      "won": false,
+      "escapes": null,
+      "turns": null,
+      "curve": []
+    },
+    {
+      "players": 1,
+      "seed": 3,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 17,
+      "turns": 51,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 4,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 5,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 20,
+      "turns": 60,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "players": 1,
+      "seed": 1,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        3,
+        3,
+        4,
+        4,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 2,
+      "maxCols": 4,
+      "won": false,
+      "escapes": null,
+      "turns": null,
+      "curve": []
+    },
+    {
+      "players": 1,
+      "seed": 3,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 17,
+      "turns": 51,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 4,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 5,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 20,
+      "turns": 60,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 6,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 23,
+      "turns": 69,
+      "curve": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 7,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 11,
+      "turns": 33,
+      "curve": [
+        0,
+        1,
+        4,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 8,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        3,
+        4,
+        3,
+        3,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 9,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 10,
+      "maxCols": 4,
+      "won": false,
+      "escapes": null,
+      "turns": null,
+      "curve": []
+    },
+    {
+      "players": 1,
+      "seed": 11,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        1,
+        1,
+        3,
+        1,
+        1,
+        3,
+        5,
+        1,
+        4
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 12,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 13,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        3,
+        4,
+        5,
+        5,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 14,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        4,
+        5,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 15,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 16,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        5,
+        4,
+        3
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 17,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 15,
+      "turns": 45,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 18,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 5,
+      "turns": 15,
+      "curve": [
+        3,
+        3,
+        4,
+        4,
+        6
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 19,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 18,
+      "turns": 54,
+      "curve": [
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 20,
+      "maxCols": 4,
+      "won": false,
+      "escapes": null,
+      "turns": null,
+      "curve": []
+    },
+    {
+      "players": 1,
+      "seed": 21,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        3,
+        3,
+        3,
+        6,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 22,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 20,
+      "turns": 60,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 23,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        2
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 24,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 18,
+      "turns": 54,
+      "curve": [
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 25,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 14,
+      "turns": 42,
+      "curve": [
+        1,
+        3,
+        1,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 26,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 18,
+      "turns": 54,
+      "curve": [
+        0,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 27,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        1,
+        1,
+        1,
+        4,
+        3,
+        3,
+        3,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 28,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 20,
+      "turns": 60,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 29,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 12,
+      "turns": 36,
+      "curve": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 30,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 18,
+      "turns": 54,
+      "curve": [
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 31,
+      "maxCols": 4,
+      "won": false,
+      "escapes": null,
+      "turns": null,
+      "curve": []
+    },
+    {
+      "players": 1,
+      "seed": 32,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        3,
+        4,
+        3,
+        3,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 33,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 20,
+      "turns": 60,
+      "curve": [
+        0,
+        0,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 34,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        1,
+        3,
+        4,
+        4,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 35,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        1,
+        1,
+        3,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 36,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        1,
+        1,
+        3,
+        4,
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 37,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        3,
+        1,
+        3,
+        3,
+        5,
+        4
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 38,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        4,
+        3,
+        5,
+        4,
+        2
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 39,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 20,
+      "turns": 60,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 40,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 17,
+      "turns": 51,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 41,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        1,
+        1,
+        4,
+        6,
+        5,
+        3
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 42,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        1,
+        3,
+        5,
+        5,
+        3,
+        3
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 43,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 20,
+      "turns": 60,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 44,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 19,
+      "turns": 57,
+      "curve": [
+        0,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 45,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 17,
+      "turns": 51,
+      "curve": [
+        1,
+        1,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 46,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 5,
+      "turns": 15,
+      "curve": [
+        3,
+        4,
+        6,
+        4,
+        3
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 47,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 16,
+      "turns": 48,
+      "curve": [
+        1,
+        1,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 48,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 24,
+      "turns": 72,
+      "curve": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 49,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 14,
+      "turns": 42,
+      "curve": [
+        1,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 1,
+      "seed": 50,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        3,
+        6,
+        8,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 1,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        3,
+        4,
+        3,
+        3,
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 2,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 3,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        3,
+        4,
+        1,
+        5,
+        4,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 4,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 20,
+      "turns": 60,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 5,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 18,
+      "turns": 54,
+      "curve": [
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 6,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        1,
+        3,
+        1,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 7,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        3,
+        6,
+        3,
+        3,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 8,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        1,
+        3,
+        3,
+        4,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 9,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 19,
+      "turns": 57,
+      "curve": [
+        0,
+        0,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 10,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 5,
+      "turns": 15,
+      "curve": [
+        3,
+        3,
+        6,
+        6,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 11,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        3,
+        3,
+        4,
+        2,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 12,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 13,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 10,
+      "turns": 30,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        5,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 14,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        3,
+        3,
+        3,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 15,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 5,
+      "turns": 15,
+      "curve": [
+        3,
+        3,
+        5,
+        5,
+        4
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 16,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        1,
+        7,
+        3,
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 17,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        1,
+        3,
+        5,
+        5,
+        5,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 18,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        0,
+        0,
+        3,
+        6,
+        3,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 19,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        0,
+        3,
+        4,
+        3,
+        3,
+        2,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 20,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        3,
+        3,
+        4,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 21,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 11,
+      "turns": 33,
+      "curve": [
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 22,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        1,
+        1,
+        3,
+        5,
+        4,
+        4,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 23,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        3,
+        3,
+        3,
+        3,
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 24,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 18,
+      "turns": 54,
+      "curve": [
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 25,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 26,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        1,
+        3,
+        3,
+        4,
+        6,
+        3
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 27,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 28,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        3,
+        3,
+        4,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 29,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 20,
+      "turns": 60,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 30,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        4,
+        3,
+        4,
+        3,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 31,
+      "maxCols": 4,
+      "won": false,
+      "escapes": null,
+      "turns": null,
+      "curve": []
+    },
+    {
+      "players": 2,
+      "seed": 32,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        5,
+        6,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 33,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 14,
+      "turns": 42,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 34,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        1,
+        4,
+        1,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 35,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 5,
+      "turns": 15,
+      "curve": [
+        1,
+        1,
+        9,
+        7,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 36,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        1,
+        3,
+        1,
+        3,
+        3,
+        2,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 37,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        3,
+        4,
+        3,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 38,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 20,
+      "turns": 60,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 39,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 40,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        3,
+        5,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 41,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 42,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 12,
+      "turns": 36,
+      "curve": [
+        1,
+        4,
+        4,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 43,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        4,
+        8,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 44,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 17,
+      "turns": 51,
+      "curve": [
+        0,
+        3,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 45,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        1,
+        3,
+        5,
+        3,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 46,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        3,
+        3,
+        3,
+        4,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 47,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        6,
+        5,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 48,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        3,
+        4,
+        3,
+        3,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 49,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        1,
+        1,
+        1,
+        3,
+        4,
+        3,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "players": 2,
+      "seed": 50,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        3,
+        3,
+        4,
+        1,
+        4,
+        4
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 1,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        3,
+        3,
+        3,
+        3,
+        5,
+        3
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 2,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 11,
+      "turns": 33,
+      "curve": [
+        1,
+        1,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 3,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 20,
+      "turns": 60,
+      "curve": [
+        1,
+        1,
+        3,
+        3,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 4,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 5,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        3,
+        1,
+        1,
+        3,
+        5,
+        5,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 6,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        0,
+        1,
+        3,
+        6,
+        3,
+        4,
+        3
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 7,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 8,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        3,
+        4,
+        3,
+        5,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 9,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 5,
+      "turns": 15,
+      "curve": [
+        1,
+        1,
+        3,
+        6,
+        9
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 10,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 11,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        5
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 12,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 13,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        3,
+        3,
+        5,
+        3,
+        4,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 14,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 11,
+      "turns": 33,
+      "curve": [
+        1,
+        1,
+        1,
+        4,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 15,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        1,
+        4,
+        5,
+        5,
+        3
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 16,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        1,
+        3,
+        4,
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 17,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        1,
+        4,
+        2,
+        4,
+        5,
+        4
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 18,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        6,
+        3,
+        3,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 19,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        0,
+        5,
+        3,
+        3,
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 20,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        3,
+        3,
+        4,
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 21,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        1,
+        1,
+        1,
+        4,
+        4,
+        2,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 22,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        3,
+        4,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 23,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 24,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 10,
+      "turns": 30,
+      "curve": [
+        1,
+        4,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 25,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 5,
+      "turns": 15,
+      "curve": [
+        3,
+        4,
+        5,
+        6,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 26,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        3,
+        3,
+        3,
+        4,
+        4,
+        3
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 27,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        3,
+        5,
+        4,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 28,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        3,
+        3,
+        4,
+        5,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 29,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        3,
+        5,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 30,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        3,
+        4,
+        5,
+        5,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 31,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 11,
+      "turns": 33,
+      "curve": [
+        1,
+        3,
+        1,
+        1,
+        5,
+        3,
+        0,
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 32,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 11,
+      "turns": 33,
+      "curve": [
+        1,
+        1,
+        1,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 33,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        3,
+        3,
+        4,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 34,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 10,
+      "turns": 30,
+      "curve": [
+        1,
+        4,
+        4,
+        1,
+        1,
+        2,
+        2,
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 35,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        1,
+        1,
+        5,
+        6,
+        6,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 36,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        1,
+        1,
+        9,
+        3,
+        1,
+        2,
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 37,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 27,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        5,
+        4,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 38,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        1,
+        3,
+        4,
+        4,
+        3,
+        3,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 39,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        3,
+        5,
+        5,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 40,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 41,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 12,
+      "turns": 36,
+      "curve": [
+        1,
+        1,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 42,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        1,
+        4,
+        1,
+        3,
+        7,
+        4
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 43,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        3,
+        4,
+        5,
+        4,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 44,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        3,
+        3,
+        1,
+        8,
+        3
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 45,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        1,
+        6,
+        5,
+        5,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 46,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        1,
+        4,
+        3,
+        4,
+        3,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 47,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 21,
+      "curve": [
+        1,
+        1,
+        3,
+        5,
+        4,
+        3,
+        3
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 48,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 24,
+      "curve": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 49,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        4,
+        4,
+        4,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 3,
+      "seed": 50,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 18,
+      "curve": [
+        1,
+        3,
+        5,
+        6,
+        4,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 1,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 10,
+      "turns": 16,
+      "curve": [
+        1,
+        1,
+        3,
+        3,
+        4,
+        2,
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 2,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 15,
+      "curve": [
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 3,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 16,
+      "curve": [
+        1,
+        1,
+        3,
+        4,
+        3,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 4,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 16,
+      "curve": [
+        3,
+        3,
+        3,
+        4,
+        4,
+        3
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 5,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 14,
+      "curve": [
+        0,
+        1,
+        4,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 6,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 16,
+      "curve": [
+        0,
+        0,
+        3,
+        3,
+        3,
+        2,
+        2,
+        5,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 7,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 15,
+      "curve": [
+        1,
+        3,
+        5,
+        5,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 8,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 14,
+      "curve": [
+        3,
+        4,
+        2,
+        2,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 9,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 5,
+      "turns": 12,
+      "curve": [
+        3,
+        4,
+        7,
+        5,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 10,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 12,
+      "curve": [
+        3,
+        3,
+        4,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 11,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 13,
+      "curve": [
+        3,
+        3,
+        3,
+        2,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 12,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 13,
+      "curve": [
+        3,
+        3,
+        5,
+        3,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 13,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 14,
+      "curve": [
+        1,
+        3,
+        4,
+        4,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 14,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 13,
+      "curve": [
+        1,
+        4,
+        5,
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 15,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 14,
+      "curve": [
+        1,
+        3,
+        4,
+        2,
+        2,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 16,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 16,
+      "turns": 22,
+      "curve": [
+        1,
+        1,
+        3,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 17,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 12,
+      "curve": [
+        3,
+        4,
+        4,
+        2,
+        4,
+        3
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 18,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 15,
+      "curve": [
+        1,
+        4,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 19,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 12,
+      "curve": [
+        1,
+        4,
+        5,
+        4,
+        4,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 20,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 12,
+      "curve": [
+        3,
+        3,
+        3,
+        2,
+        7,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 21,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 13,
+      "turns": 20,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        1,
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 22,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 15,
+      "curve": [
+        1,
+        3,
+        4,
+        2,
+        3,
+        4,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 23,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 11,
+      "turns": 18,
+      "curve": [
+        1,
+        1,
+        4,
+        1,
+        3,
+        1,
+        1,
+        4,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 24,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 12,
+      "curve": [
+        3,
+        4,
+        4,
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 25,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 5,
+      "turns": 13,
+      "curve": [
+        3,
+        3,
+        7,
+        6,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 26,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 14,
+      "curve": [
+        3,
+        2,
+        4,
+        2,
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 27,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 15,
+      "curve": [
+        3,
+        3,
+        2,
+        4,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 28,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 11,
+      "turns": 19,
+      "curve": [
+        0,
+        1,
+        3,
+        3,
+        2,
+        2,
+        2,
+        0,
+        1,
+        3,
+        3
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 29,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 11,
+      "turns": 17,
+      "curve": [
+        1,
+        1,
+        3,
+        3,
+        4,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 30,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 15,
+      "curve": [
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        5
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 31,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 13,
+      "turns": 23,
+      "curve": [
+        0,
+        0,
+        4,
+        1,
+        5,
+        3,
+        2,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 32,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 16,
+      "curve": [
+        1,
+        4,
+        3,
+        2,
+        4,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 33,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 14,
+      "curve": [
+        3,
+        3,
+        6,
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 34,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 11,
+      "turns": 17,
+      "curve": [
+        0,
+        1,
+        3,
+        3,
+        3,
+        4,
+        1,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 35,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 17,
+      "curve": [
+        3,
+        3,
+        2,
+        4,
+        2,
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 36,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 16,
+      "curve": [
+        3,
+        4,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 37,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 9,
+      "turns": 17,
+      "curve": [
+        1,
+        3,
+        4,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 38,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 14,
+      "curve": [
+        3,
+        3,
+        4,
+        2,
+        3,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 39,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 14,
+      "curve": [
+        1,
+        3,
+        5,
+        3,
+        3,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 40,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 20,
+      "turns": 27,
+      "curve": [
+        0,
+        0,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 41,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 16,
+      "curve": [
+        1,
+        1,
+        4,
+        4,
+        3,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 42,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 4,
+      "turns": 11,
+      "curve": [
+        3,
+        4,
+        10,
+        3
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 43,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 13,
+      "curve": [
+        3,
+        3,
+        3,
+        2,
+        3,
+        4,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 44,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 13,
+      "turns": 19,
+      "curve": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        3,
+        2,
+        0,
+        3,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 45,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 6,
+      "turns": 12,
+      "curve": [
+        3,
+        3,
+        3,
+        3,
+        5,
+        3
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 46,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 7,
+      "turns": 13,
+      "curve": [
+        0,
+        3,
+        5,
+        4,
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 47,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 12,
+      "turns": 19,
+      "curve": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 48,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 10,
+      "turns": 17,
+      "curve": [
+        1,
+        1,
+        3,
+        5,
+        4,
+        1,
+        0,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 49,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 16,
+      "curve": [
+        3,
+        4,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "players": 4,
+      "seed": 50,
+      "maxCols": 4,
+      "won": true,
+      "escapes": 8,
+      "turns": 16,
+      "curve": [
+        1,
+        1,
+        1,
+        6,
+        5,
+        5,
+        0,
+        1
+      ]
+    }
+  ]
+}

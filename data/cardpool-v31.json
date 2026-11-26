@@ -1,9 +1,10 @@
 {
-  "version": "0.34.0",
+  "version": "0.36.0",
   "rulesVersion": 32,
   "rules": {
     "version": 32,
-    "revision": "unified-2026-11"
+    "revision": "dual-track-v1",
+    "finance": "immediate-cubes-v1"
   },
   "defaults": {
     "playerCount": 3,
@@ -13,10 +14,11 @@
     "maxSanity": 10,
     "salary": 3,
     "nightStress4": 1,
-    "sundayStress": 2,
+    "sundayStress": 1,
     "escapeIncome": 10,
+    "escapeCash": 50,
     "escapeSanity": 6,
-    "inspectionFine": 1,
+    "inspectionFine": 0,
     "seed": 20261009
   },
   "market": {
@@ -26,111 +28,152 @@
   "copiesPerCard": 4,
   "events": [
     {
-      "id": "E01",
-      "name": "例行巡查",
-      "copies": 2,
+      "id": "inspection",
+      "name": "普通查岗",
+      "copies": 7,
+      "effect": "inspection",
+      "timing": "settlement",
+      "text": "锁定日程后掷D6查岗；首查命中后最多追查一次。",
       "inspectionCount": 1
     },
     {
-      "id": "E02",
-      "name": "加强巡查",
+      "id": "midnight",
+      "name": "制作人凌晨三点的顿悟",
       "copies": 1,
-      "inspectionCount": 2
+      "effect": "night",
+      "timing": "settlement",
+      "text": "查岗；实际查到的日期，夜间活动也暂停。夜间命中不触发追查。",
+      "inspectionCount": 1
     },
     {
-      "id": "E03",
-      "name": "专项整顿",
+      "id": "breakdown",
+      "name": "已经神经衰弱了",
       "copies": 1,
-      "inspectionCount": 3,
+      "effect": "wellbeing",
+      "timing": "settlement",
+      "text": "排程余量≤0：自选弃置场上一张牌。",
       "wellbeing": {
         "max": 0,
-        "effect": "discard"
+        "effect": "discardAny"
       }
     },
     {
-      "id": "E04",
-      "name": "周日晨间团建",
+      "id": "void",
+      "name": "突如其来的巨型虚无感",
       "copies": 1,
-      "inspectionCount": 0,
-      "blocked": {
-        "day": 7,
-        "slot": "am"
-      }
-    },
-    {
-      "id": "E05",
-      "name": "周日午后团建",
-      "copies": 1,
-      "inspectionCount": 0,
-      "blocked": {
-        "day": 7,
-        "slot": "pm"
-      }
-    },
-    {
-      "id": "E06",
-      "name": "发放奖金",
-      "copies": 1,
-      "inspectionCount": 0,
-      "cash": 2
-    },
-    {
-      "id": "E07",
-      "name": "本周双休",
-      "copies": 1,
-      "inspectionCount": 0,
-      "temporaryWeekend": true
-    },
-    {
-      "id": "E08",
-      "name": "巡查与精力涣散",
-      "copies": 1,
-      "inspectionCount": 1,
+      "effect": "wellbeing",
+      "timing": "settlement",
+      "text": "排程余量≤3：自选弃置一张手牌。",
       "wellbeing": {
         "max": 3,
         "effect": "hand"
       }
     },
     {
-      "id": "E09",
-      "name": "巡查与临时就医",
+      "id": "legs",
+      "name": "带薪拉屎超时引起腿麻",
       "copies": 1,
-      "inspectionCount": 1,
+      "effect": "wellbeing",
+      "timing": "settlement",
+      "text": "排程余量≤3：掷D6，周一至周六对应日期的全部活动暂停。",
       "wellbeing": {
-        "max": 2,
+        "max": 3,
         "effect": "hospital"
       }
     },
     {
-      "id": "E10",
-      "name": "赶工与无力维持",
+      "id": "sunday",
+      "name": "周日约一波团建",
       "copies": 1,
-      "inspectionCount": 2,
-      "wellbeing": {
-        "max": 2,
-        "effect": "withdraw"
-      }
+      "effect": "sunday",
+      "timing": "reveal",
+      "text": "自选一张周日活动撤回手牌。"
     },
     {
-      "id": "E11",
-      "name": "赶工与临时就医",
+      "id": "bonus",
+      "name": "发放奖金",
       "copies": 1,
-      "inspectionCount": 2,
-      "wellbeing": {
-        "max": 2,
-        "effect": "hospital"
-      }
+      "effect": "bonus",
+      "timing": "reveal",
+      "text": "每有一张履职归档，资金 +2；同名牌分别计数。"
+    },
+    {
+      "id": "intern",
+      "name": "招一批实习生",
+      "copies": 1,
+      "effect": "intern",
+      "timing": "reveal",
+      "text": "可支付2资金，从履职I级牌堆抽1张加入手牌。"
+    },
+    {
+      "id": "news",
+      "name": "新闻发布会",
+      "copies": 1,
+      "effect": "news",
+      "timing": "reveal",
+      "text": "任选一个I级流派牌堆，看3张，免费取得1张，其余弃置。取得时不检查技能。"
+    },
+    {
+      "id": "dinner",
+      "name": "周末吃顿好的",
+      "copies": 1,
+      "effect": "dinner",
+      "timing": "settlement",
+      "text": "任选一个I级流派牌堆，抽1张加入手牌。"
+    },
+    {
+      "id": "rain",
+      "name": "通勤大暴雨",
+      "copies": 1,
+      "effect": "rain",
+      "timing": "settlement",
+      "text": "工作日上午的活动本周全部暂停。"
+    },
+    {
+      "id": "ai",
+      "name": "AI屎山代码",
+      "copies": 1,
+      "effect": "ai",
+      "timing": "settlement",
+      "text": "自选一张工作时间活动，本周暂停。有自动指示物的牌不能被选择。"
+    },
+    {
+      "id": "frontdesk",
+      "name": "前台说领导已经进电梯了",
+      "copies": 1,
+      "effect": "frontdesk",
+      "timing": "settlement",
+      "text": "掷查岗骰前，可撤回一张日程牌；然后查岗。",
+      "inspectionCount": 1
+    },
+    {
+      "id": "screenshot",
+      "name": "幸好提前截了工作截图",
+      "copies": 1,
+      "effect": "screenshot",
+      "timing": "settlement",
+      "text": "查岗后，可弃一张手牌，保护一张命中活动。不撤销追查。",
+      "inspectionCount": 1
+    },
+    {
+      "id": "tea",
+      "name": "检查完了，老板请喝奶茶",
+      "copies": 1,
+      "effect": "tea",
+      "timing": "settlement",
+      "text": "查岗后，未有活动被查停的玩家，任选一个I级流派牌堆抽1张。",
+      "inspectionCount": 1
     }
   ],
   "cards": [
     {
       "id": "A01",
-      "name": "灵感管理",
+      "name": "整理手稿",
       "route": "A",
       "hours": 4,
       "price": 2,
       "requires": "",
-      "kind": "repeat",
+      "kind": "growth",
       "copies": 4,
       "stress": 0,
       "support": 0,
@@ -143,10 +186,13 @@
       "parallel": false,
       "advanced": false,
       "cost": {},
-      "gain": {},
+      "gain": {
+        "cash": 1
+      },
       "mechanic": {
-        "generate": 1
-      }
+        "optionalInspirationCash": 3
+      },
+      "progress": 2
     },
     {
       "id": "A02",
@@ -173,7 +219,10 @@
       "gain": {},
       "progress": 3,
       "mechanic": {
-        "wholeNight": 2
+        "wholeNight": 2,
+        "completion": {
+          "cash": 3
+        }
       }
     },
     {
@@ -183,7 +232,7 @@
       "hours": 4,
       "price": 3,
       "requires": "",
-      "kind": "repeat",
+      "kind": "growth",
       "copies": 4,
       "stress": 1,
       "support": 0,
@@ -196,10 +245,11 @@
       "parallel": false,
       "advanced": false,
       "cost": {},
-      "gain": {},
-      "mechanic": {
-        "generate": 2
-      }
+      "gain": {
+        "profit": 2
+      },
+      "mechanic": {},
+      "progress": 2
     },
     {
       "id": "A04",
@@ -211,7 +261,7 @@
       "kind": "growth",
       "copies": 4,
       "stress": 0,
-      "support": 0,
+      "support": 1,
       "upkeep": 0,
       "capital": 0,
       "minSanity": 0,
@@ -226,7 +276,9 @@
       "gain": {},
       "progress": 3,
       "mechanic": {
-        "generate": 1
+        "completion": {
+          "cash": 3
+        }
       }
     },
     {
@@ -236,7 +288,7 @@
       "hours": 4,
       "price": 2,
       "requires": "",
-      "kind": "repeat",
+      "kind": "growth",
       "copies": 4,
       "stress": 0,
       "support": 0,
@@ -252,7 +304,8 @@
       "gain": {},
       "mechanic": {
         "discardHand": 3
-      }
+      },
+      "progress": 2
     },
     {
       "id": "A06",
@@ -261,7 +314,7 @@
       "hours": 4,
       "price": 3,
       "requires": "",
-      "kind": "repeat",
+      "kind": "growth",
       "copies": 4,
       "stress": 0,
       "support": 0,
@@ -277,7 +330,12 @@
       "gain": {
         "profit": 1
       },
-      "mechanic": {}
+      "mechanic": {
+        "completion": {
+          "cash": 2
+        }
+      },
+      "progress": 2
     },
     {
       "id": "A07",
@@ -308,7 +366,11 @@
         "route": "A",
         "lane": 4
       },
-      "mechanic": {}
+      "mechanic": {
+        "completion": {
+          "cash": 2
+        }
+      }
     },
     {
       "id": "A08",
@@ -341,7 +403,7 @@
       "route": "A",
       "hours": 8,
       "price": 5,
-      "requires": "AAA",
+      "requires": "AA",
       "kind": "repeat",
       "copies": 4,
       "stress": 0,
@@ -434,8 +496,8 @@
       "kind": "repeat",
       "copies": 4,
       "stress": 0,
-      "support": 4,
-      "upkeep": 4,
+      "support": 2,
+      "upkeep": 2,
       "capital": 0,
       "minSanity": 0,
       "maxSanity": 10,
@@ -550,7 +612,11 @@
       },
       "gain": {},
       "progress": 3,
-      "mechanic": {}
+      "mechanic": {
+        "completion": {
+          "cash": 3
+        }
+      }
     },
     {
       "id": "B02",
@@ -576,7 +642,11 @@
       },
       "gain": {},
       "progress": 2,
-      "mechanic": {}
+      "mechanic": {
+        "completion": {
+          "cash": 2
+        }
+      }
     },
     {
       "id": "B03",
@@ -585,7 +655,7 @@
       "hours": 4,
       "price": 3,
       "requires": "",
-      "kind": "repeat",
+      "kind": "growth",
       "copies": 4,
       "stress": 0,
       "support": 0,
@@ -601,7 +671,8 @@
       "gain": {
         "profit": 1
       },
-      "mechanic": {}
+      "mechanic": {},
+      "progress": 2
     },
     {
       "id": "B04",
@@ -610,7 +681,7 @@
       "hours": 4,
       "price": 3,
       "requires": "",
-      "kind": "repeat",
+      "kind": "growth",
       "copies": 4,
       "stress": 0,
       "support": 0,
@@ -629,16 +700,12 @@
         "route": "B",
         "lane": 4
       },
-      "mechanic": {
-        "focus": {
-          "min": 6,
-          "look": 4
-        }
-      }
+      "mechanic": {},
+      "progress": 2
     },
     {
       "id": "B05",
-      "name": "自动管线",
+      "name": "管线部署",
       "route": "B",
       "hours": 4,
       "price": 3,
@@ -658,11 +725,15 @@
       "cost": {
         "money": 1
       },
-      "gain": {},
+      "gain": {
+        "profit": 3
+      },
       "progress": 1,
       "mechanic": {
-        "rightAuto": true,
-        "replay": true
+        "playSpend": "auto",
+        "completion": {
+          "cash": 1
+        }
       }
     },
     {
@@ -721,7 +792,10 @@
         "lane": 4
       },
       "mechanic": {
-        "leftAuto": true
+        "leftAuto": true,
+        "completion": {
+          "cash": 2
+        }
       }
     },
     {
@@ -782,7 +856,7 @@
       "route": "B",
       "hours": 8,
       "price": 5,
-      "requires": "BBB",
+      "requires": "BB",
       "kind": "repeat",
       "copies": 4,
       "stress": 0,
@@ -797,10 +871,10 @@
       "advanced": true,
       "cost": {},
       "gain": {
-        "profit": 2
+        "profit": 4
       },
       "mechanic": {
-        "agent": 2
+        "playSpend": "auto"
       }
     },
     {
@@ -830,7 +904,10 @@
       },
       "progress": 1,
       "mechanic": {
-        "spend": "auto"
+        "spend": "auto",
+        "completion": {
+          "cash": 1
+        }
       }
     },
     {
@@ -939,16 +1016,20 @@
       },
       "gain": {},
       "progress": 2,
-      "mechanic": {}
+      "mechanic": {
+        "completion": {
+          "cash": 2
+        }
+      }
     },
     {
       "id": "C02",
-      "name": "小额进货",
+      "name": "试卖样品",
       "route": "C",
       "hours": 4,
       "price": 2,
       "requires": "",
-      "kind": "repeat",
+      "kind": "growth",
       "copies": 4,
       "stress": 0,
       "support": 0,
@@ -961,23 +1042,22 @@
       "parallel": false,
       "advanced": false,
       "cost": {},
-      "gain": {},
+      "gain": {
+        "cash": 2
+      },
       "mechanic": {
-        "trade": {
-          "mode": "buy",
-          "limit": 1,
-          "price": 2
-        }
-      }
+        "optionalInspirationCash": 2
+      },
+      "progress": 2
     },
     {
       "id": "C03",
-      "name": "摆摊换货",
+      "name": "周末摆摊",
       "route": "C",
       "hours": 4,
       "price": 2,
       "requires": "",
-      "kind": "repeat",
+      "kind": "growth",
       "copies": 4,
       "stress": 0,
       "support": 0,
@@ -990,14 +1070,17 @@
       "parallel": false,
       "advanced": false,
       "cost": {},
-      "gain": {},
+      "gain": {
+        "profit": 1
+      },
       "mechanic": {
         "trade": {
-          "mode": "either",
-          "limit": 2,
+          "mode": "sell",
+          "limit": 1,
           "price": 3
         }
-      }
+      },
+      "progress": 2
     },
     {
       "id": "C04",
@@ -1061,7 +1144,11 @@
         "route": "C",
         "lane": 4
       },
-      "mechanic": {}
+      "mechanic": {
+        "completion": {
+          "cash": 1
+        }
+      }
     },
     {
       "id": "C06",
@@ -1069,7 +1156,7 @@
       "route": "C",
       "hours": 8,
       "price": 3,
-      "requires": "CCC",
+      "requires": "CC",
       "kind": "repeat",
       "copies": 4,
       "stress": 0,
@@ -1114,17 +1201,20 @@
       "progress": 2,
       "hireFee": 1,
       "mechanic": {
-        "hire": true
+        "hire": true,
+        "completion": {
+          "cash": 2
+        }
       }
     },
     {
       "id": "C08",
-      "name": "批发进货",
+      "name": "批量交付",
       "route": "C",
       "hours": 4,
       "price": 3,
       "requires": "C",
-      "kind": "repeat",
+      "kind": "growth",
       "copies": 4,
       "stress": 0,
       "support": 0,
@@ -1137,15 +1227,13 @@
       "parallel": false,
       "advanced": false,
       "cost": {},
-      "gain": {},
+      "gain": {
+        "profit": 3
+      },
       "mechanic": {
-        "trade": {
-          "mode": "buy",
-          "limit": 3,
-          "price": 5,
-          "bundle": true
-        }
-      }
+        "playSpend": "principal"
+      },
+      "progress": 2
     },
     {
       "id": "C09",
@@ -1154,7 +1242,7 @@
       "hours": 4,
       "price": 3,
       "requires": "C",
-      "kind": "repeat",
+      "kind": "growth",
       "copies": 4,
       "stress": 0,
       "support": 0,
@@ -1173,8 +1261,12 @@
           "mode": "sell",
           "limit": 2,
           "price": 4
+        },
+        "completion": {
+          "cash": 2
         }
-      }
+      },
+      "progress": 2
     },
     {
       "id": "C10",
@@ -1208,7 +1300,7 @@
       "hours": 4,
       "price": 3,
       "requires": "C",
-      "kind": "repeat",
+      "kind": "growth",
       "copies": 4,
       "stress": 0,
       "support": 0,
@@ -1221,19 +1313,21 @@
       "parallel": false,
       "advanced": false,
       "cost": {},
-      "gain": {},
+      "gain": {
+        "profit": 1
+      },
       "mechanic": {
-        "spend": "inspiration",
-        "goods": 1
-      }
+        "optionalInspirationProfit": 2
+      },
+      "progress": 2
     },
     {
       "id": "C12",
-      "name": "自动补货",
+      "name": "无人商店",
       "route": "C",
       "hours": 8,
       "price": 4,
-      "requires": "BCC",
+      "requires": "BC",
       "kind": "repeat",
       "copies": 4,
       "stress": 0,
@@ -1252,9 +1346,7 @@
       },
       "mechanic": {
         "capital": 2,
-        "autoProfit": 1,
-        "autoRequiresFull": true,
-        "autoRestock": true
+        "autoProfit": 1
       }
     },
     {
@@ -1291,7 +1383,7 @@
       "hours": 4,
       "price": 0,
       "requires": "",
-      "kind": "repeat",
+      "kind": "once",
       "copies": 4,
       "stress": 0,
       "support": 0,
@@ -1305,7 +1397,7 @@
       "advanced": false,
       "cost": {},
       "gain": {
-        "cash": 1
+        "cash": 2
       },
       "mechanic": {}
     },
@@ -1316,7 +1408,7 @@
       "hours": 4,
       "price": 0,
       "requires": "",
-      "kind": "repeat",
+      "kind": "once",
       "copies": 4,
       "stress": 1,
       "support": 0,
@@ -1330,7 +1422,7 @@
       "advanced": false,
       "cost": {},
       "gain": {
-        "cash": 3
+        "cash": 4
       },
       "mechanic": {}
     },
@@ -1341,7 +1433,7 @@
       "hours": 4,
       "price": 0,
       "requires": "",
-      "kind": "repeat",
+      "kind": "once",
       "copies": 4,
       "stress": 2,
       "support": 0,
@@ -1355,7 +1447,7 @@
       "advanced": false,
       "cost": {},
       "gain": {
-        "cash": 5
+        "cash": 6
       },
       "mechanic": {}
     },
@@ -1385,8 +1477,7 @@
       "progress": 2,
       "mechanic": {
         "completion": {
-          "cash": 2,
-          "duty": 1
+          "cash": 4
         }
       }
     },
@@ -1400,7 +1491,7 @@
       "kind": "growth",
       "copies": 4,
       "stress": 0,
-      "support": 0,
+      "support": 1,
       "upkeep": 0,
       "capital": 0,
       "minSanity": 0,
@@ -1410,12 +1501,14 @@
       "parallel": false,
       "advanced": false,
       "cost": {
-        "money": 2
+        "money": 1
       },
       "gain": {},
       "progress": 2,
       "mechanic": {
-        "duty": 1
+        "completion": {
+          "cash": 2
+        }
       }
     },
     {
@@ -1425,7 +1518,7 @@
       "hours": 4,
       "price": 3,
       "requires": "",
-      "kind": "repeat",
+      "kind": "growth",
       "copies": 4,
       "stress": 1,
       "support": 0,
@@ -1445,7 +1538,8 @@
         "count": 2,
         "lane": 4
       },
-      "mechanic": {}
+      "mechanic": {},
+      "progress": 2
     },
     {
       "id": "W09",
@@ -1473,7 +1567,8 @@
       "progress": 3,
       "mechanic": {
         "completion": {
-          "weekend": true
+          "weekend": true,
+          "cash": 3
         }
       }
     },
@@ -1527,7 +1622,7 @@
       "mechanic": {
         "spend": "inspiration",
         "completion": {
-          "duty": 1
+          "cash": 2
         }
       }
     },
@@ -1556,8 +1651,7 @@
       "mechanic": {
         "playFee": 3,
         "completion": {
-          "cash": 5,
-          "duty": 1
+          "cash": 7
         }
       }
     },
@@ -1582,12 +1676,14 @@
       "advanced": false,
       "cost": {},
       "gain": {
-        "cash": 2
+        "profit": 2
       },
       "progress": 2,
       "mechanic": {
         "spend": "auto",
-        "duty": 1
+        "completion": {
+          "cash": 2
+        }
       }
     },
     {

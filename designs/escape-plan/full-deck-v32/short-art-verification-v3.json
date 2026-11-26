@@ -1,0 +1,9 @@
+{
+  "tierICards": 41,
+  "rulesDimensionsAndFontsUnchanged": true,
+  "minimumRetainedArtAreaBefore": 0.556,
+  "minimumRetainedArtAreaAfter": 0.709,
+  "fixedArtRatio": 0.3772727272727273,
+  "overflow": 0,
+  "tool": "built-in image_gen"
+}

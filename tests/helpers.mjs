@@ -1,7 +1,7 @@
 import * as E from '../src/engine.js';
 import {CARDS} from '../src/cards.js';
 export const make=(options={})=>quiet(E.createGame({playerCount:2,mode:'hotseat',...options}));
-export function quiet(g){g.inspection={name:'平静',inspectionCount:0,times:[],rolls:[],blockedTimes:[],gain:{}};return g;}
+export function quiet(g){g.opportunity=null;g.eventQueue=[];g.eventStages={};g.inspection={name:'平静',inspectionCount:0,times:[],rolls:[],blockedTimes:[],gain:{}};return g;}
 export function keepMarket(g){while(g.marketRefresh)E.chooseMarketRefresh(g,g.marketRefresh.player);while(g.weekendReserve)E.chooseReserve(g,g.weekendReserve.player);}
 export function passKeeping(g,id){keepMarket(g);if(g.phase==='planning')E.pass(g,id);keepMarket(g);}
 // Prepared phase fixtures for isolated card-mechanic tests; full flow is tested in fixed-week-v33.

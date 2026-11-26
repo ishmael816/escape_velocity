@@ -1,3 +1,4 @@
+import {immuneTo} from './score-tracks.js';
 import {getCard,DAYS} from './cards.js';
 import {playingPlayers,findPlacement,coveredSlots,syncSanity,die,log,returnToHand,recycle,eventFor} from './engine.js';
 import {riskNames} from './sanity-rules.js';
@@ -5,7 +6,7 @@ import {riskNames} from './sanity-rules.js';
 export function wellbeingCandidates(g,id,effect){
  const p=g.players[id];
  return p.cards.filter(c=>effect==='hand'?!findPlacement(p,c.uid):
-  findPlacement(p,c.uid)&&!getCard(c).once&&!getCard(c).support);
+  findPlacement(p,c.uid)&&(effect==='discardAny'||!getCard(c).once&&!getCard(c).support));
 }
 export function hospitalPaused(g,p,c,s){
  return p.hospitalWeek===g.week&&coveredSlots(getCard(c),s).some(t=>t.day===p.hospitalDay);
@@ -15,7 +16,7 @@ export function beginWellbeing(g){
  if(g.wellbeingWeek===g.week)return;
  g.wellbeingWeek=g.week;g.wellbeingQueue=[];
  for(const p of playingPlayers(g)){
-  const risk=eventFor(g,p).wellbeing;if(!risk)continue;
+  const risk=eventFor(g,p).wellbeing;if(!risk||immuneTo(p,'wellbeing'))continue;
   syncSanity(g,p);
   if(p.sanity<=risk.max)g.wellbeingQueue.push({player:p.id,effect:risk.effect,sanity:p.sanity});
  }
@@ -27,9 +28,9 @@ export function continueWellbeing(g){
   if(q.effect==='hospital'){
    const face=die(g);p.hospitalDay=face-1;p.hospitalWeek=g.week;
    g.diceRolls.push({week:g.week,kind:'hospital',player:p.id,face});
-   // Supports on this day do not run: release the reservation and positive effect.
-   for(const x of p.supports||[]){const c=p.cards.find(c=>c.uid===x.uid),s=c&&findPlacement(p,c.uid);if(x.active&&s&&hospitalPaused(g,p,c,s)){p.money+=x.fee;x.active=false;x.reason='就医暂停';}}
-   syncSanity(g,p);log(g,p,`临时就医：理智 ${q.sanity}，骰 ${face}，${DAYS[face-1]}全部活动暂停，不清进度、不罚款。`,'warning');
+   // Pausing settlement waives fees, but placement sanity remains in effect.
+   for(const x of p.supports||[]){const c=p.cards.find(c=>c.uid===x.uid),s=c&&findPlacement(p,c.uid);if(x.active&&s&&hospitalPaused(g,p,c,s)){x.fee=0;x.reason='事件暂停';}}
+   syncSanity(g,p);log(g,p,`临时就医：排程余量 ${q.sanity}，骰 ${face}，${DAYS[face-1]}全部活动暂停，不清进度、不罚款。`,'warning');
   }else{
    const candidates=wellbeingCandidates(g,p.id,q.effect);
    if(candidates.length)g.opportunity={...q,stage:'wellbeing',source:riskNames[q.effect]};

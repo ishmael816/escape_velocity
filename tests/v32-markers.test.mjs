@@ -41,8 +41,8 @@ test('automatic pipeline archives, replays and does not grant immunity',()=>{
  next(g);while(E.activeBuyer(g)!==0)passKeeping(g,E.activeBuyer(g));q=g.players[0];assert(E.unplacedCards(q).some(c=>c.uid===pipeline.uid));
  (E.findPlacement(g.players[0],pipeline.uid)?adjustmentTurn:placementTurn)(g);E.place(g,0,pipeline.uid,{day:2,period:0});assert.equal(q.skills.length,0);assert.equal(E.cardAt(q,pipeline.uid).progress,undefined);
 });
-test('same-name archives count once as skill but twice for sale course',()=>{
- const g=make(),p=g.players[0];p.skills=[{uid:'s1',type:'B01'},{uid:'s2',type:'B01'}];add(g,'B11',0);const tool=add(g,'B03',1);tool.auto=1;finish(g);assert.equal(E.skillCounts(g.players[0]).B,2);assert.equal(g.players[0].skills.length,3);assert.equal(g.players[0].income,1);assert.equal(g.players[0].money,69);
+test('same-name archives each count as skills after another card completes',()=>{
+ const g=make(),p=g.players[0];p.skills=[{uid:'s1',type:'B01'},{uid:'s2',type:'B01'}];add(g,'B11',0);const tool=add(g,'B03',1);tool.auto=1;finish(g);assert.equal(E.skillCounts(g.players[0]).B,3);assert.equal(g.players[0].skills.length,3);assert.equal(g.players[0].income,1);assert.equal(g.players[0].money,69);
 });
 test('below bonus needs touching income and successful execution, resets each week',()=>{
  const g=make(),source=add(g,'B06',0),target=add(g,'B03',0,1);assert.deepEqual(V.neighbors(g.players[0],source,'below').map(c=>c.uid),[target.uid]);finish(g);assert.equal(g.players[0].income,2);
@@ -104,11 +104,11 @@ test('a full branded counter sells one for five cash without side income',()=>{
  next(g);pending(g);E.chooseActivity(g,0,{trade:'sell',quantity:1});finish(g);assert.equal(g.players[0].settlement.otherIncome,4);
 });
 
-test('a later trade changes the displayed shelf value for the same weekly bill',()=>{
+test('a later sale lowers final side income without clawing back cash earned earlier',()=>{
  const g=make(),shelf=add(g,'C06',0);shelf.principal=3;add(g,'C03',1);pending(g);
 
  E.chooseActivity(g,0,{trade:'sell',quantity:2,capitalSource:shelf.uid});finish(g);
- const p=g.players[0];assert.equal(E.cardAt(p,shelf.uid).principal,1);assert.equal(p.income,2);assert.equal(p.money,71);
+ const p=g.players[0];assert.equal(E.cardAt(p,shelf.uid).principal,1);assert.equal(p.income,2);assert.equal(p.money,73);
 });
 test("Agent reads other cards existing automatic markers, without creating new ones",()=>{
  const g=make();g.config.startSanity=7;add(g,'B10',0);const evening=add(g,'W01',0,2);evening.auto=1;
@@ -121,7 +121,7 @@ test('hire charges full target cost and only archives after two actual hires',()
 });
 test('unaffordable support withdraws; auto discounts but never makes fees negative',()=>{
  const g=make(),p=g.players[0];p.money=0;const c=add(g,'W10',6);finish(g);assert.equal(E.findPlacement(p,c.uid),null);
- const h=make(),q=h.players[0],x=add(h,'W10',6);x.auto=1;assert.equal(E.supportPlan(h,q)[0].fee,1);assert.equal(V.effectiveCost(x,getCard(x)),0);
+ const h=make(),q=h.players[0],x=add(h,'W10',6);x.auto=1;assert.equal(E.supportPlan(h,q)[0].fee,1);assert.equal(V.effectiveCost(x,getCard(x)),1);
 });
 test('all 56 card definitions resolve or produce a legal resumable choice',()=>{
  for(const d of [...CARDS,...ADVANCED]){const g=make(),p=g.players[0];p.inspirationSlots=['4-2','4-2','5-2'];p.duty=3;p.principal=3;const c=add(g,d.id,d.offHours?6:0);if(d.mechanic.capital)c.principal=d.mechanic.capital;if(d.mechanic.artist)c.art=3;const neighbor=add(g,'C12',1);neighbor.auto=1;add(g,'B03',0,1);finish(g);assert.equal(g.phase,'escape',d.name);assert(Number.isFinite(g.players[0].money),d.name);assert(g.players[0].money>=0,d.name);}

@@ -1,5 +1,6 @@
 import {riskText} from './sanity-rules.js';
 import source from './cardpool-data.js';
+import {setArchiveCount} from './routes.js';
 import {adapt, cardLevel, ROUTES} from './cards.js';
 import {cardFace, badge} from './card-face.js';
 import {icon} from './icons.js';
@@ -52,7 +53,7 @@ function filtered(){
  if(filters.sort==='hours')list.sort((a,b)=>(a.hours||0)-(b.hours||0));
  return list;
 }
-function eventFace(c){return `<div class="event-face"><header>${icon('calendar',18)}<strong>${esc(c.name)}</strong></header><div class="event-ornament">${icon(c.inspectionCount?'eye':c.blocked?'bag':c.temporaryWeekend?'sun':'money',58)}</div><div class="event-effect">${c.inspectionCount?`${'⚄ '.repeat(c.inspectionCount)}<p>查岗 ${c.inspectionCount} 轮</p>`:c.blocked?`<b>7 · ${c.blocked.slot==='am'?'上午':'下午'}</b><p>团建占用</p>`:c.temporaryWeekend?'<b>6 + 7</b><p>本周双休</p>':badge('money','+'+(c.cash||0),'发放奖金')}</div>${c.wellbeing?`<p>${esc(riskText(c.wellbeing))}</p>`:''}<footer>公共事件 · ${c.copies} 张</footer></div>`;}
+function eventFace(c){if(c.effect)return `<div class="event-face"><header>${icon('calendar',18)}<strong>${esc(c.name)}</strong></header><div class="event-ornament">${icon(c.inspectionCount?'eye':'calendar',58)}</div><div class="event-effect"><p>${c.timing==='reveal'?'揭露后立即处理':'锁定日程后处理'}</p><p>${esc(c.text)}</p>${c.inspectionCount?'<p>最多追查一次 · 不罚现金 · 排程余量保留</p>':''}</div><footer>公共事件 · ${c.copies} 张</footer></div>`;return `<div class="event-face"><header>${icon('calendar',18)}<strong>${esc(c.name)}</strong></header><div class="event-ornament">${icon(c.inspectionCount?'eye':c.blocked?'bag':c.temporaryWeekend?'sun':'money',58)}</div><div class="event-effect">${c.inspectionCount?`${'⚄ '.repeat(c.inspectionCount)}<p>查岗 ${c.inspectionCount} 轮</p>`:c.blocked?`<b>7 · ${c.blocked.slot==='am'?'上午':'下午'}</b><p>团建占用</p>`:c.temporaryWeekend?'<b>6 + 7</b><p>本周双休</p>':badge('money','+'+(c.cash||0),'发放奖金')}</div>${c.wellbeing?`<p>${esc(riskText(c.wellbeing))}</p>`:''}<footer>公共事件 · ${c.copies} 张</footer></div>`;}
 function face(c,event=group==='events'){
  try{return event?eventFace(c):cardFace(adapt(c));}catch{return '<div class="broken-card">字段暂不完整，请检查编辑区。</div>';}
 }
@@ -69,11 +70,11 @@ function options(items,value){return items.map(([v,label])=>`<option value="${es
 function renderGrid(){
  const grid=document.querySelector('#card-grid');if(!grid)return;const list=filtered(),changed=changes();
  document.querySelector('#results-count').innerHTML=`<strong>${list.length}</strong> / ${pool[group].length} 种 <span>· 共 ${list.reduce((n,c)=>n+c.copies,0)} 张</span>`;
- grid.innerHTML=list.length?list.map(c=>`<button class="card-tile ${c.id===selected?'selected':''}" data-card="${esc(c.id)}" aria-label="编辑 ${esc(c.name)}" aria-pressed="${c.id===selected}"><div class="tile-label"><span>${esc(c.id)}</span>${changed.some(x=>x.group===group&&x.id===c.id)?'<em>已修改</em>':`<span>${group==='cards'?kinds[c.kind]:c.copies+' 张'}</span>`}</div>${face(c)}<div class="tile-caption"><span>${group==='cards'?`${ROUTES[c.route]?.name||''} / ${cardLevel(c.hours)}`: '公共事件'}</span><span>编辑 ↗</span></div></button>`).join(''):'<div class="empty-state"><span>◇</span><h2>没有找到这张牌</h2><p>试试其他关键词，或清除筛选。</p><button data-action="clear-filters">清除筛选</button></div>';
+ grid.innerHTML=list.length?list.map(c=>`<button class="card-tile ${c.id===selected?'selected':''}" data-card="${esc(c.id)}" aria-label="编辑 ${esc(c.name)}" aria-pressed="${c.id===selected}"><div class="tile-label"><span>${esc(c.name)}</span>${changed.some(x=>x.group===group&&x.id===c.id)?'<em>已修改</em>':`<span>${group==='cards'?kinds[c.kind]:c.copies+' 张'}</span>`}</div>${face(c)}<div class="tile-caption"><span>${group==='cards'?`${ROUTES[c.route]?.name||''} / ${cardLevel(c.hours)}`: '公共事件'}</span><span>编辑 ↗</span></div></button>`).join(''):'<div class="empty-state"><span>◇</span><h2>没有找到这张牌</h2><p>试试其他关键词，或清除筛选。</p><button data-action="clear-filters">清除筛选</button></div>';
 }
 const read=(c,path)=>path.split('.').reduce((v,k)=>v?.[k],c);
 function field(label,path,type='number',extra={}){
- const c=get(),value=path==='sanityImpact'?(c.support||0)-(c.stress||0):read(c,path);
+ const c=get(),value=path.startsWith('archive.')?[...c.requires].filter(r=>r===path.split('.')[1]).length:path==='sanityImpact'?(c.support||0)-(c.stress||0):read(c,path);
  if(type==='checkbox')return `<label class="check-field"><input type="checkbox" data-field="${path}" ${value?'checked':''}>${label}</label>`;
  return `<label class="field ${extra.wide?'wide':''}"><span>${label}</span>${type==='select'?`<select data-field="${path}">${options(extra.items,value??'')}</select>`:`<input data-field="${path}" type="${type}" value="${esc(value??(type==='number'?0:''))}" ${type==='number'?`min="${extra.min??0}" max="${extra.max??99}" step="1"`: 'maxlength="'+(path==='id'?40:80)+'"'}>`}${extra.hint?`<small>${extra.hint}</small>`:''}</label>`;
 }
@@ -84,22 +85,24 @@ function section(title,body,open=true){return `<details class="field-section" ${
 function renderEditor(){
  const el=document.querySelector('#editor'),c=get();
  if(!c){el.innerHTML=`<div class="editor-empty"><div class="empty-seal">${icon('pen',40)}</div><span class="eyebrow">YOUR NEXT ITERATION</span><h2>一张一张，打磨玩法。</h2><p>从左边选一张牌。<br>修改数值，即时查看牌面。<br>灵感和草稿会留在这里。</p><div class="empty-guide"><b>01</b> 选牌与筛选<br><b>02</b> 修改与预览<br><b>03</b> 导出或应用到 demo</div></div>`;return;}
- let form=section('卡牌信息',field('名称','name','text',{wide:true})+field('编号','id','text')+(group==='cards'?select('流派','route',Object.entries(ROUTES).filter(([r])=>r!=='S').map(([r,d])=>[r,d.name])):num('实体张数','copies',1,20)));
+ let form=section('卡牌信息',field('名称','name','text',{wide:true})+(group==='cards'?select('流派','route',Object.entries(ROUTES).filter(([r])=>r!=='S').map(([r,d])=>[r,d.name])):num('实体张数','copies',1,20)));
  if(group==='cards'){
-  form+=section('01 / 购买',num('资金','price')+field('技能要求','requires','text',{hint:'如 AA、BC；留空表示无要求'}));
-  form+=section('02 / 打出',select('等级 / 占用时间','hours',[[4,'I级牌（4h）'],[8,'II级牌（8h）']])+num('日程理智 ±','sanityImpact',-10,10)+check('仅工作白天 · 免查岗','professional')+check('仅非上班时间','offHours'));
-  form+=section('03 / 结算',num('理智 ≥','minSanity',0,10)+num('理智 ≤','maxSanity',0,10)+num('执行资金 −','cost.money')+num('维持资金 −','upkeep')+num('收入 +（计逃离）','gain.profit')+num('奖金 +（不计逃离）','gain.cash')+num('工资 +（不计逃离）','gain.salary'));
-  form+=section('高理智奖励',effectToggle('focus','高理智奖励',c.mechanic?.focus)+(c.mechanic?.focus?num('理智 ≥','mechanic.focus.min',1,10)+Object.entries({profit:'额外副业 +',cash:'额外资金 +',look:'看牌数改为',belowBonus:'下邻加成改为 +'}).filter(([key])=>c.mechanic.focus[key]!==undefined).map(([key,label])=>num(label,'mechanic.focus.'+key,1,key==='look'?12:10)).join('')+(c.dice?check('收益骰掷两次取高','mechanic.focus.reroll'):''):''),!!c.mechanic?.focus);
+  form+=section('01 / 购买',num('资金','price')+Object.entries(ROUTES).filter(([r])=>r!=='S').map(([r,d])=>num(d.name+'归档','archive.'+r,0,12)).join(''));
+  form+=section('02 / 打出',select('等级 / 占用时间','hours',[[4,'I级牌（4h）'],[8,'II级牌（8h）']])+num('日程排程余量 ±','sanityImpact',-10,10)+check('仅工作白天 · 免查岗','professional')+check('仅非上班时间','offHours'));
+  form+=section('03 / 结算',num('排程余量 ≥','minSanity',0,10)+num('排程余量 ≤','maxSanity',0,10)+num('执行资金 −','cost.money')+num('维持资金 −','upkeep')+num('收入 +（计逃离）','gain.profit')+num('奖金 +（不计活动营收）','gain.cash')+num('工资 +（不计活动营收）','gain.salary'));
+  form+=section('高排程余量奖励',effectToggle('focus','高排程余量奖励',c.mechanic?.focus)+(c.mechanic?.focus?num('排程余量 ≥','mechanic.focus.min',1,10)+Object.entries({profit:'额外活动营收 +',cash:'额外资金 +',look:'看牌数改为',belowBonus:'下邻加成改为 +'}).filter(([key])=>c.mechanic.focus[key]!==undefined).map(([key,label])=>num(label,'mechanic.focus.'+key,1,key==='look'?12:10)).join('')+(c.dice?check('收益骰掷两次取高','mechanic.focus.reroll'):''):''),!!c.mechanic?.focus);
   form+=section('持久度与归档',select('活动类型','kind',Object.entries(kinds))+(c.kind!=='repeat'?num('成功几次完成','progress',1,12):''));
   form+=section('灵感与过牌',num('每次灵感 +','mechanic.generate',0,7)+num('弃手牌1 → 资金 +','mechanic.discardHand')+effectToggle('opportunity','过牌',c.opportunity)+(c.opportunity?num('查看几张','opportunity.count',1,12)+select('查看范围','opportunity.route',[['','任意流派'],['W','履职'],['A','创意'],['B','技术'],['C','商业']])+check('符合技能免费取 1','opportunity.free'):'')+num('招聘附加费','hireFee'),!!(c.mechanic?.generate||c.mechanic?.discardHand||c.opportunity||c.hireFee));
-  form+=section('货品与自动',num('货品容量','mechanic.capital',0,7)+num('基础以外的自动副业 +','mechanic.autoProfit')+check('自动奖励要求货品装满','mechanic.autoRequiresFull')+check('有自动时每次补货1','mechanic.autoRestock')+(c.mechanic?.trade?num('交易价','mechanic.trade.price',1,99)+num('每次最多货品','mechanic.trade.limit',1,7):''),!!(c.mechanic?.capital||c.mechanic?.autoProfit||c.mechanic?.trade));
+  form+=section('货品与自动',num('货品容量','mechanic.capital',0,7)+num('基础以外的自动活动营收 +','mechanic.autoProfit')+check('自动奖励要求货品装满','mechanic.autoRequiresFull')+check('有自动时每次补货1','mechanic.autoRestock')+(c.mechanic?.trade?num('交易价','mechanic.trade.price',1,99)+num('每次最多货品','mechanic.trade.limit',1,7):''),!!(c.mechanic?.capital||c.mechanic?.autoProfit||c.mechanic?.trade));
   if(c.kind==='growth')form+=section('完成奖励',num('资金 +','mechanic.completion.cash')+num('履职 +','mechanic.completion.duty')+check('下周起永久双休','mechanic.completion.weekend')+check('归档后可再次安排','mechanic.replay'),!!c.mechanic?.completion);
   form+='<p class="field-note">指定资源来源、相邻条件等特殊效果可在下方完整 JSON 中修改。</p>';
 
+ }else if(c.effect){
+  form+=section('事件效果',select('时点','timing',[['reveal','揭露后'],['settlement','活动执行前']])+`<p>${esc(c.text)}</p><p>效果类型：${esc(c.effect)}。特殊效果与说明可在完整 JSON 中修改。</p>`);
  }else{
   const type=c.inspectionCount?'inspection':c.blocked?'team':c.temporaryWeekend?'weekend':'bonus';
-  form+=section('事件效果',`<label class="field wide"><span>事件类型</span><select id="event-type">${options([['inspection','领导查岗'],['team','周日团建'],['bonus','发放奖金'],['weekend','临时双休']],type)}</select></label>`+(type==='inspection'?num('查岗轮数','inspectionCount',1,6):type==='team'?select('团建时段','blocked.slot',[['am','周日上午'],['pm','周日下午']]):type==='bonus'?num('资金 +','cash',1,99):'<p class="field-note wide">周六临时自由，不提供永久理智加成。</p>'));
-  form+=section('精神状态事件',effectToggle('wellbeing','精神状态事件',c.wellbeing)+(c.wellbeing?num('触发理智 ≤','wellbeing.max',0,3)+select('后果','wellbeing.effect',[['hand','自选弃1张手牌'],['hospital','骰定一天全部活动暂停'],['withdraw','撤回1张非正理智多次活动'],['discard','理智0：弃置1张非正理智多次活动']]):''),!!c.wellbeing);
+  form+=section('事件效果',`<label class="field wide"><span>事件类型</span><select id="event-type">${options([['inspection','领导查岗'],['team','周日团建'],['bonus','发放奖金'],['weekend','临时双休']],type)}</select></label>`+(type==='inspection'?num('查岗轮数','inspectionCount',1,6):type==='team'?select('团建时段','blocked.slot',[['am','周日上午'],['pm','周日下午']]):type==='bonus'?num('资金 +','cash',1,99):'<p class="field-note wide">周六临时自由，不提供永久排程余量加成。</p>'));
+  form+=section('精神状态事件',effectToggle('wellbeing','精神状态事件',c.wellbeing)+(c.wellbeing?num('触发排程余量 ≤','wellbeing.max',0,3)+select('后果','wellbeing.effect',[['hand','自选弃1张手牌'],['hospital','骰定一天全部活动暂停'],['withdraw','撤回1张非正排程余量多次活动'],['discard','排程余量0：弃置1张非正排程余量多次活动']]):''),!!c.wellbeing);
  }
  el.innerHTML=`<div class="editor-top"><span>正在编辑 <b id="editing-id">${esc(c.id)}</b></span><div><button data-action="previous" aria-label="上一张">←</button><button data-action="next" aria-label="下一张">→</button><button data-action="close-editor" aria-label="关闭编辑器">×</button></div></div><div class="editor-scroll"><div class="preview-heading"><span>左侧牌面实时更新</span><button data-action="compare" class="text-button">对比原版</button></div><details class="preview-details"><summary>展开大图预览</summary><div id="live-preview" class="live-preview"></div></details><div id="validation" class="validation" role="status" hidden></div><form id="card-form" onsubmit="return false">${form}</form><details class="raw-section"><summary>完整卡牌 JSON</summary><p>用于检查完整数据。文字说明不会自动变成可执行效果。</p><textarea id="raw-json" spellcheck="false" aria-label="完整卡牌 JSON">${esc(JSON.stringify(c,null,2))}</textarea><button data-action="apply-json">应用 JSON 到这张牌</button><span id="raw-status"></span></details><div class="card-actions"><button data-action="duplicate">复制为新牌</button><button data-action="reset-card">还原本张</button><button data-action="delete" class="danger">删除</button></div></div>`;
  renderPreview();updateStatus();
@@ -112,16 +115,16 @@ function editField(input){
  let value=input.type==='checkbox'?input.checked:input.type==='number'?Number(input.value):input.value;
  if(path==='hours')value=Number(value);
  if(input.type==='number'&&(!input.value||!Number.isFinite(value)))return;
- if(input.type==='number'&&(!Number.isInteger(value)||value<Number(input.min)||value>Number(input.max))){notice(`请输入 ${input.min}–${input.max} 的整数`);input.value=path==='sanityImpact'?(c.support||0)-(c.stress||0):read(c,path)??0;return;}
+ if(input.type==='number'&&(!Number.isInteger(value)||value<Number(input.min)||value>Number(input.max))){notice(`请输入 ${input.min}–${input.max} 的整数`);input.value=path.startsWith('archive.')?[...c.requires].filter(r=>r===path.split('.')[1]).length:path==='sanityImpact'?(c.support||0)-(c.stress||0):read(c,path)??0;return;}
  snapshot();
- if(path==='sanityImpact'){c.support=Math.max(0,value);c.stress=Math.max(0,-value);}
+ if(path.startsWith('archive.')){c.requires=setArchiveCount(c.requires,path.split('.')[1],value);}
+ else if(path==='sanityImpact'){c.support=Math.max(0,value);c.stress=Math.max(0,-value);}
  else if(path==='id'){
   if(!/^[A-Za-z0-9_-]{1,40}$/.test(value)||[...pool.cards,...pool.events].some(x=>x!==c&&x.id===value)){undo.pop();notice('编号须唯一，且只含字母、数字或横线');input.value=c.id;return;}
   c.id=value;selected=value;
  }else if(path==='opportunity.route'&&!value){delete c.opportunity.route;}else if(path.startsWith('mechanic.')&&value===0&&!path.startsWith('mechanic.trade.')&&!path.startsWith('mechanic.completion.')){delete c.mechanic?.[path.split('.')[1]];}else{setPath(c,path,value);}
  if(path==='hours')c.advanced=value===8;
  if(path==='wellbeing.effect'&&value==='discard')c.wellbeing.max=0;
- if(path==='requires')c.requires=value.toUpperCase().replace(/\s/g,'');
  if(path==='kind'){
   if(value==='repeat'){delete c.progress;delete c.permission;delete c.permanent;if(c.mechanic){delete c.mechanic.completion;delete c.mechanic.replay;delete c.mechanic.finalSpend;}}
   else{delete c.maturation;c.progress=value==='growth'?2:1;if(value==='growth'){delete c.permission;delete c.permanent;}}

@@ -1,0 +1,99 @@
+✔ 2–4 players: only a whole day of passes locks the week, with no free resources (3.3206ms)
+✔ one non-pass continues planning; passes across two different days do not combine (1.7358ms)
+✔ reload preserves partial-day passes, and rotated next week resets them (1.4879ms)
+✔ early finish executes later days, inspections and support exactly like a full locked week (12.9449ms)
+✔ only active players act; a single pass does not lock that player out (0.6056ms)
+✔ an old partial-day save without pass tracking waits for a fully observed day (0.304ms)
+✔ studio preserves every source card, event and mechanic in JSON round trips (8.3671ms)
+✔ new cards have distinct IDs and invalid engine combinations cannot be applied (6.1099ms)
+✖ edited special-effect values appear in both preview and generated documentation (4.7712ms)
+✔ edited inspiration search count is used by the actual settlement engine (3.4909ms)
+✔ local apply backs up source, updates all generated files and rejects stale writes (47.4345ms)
+✔ 2–4 players: refresh only after every Monday action, with no extra money or action (3.089ms)
+✔ a public purchase by either the first or last Monday player prevents the refresh (1.556ms)
+✔ arranging, moving and withdrawing do not veto refresh (2.2012ms)
+✔ escaped players cannot prevent refresh by purchasing (0.4026ms)
+✔ failed purchase is atomic and does not count as a Monday purchase (1.3254ms)
+✔ old offers go below remaining deck; depleted lanes reuse old offers without loss (0.5455ms)
+✔ discard supplies replacements before set-aside old offers are returned (0.4ms)
+✔ purchase status survives reload, resets next week, and later days never trigger a refresh (2.0526ms)
+✔ voluntary planning completion uses ordinary passes, never skips an unmarked player (3.7784ms)
+✔ completion can be cancelled between turns, survives reload, and expires after its week (2.2231ms)
+✔ completion stops before resolution and cannot consume a pending human search (4.1859ms)
+✔ completion cannot mark another turn, a bot, or a finished phase (1.1735ms)
+✔ staggered winners leave play; N−1 ends without an extra week (3.4377ms)
+✔ retired board stays frozen through events, support fees, search and reload (11.6414ms)
+✔ rotated rounds skip two retired seats and preserve partial passes on reload (0.8675ms)
+✔ early settlement still executes Sunday for remaining players (2.0046ms)
+✔ v23 UI: explicit protection target, growth action, old-save preservation and correct export version (33.8016ms)
+✔ UI feedback clears after a valid action, new game and timeout; failed actions retain the latest error (44.7911ms)
+✖ UI completion requires explicit risk confirmation, stops before dice, and leaves search to the player (35.7147ms)
+✔ UI reload pauses before bot actions; resume and cancel do not buy or erase prior consent (9.5653ms)
+✔ opening help interrupts pending automatic passes until the dialog is closed (11.6565ms)
+✔ 55 definitions, 220 physical cards, fixed supply and generated docs agree (10.1557ms)
+✔ same empty night stacks inspiration; whole-pile conversion progresses only on success (4.3861ms)
+✔ placing on an inspired night clears the full pile and cannot restore it (0.6483ms)
+✔ invalid choice is atomic and pending choice survives JSON reload (1.7957ms)
+✔ automatic pipeline archives, replays and does not grant immunity (7.2568ms)
+✔ same-name archives count once as skill but twice for sale course (0.8569ms)
+✔ below bonus needs touching income and successful execution, resets each week (1.5594ms)
+✔ 8h adjacency does not skip gaps and below means the night (0.2789ms)
+✔ capital placement spends exchange cash, withdrawal returns tokens not money (0.5266ms)
+✔ trading sells investment tokens and revenue is not escape income (0.766ms)
+✔ preorder can fund its own purchase without double-crediting cash (0.7491ms)
+✔ duty attaches once and consumed duty stops protecting the card (0.3673ms)
+✔ play costs do not repeat when moving; redeployment pays again (0.3433ms)
+✔ artist transfers once, capped at four, withdrawal clears stored inspiration (0.8835ms)
+✔ hire charges full target cost and only archives after two actual hires (0.9796ms)
+✔ unaffordable support withdraws; auto discounts but never makes fees negative (0.6452ms)
+✔ all 55 card definitions resolve or produce a legal resumable choice (23.9312ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 47
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 578.8165
+
+✖ failing tests:
+
+test at tests\card-studio.test.mjs:33:1
+✖ edited special-effect values appear in both preview and generated documentation (4.7712ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(cardFace(adapt(q)).includes('看5'))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/card-studio.test.mjs:36:2)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\ui-planning-completion-v24.1.test.mjs:18:1
+✖ UI completion requires explicit risk confirmation, stops before dice, and leaves search to the player (35.7147ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(root.innerHTML.includes('寻找机会'))
+  
+      at file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:25:95
+      at harness (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:15:61)
+      at async TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:20:2)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

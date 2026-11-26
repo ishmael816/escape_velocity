@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>事件回归场景</title><button data-e="news">新闻发布会</button><button data-e="intern">招实习生</button><button data-e="screenshot">截图保护</button><script type="module">
+import {make,rig,add,lock,seedFor} from '/tmp/ui-helpers.js';
+import {EVENTS} from '/src/cards.js';
+import {beginEvents} from '/src/event-effects.js';
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{const g=make({mode:'bots'});g.inspection={...EVENTS.find(e=>e.effect===b.dataset.e),times:[],rolls:[],blockedTimes:[]};g.eventRevealPending=true;g.eventStages={};if(b.dataset.e==='screenshot'){rig(g,g.players[0],[['A06',0],['A06',1]]);add(g,g.players[0],'A01');g.diceRandom=seedFor([1,2]);lock(g);}else beginEvents(g,'reveal');localStorage.setItem('escape-velocity-ui-regression',JSON.stringify(g));location.href='/tmp/ui-demo.html';};</script>

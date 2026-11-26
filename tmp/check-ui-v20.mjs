@@ -1,0 +1,11 @@
+import {chromium} from 'file:///C:/Users/luozhongqian/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+import assert from 'node:assert/strict';
+import * as E from '../src/engine.js';
+import {make,add,skills,rig} from '../tests/helpers.mjs';
+const browser=await chromium.launch({headless:true,channel:'msedge'});const page=await browser.newPage({viewport:{width:1440,height:1080}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const g=make({startMoney:30}),p=g.players[0];skills(p,'AAAABBBBCCCC');rig(g,p,[['A08',1],['B10',1],['C13',2,2],['B09',2,2]]);const investment=add(g,p,'C10');
+await page.addInitScript(state=>localStorage.setItem('escape-velocity-game-v20',JSON.stringify(state)),g);
+await page.goto('http://127.0.0.1:5173/');await page.locator('.calendar-panel').screenshot({path:'tmp/v20-parallel.png'});
+await page.locator(`[data-action="select"][data-uid="${investment.uid}"]`).click();await page.locator('[data-action="slot"][data-day="6"][data-period="0"]').click();await page.locator('#investment-value').fill('12');await page.screenshot({path:'tmp/v20-investment.png'});await page.locator('[data-action="invest-confirm"]').click();
+const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('escape-velocity-game-v20')));assert.equal(saved.players[0].cards.find(c=>c.type==='C10').lockedCapital,12);assert.equal(saved.players[0].money,18);assert.equal(saved.actionCount,1);
+assert.equal(errors.length,0,errors.join('\n'));console.log('PASS: investment modal, amount, schedule action, empty-night markers, parallel board rendered without JS errors');await browser.close();

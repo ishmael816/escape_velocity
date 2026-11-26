@@ -23,7 +23,7 @@ test('reload preserves partial stages and next week rotates seats',()=>{
 });
 test('skipping all stages still executes later days, inspection and support',()=>{
  const g=make(),p=g.players[0];rig(g,p,[['A06',5],['W10',6]]);g.inspection.inspectionCount=1;g.diceRandom=seedFor([6]);
- lock(g);assert.equal(g.timeline.length,2);assert.equal(g.actionCount,10);E.resolveAll(g);assert.equal(p.caught,1);assert.equal(p.income,0);assert.equal(p.sanity,5);assert.equal(p.money,8-2-1+3);assert.equal(p.supportWeek,1);
+ lock(g);assert.equal(g.timeline.length,2);assert.equal(g.actionCount,10);E.resolveAll(g);assert.equal(p.caught,1);assert.equal(p.income,0);assert.equal(p.sanity,5);assert.equal(p.money,8-2+3);assert.equal(p.supportWeek,1);
 });
 test('escaped players are excluded from every fixed stage and reservation',()=>{
  const g=make({playerCount:3});g.players[0].escaped=true;assert.throws(()=>E.pass(g,0));

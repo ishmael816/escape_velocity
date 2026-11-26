@@ -1,0 +1,10 @@
+{
+  "games": 100,
+  "ended": 100,
+  "escaped": 55,
+  "escapeWeek": {
+    "min": 5,
+    "median": 8,
+    "max": 13
+  }
+}

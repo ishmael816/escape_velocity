@@ -1,0 +1,245 @@
+
+> escape-velocity-demo@0.20.0 test
+> node --test tests/*.test.mjs
+
+✔ 2–4 players: only a whole day of passes locks the week, with no free resources (6.569ms)
+✔ one non-pass continues planning; passes across two different days do not combine (1.224ms)
+✔ reload preserves partial-day passes, and rotated next week resets them (1.2486ms)
+✔ early finish executes later days, inspections and support exactly like a full locked week (14.4211ms)
+✔ all players includes escaped players, and a single pass does not lock that player out (0.6566ms)
+✔ an old partial-day save without pass tracking waits for a fully observed day (0.2705ms)
+✔ fixed creative and commercial income never roll activity dice (4.755ms)
+✔ upward management rolls once, archives and cannot generate recurring bonuses (3.4966ms)
+✔ painting gives schedule support immediately and income only on weekly payout (1.4401ms)
+✖ parallel tools retain their income and support (8.5859ms)
+✔ mixed support lost to inspection also loses income; only one fine (0.7986ms)
+✔ overtime disables mixed sanity support but still allows its income effect (1.0321ms)
+✔ insufficient board inspiration pauses both creative income and support (0.3734ms)
+✖ unaffordable repeated search returns to hand and releases night pressure across reload (0.3926ms)
+✔ one-time multiweek permissions keep progress when unable to pay (0.454ms)
+✔ elastic authorization protects selected 4h card, never an 8h card (0.6335ms)
+✔ paid lifestyle tiers and mixed support are visible as icons with correct prices (1.4059ms)
+✔ small commercial loop: bought from empty start, sustainably repays within three successful weeks (4.7032ms)
+✔ developer loop: bought from empty start, sustainably repays within three successful weeks (0.5783ms)
+✔ large creative loop: bought from empty start, sustainably repays within three successful weeks (0.5921ms)
+✔ career cash loop: bought from empty start, sustainably repays within three successful weeks (0.4496ms)
+✔ salary three buys two different light growth activities with a reserve, but no free income (9.4666ms)
+✔ an eight-coin opening can fund income, supply and growth using six actions (1.4003ms)
+✔ all players start empty; obsolete starter options cannot grant cards (2.8411ms)
+✔ v10 pool, economy and no sanity resource fields (0.4602ms)
+✔ eight of twelve events announce only 1–3 checks (0.182ms)
+✔ seven alternating action rounds remain available while someone acts; salary exactly three (2.5655ms)
+✔ buy refills immediately, does not place, invalid turn atomic (0.5418ms)
+✔ locked advanced can be bought but not scheduled (0.3581ms)
+✔ 躺平只跳过行动，不获得资源或破坏公共市场 (0.3557ms)
+✔ past source and destination cannot move and failures atomic (0.653ms)
+✔ 8h occupies both halves, executes once and cannot overlap another card (0.5329ms)
+✔ 8h rejects night; moving and withdrawal release both halves (0.4134ms)
+✔ team pauses existing 8h card on either half with no consumption (0.5828ms)
+✔ inspection hidden until lock, shared and repeated days not rerolled (2.1011ms)
+✔ 2/4/8h each fined exactly one, whole activity paused once, sanity unaffected (0.6821ms)
+✖ shared inspection hits both players, never Sunday or nights (6.8463ms)
+✔ professional work immune, restricted to work hours, salary not side income (0.4156ms)
+✔ professional work pauses on temporary holiday (0.1801ms)
+✔ W06: all six faces, pay before roll, salary excluded from escape (3.0208ms)
+✔ unaffordable inspiration activity consumes neither resources nor roll (0.2127ms)
+✔ preview independent of hidden seed, does not mutate or consume RNG (1.2409ms)
+✔ reload after roll retains result; step vs resolveAll identical (0.8182ms)
+✔ capital locks once, moving retains, withdrawal returns without income (0.1713ms)
+✔ capital cannot be arranged without funds, failed operation atomic (0.19ms)
+✔ unique growth archives; duplicate discarded; W never substitutes for A (0.2634ms)
+✔ search takes only unseen matching advanced, unchosen goes to bottom (0.2995ms)
+✔ empty search gives one money, no sanity (0.0986ms)
+✔ next activity boost consumed by failed or non-income activity (0.3453ms)
+✔ flat bonus combines with creative marker bonus without capping income (0.2525ms)
+✔ public permission requires credit to arrange; progresses once/week (0.3927ms)
+✔ project does not progress without earlier side work (0.1298ms)
+✔ elastic protection starts next week; chosen once before first action; selected slot only (0.3244ms)
+✔ income ten and sanity six qualify; N−1 ends same week (0.1258ms)
+✔ weekly side income has no track cap; money receives all profits (0.3612ms)
+✔ 2–4 players: refresh only after every Monday action, with no extra money or action (3.8511ms)
+✔ a public purchase by either the first or last Monday player prevents the refresh (0.6034ms)
+✔ arranging, moving and withdrawing do not veto refresh (1.2879ms)
+✔ escaped players cannot prevent refresh by purchasing (0.3068ms)
+✔ failed purchase is atomic and does not count as a Monday purchase (0.7497ms)
+✔ old offers go below remaining deck; depleted lanes reuse old offers without loss (0.2622ms)
+✔ discard supplies replacements before set-aside old offers are returned (0.2472ms)
+✔ purchase status survives reload, resets next week, and later days never trigger a refresh (1.1503ms)
+✔ five reusable searches share ordinary pools and never archive (1.5329ms)
+✔ search pauses before salary, stays scheduled and repeats across weeks (3.0468ms)
+✔ advanced search purchase pays full price without skill and waits until next week (0.558ms)
+✔ invalid ownership, lane and unaffordable purchase are atomic (2.2745ms)
+✔ commercial search pays one to see four, without retry (0.7303ms)
+✔ every route returns remaining cards to bottom automatically (1.2485ms)
+✔ search resumes remaining same-slot activity and reload is identical (1.1598ms)
+✔ preview cannot reveal or depend on hidden candidates (1.5801ms)
+✔ inspection or missing markers pauses search without archiving (0.8748ms)
+✔ work search is work-only, immune to inspection, low sanity gated (0.6165ms)
+✔ empty deck and recycled discard resolve cleanly (0.6298ms)
+✖ bots arrange repeat searches and finish choices; humans remain pending (6.9475ms)
+✔ 2–4 players: permissions are shared ordinary cards, with no private reserve (3.027ms)
+✔ public permissions can be bought before credit, refill market and count as Monday purchases (1.7072ms)
+✔ opportunity activities find permissions in normal hidden duration decks (1.6902ms)
+✔ permission withdrawal retains progress; discarding resets it into public discard (0.6166ms)
+✔ completed permission leaves schedule, retains a permanent card and adds no skill (1.0746ms)
+✔ already unlocked permissions cannot be scheduled again (0.2913ms)
+✔ skills never increase sanity; permanent weekend and escape do not stack (2.5899ms)
+✔ pressure and withdrawal never manufacture sanity at upper cap (1.23ms)
+✖ 4h night unaffordable from default three; 2+2 applies pressure once (2.3636ms)
+✔ failed minimum and maximum gates leave schedule and money unchanged (0.5756ms)
+✔ no drift or weekly sanity recovery over five weeks (8.2041ms)
+✔ sanity recalculates from circumstances; no accountability field (0.4458ms)
+✔ four support types use normal pools and reversible contributions, not gains (1.4125ms)
+✔ placing and removing support changes bar immediately, without instant fee or refund (1.4062ms)
+✔ support prepaid once after inspection, same bar over three weeks, no accumulation (1.1961ms)
+✔ Sunday support enables earlier activities and is not charged again on Sunday (6.9006ms)
+✔ insufficient upfront cash: later income and salary do not reactivate support (0.4802ms)
+✔ multiple support fees paid in schedule order; unaffordable one does not block cheaper later one (0.7076ms)
+✔ caught support loses whole-week contribution, costs no upkeep, fined exactly one (3.0698ms)
+✔ team event disables support without upkeep or inspection fine (0.3765ms)
+✔ 4h night and two 2h night cards disable all support on that night, pressure stays (0.5829ms)
+✔ protected 2h support stays active on inspected work slot (0.2847ms)
+✔ support and pressure apply before clamp, withdrawal does not manufacture sanity (0.1626ms)
+✔ buying or locking capital reduces preview support budget (0.2629ms)
+✔ preview is pure, prepays support and reload never double charges (1.1215ms)
+✔ income alone cannot escape; exact sanity six qualifies before escape autonomy (0.156ms)
+✖ side income is paid only after the last slot; board inspiration is never spent (3.4177ms)
+✔ earned cash cannot fund a later paid activity; preview uses the same rule (6.1694ms)
+✔ cash returns, salary bonuses and event awards share payout but never count as side income (2.1522ms)
+✔ opportunity purchase cannot spend pending earnings; reload pays the bill exactly once (2.0412ms)
+✔ caught activity contributes no earnings; paid fees and fines are not charged twice (1.0452ms)
+✔ escaped players still receive side income but no employee salary or bonus (0.4018ms)
+ℹ tests 107
+ℹ suites 0
+ℹ pass 101
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 507.5424
+
+✖ failing tests:
+
+test at tests\economy-v19.test.mjs:31:1
+✖ parallel tools retain their income and support (8.5859ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 4
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/economy-v19.test.mjs:34:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\economy-v19.test.mjs:54:1
+✖ unaffordable repeated search returns to hand and releases night pressure across reload (0.3926ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  6 !== 2
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/economy-v19.test.mjs:56:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\engine.test.mjs:38:1
+✖ shared inspection hits both players, never Sunday or nights (6.8463ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  7 !== 6
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/engine.test.mjs:38:285)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 7,
+    expected: 6,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\opportunity.test.mjs:56:1
+✖ bots arrange repeat searches and finish choices; humans remain pending (6.9475ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(E.findPlacement(p,c.uid))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/opportunity.test.mjs:57:339)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\sanity-state.test.mjs:8:1
+✖ 4h night unaffordable from default three; 2+2 applies pressure once (2.3636ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  8 !== 9
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/sanity-state.test.mjs:8:356)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 9,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\weekly-bill.test.mjs:6:1
+✖ side income is paid only after the last slot; board inspiration is never spent (3.4177ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  13 !== 8
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/weekly-bill.test.mjs:10:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 13,
+    expected: 8,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

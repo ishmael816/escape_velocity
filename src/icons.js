@@ -1,5 +1,6 @@
 export function icon(name, size = 20) {
   const paths = {
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h3m3 0h3"/>',
     arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
     money: '<rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="3"/><path d="M6 10v4m12-4v4"/>',
     sanity: '<path d="M12 20V5c-3-5-8-1-6 3-5 1-4 7-1 8-1 4 4 6 7 4Zm0 0V5c3-5 8-1 6 3 5 1 4 7 1 8 1 4-4 6-7 4ZM6 8l3 2m9-2-3 2M5 16l4-2m10 2-4-2"/>',

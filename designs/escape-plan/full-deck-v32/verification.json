@@ -1,0 +1,23 @@
+{
+  "cardTypes": 67,
+  "activityTypes": 56,
+  "eventTypes": 11,
+  "deckCopies": 236,
+  "shortPng": [
+    756,
+    1056
+  ],
+  "longPng": [
+    756,
+    2112
+  ],
+  "whiteCareerCards": 14,
+  "bodyPt": 11,
+  "overflow": 0,
+  "sourceSha256": "4297f4908a5d36b84421ff07e69e35903a39ee6da88661d9279bb33b95299850",
+  "catalogue": {
+    "whiteCount": 14,
+    "searchCount": 1,
+    "mobileOverflow": false
+  }
+}

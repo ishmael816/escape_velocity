@@ -1,0 +1,9 @@
+# 角色设定
+
+主角是拟人化的打工猴子。所有卡牌保持职场身份和生活处境，通过服装、工牌、职场道具和动作表达；休闲场景按情境调整，保留角色一致性。
+
+## A04 阅读 v2
+
+内置 image_gen 生成；约 1.8:1 横版；三色木刻版画。
+
+Revise this reading-card illustration while preserving its beautiful antique woodcut / linocut style, three-color charcoal black / rusty terracotta / warm ivory palette, carved gouge marks, aged matte paper and landscape 1.8:1 aspect ratio. CRITICAL CHARACTER SETTING: this is a working office employee who is a MONKEY, not a wild animal. Make that immediately obvious. An anthropomorphic monkey seated at a modest office desk late after work, wearing a rumpled ivory collared button-down shirt with sleeves rolled up, a loosened terracotta necktie, and a plainly visible rectangular employee ID badge on a lanyard (blank badge, no letters). Show intelligent monkey muzzle, rounded ears and curled tail; no human face. Expression slightly tired, heavy eyelids but still focused and determined, slight slouch, one hand holding open a thick book and the other tracing a page. This is 'reading to improve oneself after a day at the office'. A small simple coffee mug beside the open book and a closed slim laptop at far side of desk are sufficient work context; no detailed office scene. Tail curves beneath the desk through a restrained frame of terracotta oak/acanthus leaves. Keep a few small ivory engraved stars and large pockets of black breathing room. Strong coherent composition, clearly readable shirt collar, loosened tie, badge, monkey face and book at small card size. Refined folk-art printmaking, bold silhouettes, expressive hand-carved ivory hatching, controlled ornamental density. No naked or unclothed monkey, no animal crouching on the ground, no forest scene, no mushroom imagery, no readable text, no title, no game UI, no watermark, no realistic gradients, no 3D. One polished horizontal game card illustration.

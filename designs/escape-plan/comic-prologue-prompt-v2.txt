@@ -1,0 +1,17 @@
+Use case: precise-object-edit / text container shape edit.
+Image 1 is the EDIT TARGET: the completed eight-panel Chinese monkey office escape-plan comic. Image 2 is a SHAPE REFERENCE ONLY: a hand-drawn rectangular dialogue box with a short angular pointed tail. Do not reproduce its red color or white canvas.
+
+Edit ONLY the dialogue container outlines in image 1. Replace ALL SIX oval/round speech bubbles with clean straight-sided rectangular dialogue boxes, square 90-degree corners, and a short angular polygonal tail pointing at the original speaker, matching the geometry demonstrated in image 2. Ivory-white fill, thin dark navy/black ink outline matching the comic's existing borders. No ellipses, rounded rectangles, pill shapes, cloud shapes, or curved tails. Rectangular means the body is four straight edges with sharp right-angle corners; retain only a small angular tail at an edge/corner. Adapt each rectangle minimally to fit its existing Chinese text and keep clear padding. Keep each text box close to its current position. Do not cover character faces or hands.
+
+All SIX dialogue texts must remain exactly as in the source, same wording, style, reading order, speaker:
+Panel 3 tired monkey: “又是周六……要在这儿干一辈子？”
+Panel 4 glasses monkey: “只有一个办法……”
+Panel 5 glasses monkey: “手搓火箭，达到第二宇宙速度！”
+Panel 6 tired monkey: “说人话。很贵吧？”
+Panel 7 left glasses monkey: “死工资？一辈子都不够。”
+Panel 7 right tired monkey: “懂了。搞钱。”
+Natural line breaks inside the new rectangles are allowed. Do not add speaker name labels.
+
+For consistency, make the bottom black system message box sharp rectangular corners as well, preserving all its wording and white typography. The already-rectangular top-left narration box stays unchanged.
+
+Preserve the ENTIRE rest of the image with extreme fidelity: exact tall portrait aspect ratio, eight-panel composition, diagonal panel division, all panel borders, monkey identities/faces/poses/expressions/clothes, office scenes, planet and badge ring, skyline and red banner, equations, screens, high-five, coins, warm pastel coloring, line art, paper texture, and all other Chinese text. Do not redraw or redesign scenes. Do not change the story, crop the page, create new panels, recolor art, or add a title/watermark. Output the complete finished comic page with rectangular dialogue boxes already integrated by the image model.

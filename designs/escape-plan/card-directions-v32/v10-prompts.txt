@@ -1,0 +1,25 @@
+Tool: built-in image_gen. Outputs: icons-v10-generated.png, samples-v10-generated.png.
+ICON SHEET
+Create a polished, restrained boardgame ICON SYSTEM presentation sheet, landscape, warm off-white plain background. This is a new consistent six-icon family for a Chinese tabletop game, not a card sheet. Exactly SIX icons in 3 columns x 2 rows, spacious balanced alignment. Each cell shows one large icon and its exact Chinese label beneath; then a small identical version at realistic card size beside the label to demonstrate legibility. No extra text, no decorative borders, no UI cards. Labels in clean readable Chinese sans serif.
+Top row: 资金, 副业收入, 商业. Bottom row: 履职, 创意, 技术.
+Semantic designs:
+资金: ONE gold coin, perfectly circular simple silhouette with one subtle inset ring and short central horizontal bar; muted gold flat fill with dark charcoal outline. Clearly coin currency, no yuan/dollar letters, no 3D shading.
+副业收入: a STACK OF BANKNOTES, three offset horizontal rectangular banknotes with a simple small oval on the front note, same muted gold flat accent and same dark outline as coin. Must clearly read as a stack of paper money, not coins, not a shop, not books.
+商业: minimal shopping bag, trapezoid or rectangular body with simple arch handle, dark charcoal outline, no letter, no emblem.
+履职: minimal clipped employee ID badge, vertical rounded rectangle with top attachment and one simple head-and-shoulders line mark; dark charcoal outline, no tiny writing.
+创意: simple lightbulb outline, round bulb with two short base strokes, no rays or sparkles.
+技术: minimal square microchip outline with a smaller inner square and two pins on each edge, no circuitry detail.
+All SIX must share EXACT same stroke thickness, rounded line joins, geometric construction, optical size, dark charcoal color. Flat vector-like graphic design, no textures, no shadows, no gradients, no bevels, no illustrative rendering. Money and income receive the SAME restrained gold accent so they remain one family; other four monochrome dark charcoal. Make all icons extremely simple and instantly recognizable at 6mm printed size. Do NOT use briefcase, wrench, pen, chart, storefront, shield, sun, decorative flourishes, or colored rounded-square app-icon backplates. This is functional tabletop iconography, disciplined coherent design, not a logo collection. Render labels correctly: 资金 / 副业收入 / 商业 / 履职 / 创意 / 技术.
+CARD APPLICATION
+Edit image1 (five boardgame cards) using image2 as the authoritative NEW ICON FAMILY reference. Preserve image1 five card dimensions, Chinese rule text, all numbers, positions, art, plain title bands and readability. Replace icons only, consistently everywhere:
+money = single GOLD COIN from image2, flat gold with simple dark outline.
+side-income = STACK OF BANKNOTES from image2, identical flat gold/dark-outline style. Replace every tiny storefront in rule text on card4 with banknote stack.
+creative = LIGHTBULB outline. Replace card1 upper-left pencil with lightbulb.
+technical = MICROCHIP outline. Replace card3 upper-left wrench AND both wrench prerequisites in footer cards3 and4 with identical microchip.
+business = SHOPPING BAG outline. Replace card4 upper-left hanging sign AND its hanging-sign footer prerequisite with identical shopping bag.
+professional = ID BADGE WITH SIMPLE PERSON outline from image2. Replace upper-left badges on cards2 and5 and both footer prerequisites on card5 with this same badge.
+Top-left route symbols are ivory single-stroke line icons on existing small route-colored backgrounds. Footer route symbols same shapes in dark ink. All glyphs same optical weight and simple geometric construction. Coins and banknotes share same restrained gold fill and dark outlines; no shaded illustrative money, no gradients or embellishments.
+Resource tokens are STILL plain PERFECT solid-color squares with sharp corners, not these route symbols: coral inspiration, teal automation, ochre principal, slate duty; NO internal marks. Empty storage outlines plain sharp-corner squares.
+Keep heart−1 bottom-right on card2 only; no zero hearts on other cards. Keep heart conditions and heart+2 in text. Keep sun-shield rule badges on cards2 and5.
+Do not add new explanations, labels or default archive effects. No textual A B C W. Do not add decoration. Output only five updated flat front-view card faces on neutral background, same first three short and last two double-height layout as image1.
+Correction: replace card4 sign with shopping bag with semicircular handle; restore card2 eye-following level-I card; unify coins to horizontal central stroke. The last output still retains a vertical central stroke in B05 execution cost; concept draft requires deterministic typesetting before production.

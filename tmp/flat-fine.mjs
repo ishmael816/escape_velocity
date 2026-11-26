@@ -1,0 +1,3 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+for(const file of ['src/cards.js','src/engine.js','src/app.js']){let s=readFileSync(file,'utf8').replaceAll('inspectionFinePer2h','inspectionFine');s=s.replace('(d.hours/2)*g.config.inspectionFine','g.config.inspectionFine').replaceAll('每 2h −','每张 −').replace('抓包每 2h 罚款','每张抓包罚款').replace('按整张 2/4/8h 罚款，8h 不重复处罚','每张固定罚 '+"'+game.config.inspectionFine+'"+' 钱，8h 不重复处罚');writeFileSync(file,s);}
+for(const file of ['docs/dice-design-v0.10.md','docs/cardpool-design-v0.10.md']){let s=readFileSync(file,'utf8').replace('按每 2h 罚 1 钱（首测可调）','每张罚 1 钱').replace('首测罚款每 2h 为 1 钱','每张被抓活动固定罚 1 钱');writeFileSync(file,s);}

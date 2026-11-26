@@ -1,0 +1,308 @@
+[
+  {
+    "players": 2,
+    "games": 100,
+    "ended": 100,
+    "weeks": {
+      "n": 100,
+      "min": 3,
+      "median": 6,
+      "mean": 6.67,
+      "p90": 9,
+      "max": 11
+    },
+    "actions": {
+      "buy": 3321,
+      "place": 3961,
+      "move": 770,
+      "unplace": 43,
+      "refresh": 235,
+      "pass": 1008
+    },
+    "week1Actions": {
+      "buy": 400,
+      "place": 990,
+      "move": 0,
+      "unplace": 0,
+      "refresh": 0,
+      "pass": 10
+    },
+    "week2Actions": {
+      "buy": 597,
+      "place": 607,
+      "move": 56,
+      "unplace": 0,
+      "refresh": 1,
+      "pass": 139
+    },
+    "scheduledTable": {
+      "n": 667,
+      "min": 8,
+      "median": 13,
+      "mean": 13.13,
+      "p90": 17,
+      "max": 22
+    },
+    "finalScheduledTable": {
+      "n": 100,
+      "min": 11,
+      "median": 16,
+      "mean": 16,
+      "p90": 19,
+      "max": 20
+    },
+    "finalSlots": {
+      "n": 100,
+      "min": 7,
+      "median": 11,
+      "mean": 10.6,
+      "p90": 13,
+      "max": 14
+    },
+    "firstAdvanced": {
+      "n": 183,
+      "min": 3,
+      "median": 4,
+      "mean": 4.61,
+      "p90": 6,
+      "max": 9
+    },
+    "firstSkill": {
+      "n": 200,
+      "min": 1,
+      "median": 2,
+      "mean": 1.91,
+      "p90": 2,
+      "max": 4
+    },
+    "caught": 47,
+    "warnings": 297,
+    "finalSanity": {
+      "n": 200,
+      "min": 0,
+      "median": 7,
+      "mean": 7.01,
+      "p90": 9,
+      "max": 10
+    },
+    "finalMoney": {
+      "n": 200,
+      "min": 6,
+      "median": 31,
+      "mean": 31.09,
+      "p90": 49,
+      "max": 66
+    },
+    "playersWithWeekend": 14,
+    "playersWithCore": 68,
+    "board": {
+      "work": 7787,
+      "night": 842,
+      "free": 1380
+    }
+  },
+  {
+    "players": 3,
+    "games": 100,
+    "ended": 100,
+    "weeks": {
+      "n": 100,
+      "min": 5,
+      "median": 9,
+      "mean": 8.82,
+      "p90": 12,
+      "max": 13
+    },
+    "actions": {
+      "buy": 5681,
+      "place": 6694,
+      "move": 1565,
+      "unplace": 98,
+      "refresh": 1028,
+      "pass": 3456
+    },
+    "week1Actions": {
+      "buy": 602,
+      "place": 1446,
+      "move": 0,
+      "unplace": 0,
+      "refresh": 0,
+      "pass": 52
+    },
+    "week2Actions": {
+      "buy": 871,
+      "place": 926,
+      "move": 101,
+      "unplace": 0,
+      "refresh": 9,
+      "pass": 193
+    },
+    "scheduledTable": {
+      "n": 882,
+      "min": 12,
+      "median": 21,
+      "mean": 20.44,
+      "p90": 26,
+      "max": 31
+    },
+    "finalScheduledTable": {
+      "n": 100,
+      "min": 19,
+      "median": 25,
+      "mean": 24.47,
+      "p90": 28,
+      "max": 31
+    },
+    "finalSlots": {
+      "n": 100,
+      "min": 9,
+      "median": 13,
+      "mean": 12.9,
+      "p90": 15,
+      "max": 17
+    },
+    "firstAdvanced": {
+      "n": 292,
+      "min": 3,
+      "median": 5,
+      "mean": 5.07,
+      "p90": 7,
+      "max": 10
+    },
+    "firstSkill": {
+      "n": 300,
+      "min": 1,
+      "median": 2,
+      "mean": 1.88,
+      "p90": 3,
+      "max": 4
+    },
+    "caught": 68,
+    "warnings": 785,
+    "finalSanity": {
+      "n": 300,
+      "min": 3,
+      "median": 7,
+      "mean": 7.45,
+      "p90": 10,
+      "max": 10
+    },
+    "finalMoney": {
+      "n": 300,
+      "min": 6,
+      "median": 45,
+      "mean": 60.68,
+      "p90": 121,
+      "max": 296
+    },
+    "playersWithWeekend": 94,
+    "playersWithCore": 120,
+    "board": {
+      "work": 14662,
+      "night": 2242,
+      "free": 4704
+    }
+  },
+  {
+    "players": 4,
+    "games": 100,
+    "ended": 100,
+    "weeks": {
+      "n": 100,
+      "min": 6,
+      "median": 10,
+      "mean": 10.55,
+      "p90": 13,
+      "max": 19
+    },
+    "actions": {
+      "buy": 8183,
+      "place": 9907,
+      "move": 2513,
+      "unplace": 291,
+      "refresh": 2082,
+      "pass": 6564
+    },
+    "week1Actions": {
+      "buy": 803,
+      "place": 1901,
+      "move": 0,
+      "unplace": 0,
+      "refresh": 0,
+      "pass": 96
+    },
+    "week2Actions": {
+      "buy": 1151,
+      "place": 1250,
+      "move": 170,
+      "unplace": 0,
+      "refresh": 8,
+      "pass": 221
+    },
+    "scheduledTable": {
+      "n": 1055,
+      "min": 16,
+      "median": 28,
+      "mean": 27.79,
+      "p90": 34,
+      "max": 43
+    },
+    "finalScheduledTable": {
+      "n": 100,
+      "min": 26,
+      "median": 32,
+      "mean": 32.3,
+      "p90": 37,
+      "max": 41
+    },
+    "finalSlots": {
+      "n": 100,
+      "min": 10,
+      "median": 14,
+      "mean": 14.27,
+      "p90": 17,
+      "max": 20
+    },
+    "firstAdvanced": {
+      "n": 396,
+      "min": 3,
+      "median": 5,
+      "mean": 5.39,
+      "p90": 8,
+      "max": 13
+    },
+    "firstSkill": {
+      "n": 400,
+      "min": 1,
+      "median": 2,
+      "mean": 1.76,
+      "p90": 3,
+      "max": 4
+    },
+    "caught": 132,
+    "warnings": 1323,
+    "finalSanity": {
+      "n": 400,
+      "min": 2,
+      "median": 8,
+      "mean": 7.61,
+      "p90": 10,
+      "max": 10
+    },
+    "finalMoney": {
+      "n": 400,
+      "min": 8,
+      "median": 71,
+      "mean": 87.53,
+      "p90": 174,
+      "max": 375
+    },
+    "playersWithWeekend": 184,
+    "playersWithCore": 170,
+    "board": {
+      "work": 22224,
+      "night": 4008,
+      "free": 9470
+    }
+  }
+]

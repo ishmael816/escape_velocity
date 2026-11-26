@@ -1,4 +1,5 @@
 import {EVENTS,getCard} from './cards.js';
+import {beginEvents} from './event-effects.js';
 import {playingPlayers,findPlacement,syncSanity,eventBlocksSlot,coveredSlots,returnToHand,recycle,shuffle,log} from './engine.js';
 
 function drawEvent(g){
@@ -17,6 +18,7 @@ export function prepare(g){
  }
  while(g.eventSplitQueue.length){const q=g.eventSplitQueue.shift(),c=g.players[q.player].cards.find(c=>c.uid===q.uid);if(c){g.opportunity={...q,source:getCard(c).name,stage:'event-split',options:[drawEvent(g),drawEvent(g)]};return;}}
  g.eventSplitDone=true;
+ if(Object.keys(g.eventOverrides||{}).length){g.eventStages??={};delete g.eventStages.reveal;beginEvents(g,'reveal');}
 }
 export function choose(g,id,index){
  const q=g.opportunity;if(g.phase!=='resolving'||q?.stage!=='event-split'||q.player!==id||![0,1].includes(index))throw Error('请选择对自己生效的事件。');

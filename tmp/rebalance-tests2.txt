@@ -1,0 +1,284 @@
+
+> escape-velocity-demo@0.24.2 test
+> node --test tests/*.test.mjs
+
+✔ regression: empty starts, obsolete options ignored, resource and event contracts retained (3.7791ms)
+✔ regression: seven full action rounds and rotated first player (1.0437ms)
+✔ regression: rejected purchases and wrong-turn actions preserve the entire state (1.8131ms)
+✔ regression: past source, past destination and discard failures are atomic (1.4252ms)
+✔ regression: invalid slots, ownership, capital, skill and raw-sanity rejection are atomic (1.6018ms)
+✔ regression: rejected overlapping placement does not release existing capital (6.57ms)
+✔ regression: 8h anchors to morning, moving and withdrawal release both halves (1.44ms)
+✔ regression: team blocks either half (0) of an 8h activity without cost or fine (0.7801ms)
+✔ regression: team blocks either half (1) of an 8h activity without cost or fine (0.6894ms)
+✔ regression: inspection hidden before lock, shared dates and idempotent repeated rolls (1.8991ms)
+✔ regression: duplicate inspection dates fine A-E only once (1.2691ms)
+✔ regression: duplicate inspection dates fine A-L only once (1.0631ms)
+✔ regression: shared inspection hits both players but never Sunday or night (1.3952ms)
+✔ regression: temporary Saturday leave pauses professional work without adding permanent sanity (0.3149ms)
+✔ regression: independent hidden seed and reload step-vs-resolveAll yield identical settlement (3.4933ms)
+✔ regression: duplicate growth recycles and another route cannot satisfy its skill gate (0.7867ms)
+✔ regression: protection selection is once before first action and never shields 8h (1.2377ms)
+✔ regression: completed protected growth cannot transfer its shield to the parallel card (0.3366ms)
+✔ regression: multiweek permission keeps progress through insufficient cash, withdrawal and reload (1.2364ms)
+✔ regression: discarding an unfinished permission clears progress and recycles it (0.3238ms)
+✔ regression: W-P1 can be bought before skills but cannot repeat an unlocked permission (0.7015ms)
+✔ regression: W-P2 can be bought before skills but cannot repeat an unlocked permission (0.5468ms)
+✔ regression: sanity clamps without drift, skill or stacked autonomy gains (0.3522ms)
+✔ regression: persistent income and pressure have no five-week sanity drift (1.0316ms)
+✔ 2–4 players: only a whole day of passes locks the week, with no free resources (4.4496ms)
+✔ one non-pass continues planning; passes across two different days do not combine (0.8169ms)
+✔ reload preserves partial-day passes, and rotated next week resets them (0.8544ms)
+✔ early finish executes later days, inspections and support exactly like a full locked week (12.3312ms)
+✔ only active players act; a single pass does not lock that player out (0.4733ms)
+✔ an old partial-day save without pass tracking waits for a fully observed day (0.2558ms)
+✔ v24: a prepared B board qualifies without W support and pays its printed support fees (12.9498ms)
+✔ v24: the commercial middle tier is affordable with five cash and cannot farm its smaller principal (2.7113ms)
+✔ real engine matches prepared design board: early-basic (14.0476ms)
+✔ real engine matches prepared design board: early-capital (0.7789ms)
+✔ real engine matches prepared design board: mid-a (0.9601ms)
+✔ real engine matches prepared design board: mid-b (1.0066ms)
+✔ real engine matches prepared design board: late-a (1.2647ms)
+✔ real engine matches prepared design board: late-b (1.2068ms)
+✔ real engine matches prepared design board: late-c (0.8641ms)
+✔ real engine matches prepared design board: late-w (1.2146ms)
+✔ real engine matches prepared design board: late-ab (0.6824ms)
+✔ real engine matches prepared design board: late-ac (0.7589ms)
+✔ real engine matches prepared design board: late-wc (0.7714ms)
+✔ real engine matches prepared design board: zero-repeat (1.5531ms)
+✔ real engine matches prepared design board: old-two-high (0.5149ms)
+✔ real engine matches prepared design board: two-high-two-mid (0.8489ms)
+✔ real engine matches prepared design board: night-support (0.4887ms)
+✔ real engine matches prepared design board: night-growth (0.3641ms)
+✔ v23: another lane purchase cannot keep stale cards on display beyond two weeks (6.1594ms)
+✔ v23: independently replenished offers keep their own age; exhausted expiry conserves instances (1.2091ms)
+✔ v23: direct growth uses a real finite card, full printed price and one purchase action (2.4963ms)
+✔ v23: direct growth failures are atomic and cannot mint copies from another player or completed archives (1.4149ms)
+✔ v23: direct growth from a public offer is identical to an ordinary buy including Monday status (0.6414ms)
+✔ v23: off-display growth does not secretly veto Monday market refresh (0.395ms)
+✔ v23: moving three future cards frees a whole day without three paid actions (10.8566ms)
+✔ v23: free move/withdraw cannot farm capital, actions, income or free first placements (1.0844ms)
+✔ v23: free edits remain turn-bound, past-bound and locked during inspection or pending choice (1.5656ms)
+✔ v23: upgrading a basic activity uses free withdrawal plus one paid new arrangement (0.6843ms)
+✔ v23: protection remembers a candidate, never silently activates next week or transfers after growth (2.3867ms)
+✔ v23: 2 players, W growth recovers from no visible growth at every seat (1.5689ms)
+✔ v23: 2 players, A growth recovers from no visible growth at every seat (0.7898ms)
+✔ v23: 2 players, B growth recovers from no visible growth at every seat (1.469ms)
+✔ v23: 2 players, C growth recovers from no visible growth at every seat (0.7232ms)
+✔ v23: 3 players, W growth recovers from no visible growth at every seat (1.5474ms)
+✔ v23: 3 players, A growth recovers from no visible growth at every seat (1.2938ms)
+✔ v23: 3 players, B growth recovers from no visible growth at every seat (1.2772ms)
+✔ v23: 3 players, C growth recovers from no visible growth at every seat (1.007ms)
+✔ v23: 4 players, W growth recovers from no visible growth at every seat (2.9962ms)
+✔ v23: 4 players, A growth recovers from no visible growth at every seat (1.9516ms)
+✔ v23: 4 players, B growth recovers from no visible growth at every seat (2.0004ms)
+✔ v23: 4 players, C growth recovers from no visible growth at every seat (1.92ms)
+✔ 2–4 players: refresh only after every Monday action, with no extra money or action (5.9768ms)
+✔ a public purchase by either the first or last Monday player prevents the refresh (0.6469ms)
+✔ arranging, moving and withdrawing do not veto refresh (1.5013ms)
+✔ escaped players cannot prevent refresh by purchasing (0.4175ms)
+✔ failed purchase is atomic and does not count as a Monday purchase (0.96ms)
+✔ old offers go below remaining deck; depleted lanes reuse old offers without loss (0.4476ms)
+✔ discard supplies replacements before set-aside old offers are returned (0.3331ms)
+✔ purchase status survives reload, resets next week, and later days never trigger a refresh (1.663ms)
+✔ card pool contains no simultaneous positive support and printed stress (1.063ms)
+✔ neutral software can be placed at zero sanity without manufacturing sanity or fees (5.0376ms)
+✔ neutral software still requires BB and a whole daytime slot (0.5456ms)
+✔ caught neutral software loses three income and one fine, with no hidden sanity penalty (1.9264ms)
+✔ team blocking neutral software half 0 cancels income but has no sanity side effect (0.8493ms)
+✔ team blocking neutral software half 1 cancels income but has no sanity side effect (1.0881ms)
+✔ unfunded rest is withdrawn before software earns income; software cannot finance maintenance early (10.2419ms)
+✔ two software copies plus full rest no longer reach the income threshold (3.3546ms)
+✔ voluntary planning completion uses ordinary passes, never skips an unmarked player (2.7842ms)
+✔ completion can be cancelled between turns, survives reload, and expires after its week (2.2582ms)
+✔ completion stops before resolution and cannot consume a pending human search (1.6595ms)
+✔ completion cannot mark another turn, a bot, or a finished phase (1.1867ms)
+✔ staggered winners leave play; N−1 ends without an extra week (3.1311ms)
+✔ retired board stays frozen through events, support fees, search and reload (13.6635ms)
+✔ rotated rounds skip two retired seats and preserve partial passes on reload (0.7433ms)
+✔ early settlement still executes Sunday for remaining players (1.1683ms)
+✔ tests\routes-regression-v22.test.mjs (403.2475ms)
+✔ search costs two plus the chosen printed price, with two setup actions and no immediate arrangement (4.4031ms)
+✔ one remaining cash cannot buy search; skipping the revealed choice never refunds the source price (0.7297ms)
+✔ regression: search rejects wrong owner, stage, lane, candidate and insufficient cash atomically (4.767ms)
+✔ regression: search skip returns all unchosen cards in exact bottom order (0.4663ms)
+✔ regression: search purchase returns all unchosen cards in exact bottom order (0.2409ms)
+✔ regression: search advanced purchase has full price, no skill bypass and no same-week arrangement (0.9047ms)
+✔ regression: search cannot spend pending income; reload pays earnings and salary exactly once (6.523ms)
+✖ regression: same-slot parallel search and following player resume identically after reload at every pause (2.6052ms)
+✔ regression: preview neither reads hidden candidates nor mutates either RNG stream (0.9676ms)
+✔ regression: inspected or event-blocked search remains owned and scheduled, never opens or recycles (0.5143ms)
+✔ regression: exhausted search deck draws discard, excludes its source and conserves every instance (0.3348ms)
+✔ regression: search can reveal both public permissions in their actual duration decks (0.464ms)
+✔ regression: humans remain pending; bots finish only their own search (0.5346ms)
+✖ regression: hire owner, target, affordability and double-selection failures are atomic; reload resumes same-slot queue (1.0063ms)
+✖ regression: hire cannot use pending earnings or rehire an archived name next week (0.3342ms)
+✔ regression: support placement and withdrawal change sanity immediately without paying or refunding fees (2.6321ms)
+✔ regression: support prepaid exactly once, including repeated rolls, reload and three weeks (5.1372ms)
+✔ regression: Sunday support funds earlier night growth, charged once (9.0883ms)
+✔ regression: support fees follow calendar order, skip an unaffordable expensive card and still fund a cheaper card (0.8241ms)
+✔ regression: unfunded support does not reactivate from later income or auto-arrange next week (0.6197ms)
+✔ regression: caught paid support loses whole-week effect, pays no upkeep, receives one fine (3.1768ms)
+✔ regression: team on 8h support half 0 disables it without upkeep or fines (0.3479ms)
+✔ regression: team on 8h support half 1 disables it without upkeep or fines (0.2584ms)
+✔ regression: protected 4h paid support remains funded and effective on an inspected day (0.8876ms)
+✔ regression: support and pressure are applied before the upper clamp; withdrawal cannot manufacture sanity (0.6669ms)
+✔ regression: purchasing reduces preview support budget before the weekly bill (1.4255ms)
+✔ regression: locked capital cannot pay upkeep; caught investment retains principal and refunds exactly once (1.5234ms)
+✔ regression: discard directly releases invested principal without counting it as income (0.2626ms)
+✔ regression: interim earnings do not pay until the last slot and next week clears the bill (0.3769ms)
+✔ regression: pending ordinary cash cannot fund a later multweek project (0.8137ms)
+✔ regression: growth refunds, salary and event awards are cash but never side income (0.2675ms)
+✔ regression: escaped players receive no further settlement, income, salary or event bonus (0.2138ms)
+✔ regression: weekly side income has no cap at the escape threshold (0.4246ms)
+✖ v23 UI: explicit protection target, growth action, old-save preservation and correct export version (33.2435ms)
+✔ UI feedback clears after a valid action, new game and timeout; failed actions retain the latest error (37.5677ms)
+✔ UI completion requires explicit risk confirmation, stops before dice, and leaves search to the player (23.3482ms)
+✔ UI reload pauses before bot actions; resume and cancel do not buy or erase prior consent (11.2768ms)
+✔ opening help interrupts pending automatic passes until the dialog is closed (10.8846ms)
+✖ fresh v24 UI renders, preserves v21 save, and shows the rebuilt catalogue and rules (25.4123ms)
+✔ 32 rebuilt definitions have only 4h/8h, two distinct skills per route, and reachable gates (2.002ms)
+✔ 2-player supply and all UIDs conserve the new copy policy (1.1011ms)
+✔ 3-player supply and all UIDs conserve the new copy policy (0.2042ms)
+✔ 4-player supply and all UIDs conserve the new copy policy (0.154ms)
+✔ fresh version is isolated and old save key is never deleted or read as v24 (0.4324ms)
+✔ buying spends one action, does not arrange, and fills its market lane (0.7513ms)
+✔ all-pass ends scheduling and Monday refresh does not redraw the same offers immediately (0.3983ms)
+✔ 4h night has pressure2, is legal from sanity3 and cannot hold a second card (0.5738ms)
+✔ night B support pays full upkeep and has net +1 after the unchanged pressure of 2 (1.1778ms)
+✔ night growth frees its pressure on archive and skills do not add sanity (0.325ms)
+✔ same-name growth yields only one distinct skill (5.52ms)
+✔ advanced card can be bought but cannot be scheduled before real archives (0.3263ms)
+✔ two 4h cards can share a daytime slot with a native parallel card (0.5079ms)
+✔ 8h cannot share either half with parallel and cannot be put at night (0.2704ms)
+✔ two ordinary 4h cards do not stack in daytime (0.6698ms)
+✔ 8h resolves once and its fixed income is not doubled (0.3088ms)
+✔ same-name support adds linearly, charges all fees and does not accumulate next week (0.7071ms)
+✔ support insufficient funds returns the unfunded card and reverses its support (0.4523ms)
+✔ pending earnings cannot pay maintenance and a growth refund is received only at weekend (0.2756ms)
+✔ fixed capital locks, moves without double payment, returns fully, and income is fixed (0.4132ms)
+✔ capital requires cash already in hand (0.1218ms)
+✔ work cash and salary do not count as escape income (0.2157ms)
+✔ professional cards reject night and Sunday, remain immune to workday inspection (0.4866ms)
+✔ shared duplicate inspection dates pause an 8h once and remove support without charging it (0.4396ms)
+✔ preview leaves random streams, money and deck state untouched (0.8358ms)
+✔ double weekend needs two weeks and no prior side job, then leaves schedule (1.1943ms)
+✔ protection starts next week and protects only one parallel 4h card (0.9883ms)
+✔ one-shot search leaves schedule and preserves cards across pause, reload and completion (0.8477ms)
+✔ empty search decks complete without trapping resolution; source cannot reveal itself (0.2314ms)
+✔ search rejects removed 2h lane and empty selected lane without consuming options (0.2695ms)
+✔ recruiting uses 4h growth, excludes owned/archived cards, pays fee and suppresses refund (0.3327ms)
+✔ recruiting can skip free and insufficient money cannot partially charge (0.3122ms)
+✔ income threshold and sanity threshold both required; salary does not rescue it (0.1769ms)
+✔ escaping retains the existing N-1 end rule without adding a ranking (0.1448ms)
+✔ W obtains both different skills through paid market actions (0.3081ms)
+✔ A obtains both different skills through paid market actions (0.6052ms)
+✔ B obtains both different skills through paid market actions (0.3162ms)
+✔ C obtains both different skills through paid market actions (0.3364ms)
+ℹ tests 173
+ℹ suites 0
+ℹ pass 168
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 883.3742
+
+✖ failing tests:
+
+test at tests\search-regression-v22.test.mjs:43:1
+✖ regression: same-slot parallel search and following player resume identically after reload at every pause (2.6052ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/search-regression-v22.test.mjs:55:74)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\search-regression-v22.test.mjs:101:1
+✖ regression: hire owner, target, affordability and double-selection failures are atomic; reload resumes same-slot queue (1.0063ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 3
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/search-regression-v22.test.mjs:104:127)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\search-regression-v22.test.mjs:109:1
+✖ regression: hire cannot use pending earnings or rehire an archived name next week (0.3342ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/search-regression-v22.test.mjs:111:89)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\ui-experience-v23.test.mjs:5:1
+✖ v23 UI: explicit protection target, growth action, old-save preservation and correct export version (33.2435ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(download.includes('v24.1'))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-experience-v23.test.mjs:27:146)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\ui-v22.test.mjs:4:1
+✖ fresh v24 UI renders, preserves v21 save, and shows the rebuilt catalogue and rules (25.4123ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(root.innerHTML.includes('v0.24.1'))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-v22.test.mjs:10:2)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

@@ -1,0 +1,216 @@
+TAP version 13
+# Subtest: W-G1: paid multiweek execution, final reward once, real supply and reload
+ok 1 - W-G1: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 4.4645
+  type: 'test'
+  ...
+# Subtest: W-G2: paid multiweek execution, final reward once, real supply and reload
+ok 2 - W-G2: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 1.2054
+  type: 'test'
+  ...
+# Subtest: A-G1: paid multiweek execution, final reward once, real supply and reload
+ok 3 - A-G1: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 1.8296
+  type: 'test'
+  ...
+# Subtest: A-G2: paid multiweek execution, final reward once, real supply and reload
+ok 4 - A-G2: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 1.094
+  type: 'test'
+  ...
+# Subtest: B-G1: paid multiweek execution, final reward once, real supply and reload
+ok 5 - B-G1: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 0.6949
+  type: 'test'
+  ...
+# Subtest: B-G2: paid multiweek execution, final reward once, real supply and reload
+ok 6 - B-G2: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 1.0545
+  type: 'test'
+  ...
+# Subtest: C-G1: paid multiweek execution, final reward once, real supply and reload
+ok 7 - C-G1: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 0.5394
+  type: 'test'
+  ...
+# Subtest: C-G2: paid multiweek execution, final reward once, real supply and reload
+ok 8 - C-G2: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 0.6453
+  type: 'test'
+  ...
+# Subtest: growth cannot advance or charge when cash, sanity line or inspection prevents execution
+not ok 9 - growth cannot advance or charge when cash, sanity line or inspection prevents execution
+  ---
+  duration_ms: 0.4733
+  type: 'test'
+  location: 'E:\\Projects\\escape_velocity\\tests\\complete-engines-v24.2.test.mjs:23:1'
+  failureType: 'testCodeFailure'
+  error: '安排后的理智不能低于 0。'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Module.place (file:///E:/Projects/escape_velocity/src/engine.js:181:93)
+    TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/complete-engines-v24.2.test.mjs:26:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+    Test.postRun (node:internal/test_runner/test:1235:19)
+    Test.run (node:internal/test_runner/test:1163:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: growth withdrawal preserves progress, refunds sanity impact but not fees already paid
+ok 10 - growth withdrawal preserves progress, refunds sanity impact but not fees already paid
+  ---
+  duration_ms: 0.6184
+  type: 'test'
+  ...
+# Subtest: 2/3/4 players share exactly the same 148-card physical supply
+ok 11 - 2/3/4 players share exactly the same 148-card physical supply
+  ---
+  duration_ms: 0.6411
+  type: 'test'
+  ...
+# Subtest: overtime is off-work-only, creates structural pressure and never escape income
+ok 12 - overtime is off-work-only, creates structural pressure and never escape income
+  ---
+  duration_ms: 0.7355
+  type: 'test'
+  ...
+# Subtest: overtime pauses if temporary Saturday holiday ends while card stays in that slot
+ok 13 - overtime pauses if temporary Saturday holiday ends while card stays in that slot
+  ---
+  duration_ms: 0.3046
+  type: 'test'
+  ...
+# Subtest: W-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+ok 14 - W-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+  ---
+  duration_ms: 1.1136
+  type: 'test'
+  ...
+# Subtest: A-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+ok 15 - A-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+  ---
+  duration_ms: 0.5245
+  type: 'test'
+  ...
+# Subtest: B-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+ok 16 - B-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+  ---
+  duration_ms: 0.463
+  type: 'test'
+  ...
+# Subtest: C-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+ok 17 - C-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+  ---
+  duration_ms: 0.6298
+  type: 'test'
+  ...
+# Subtest: commercial search with no cash returns to hand, while insufficient creative markers just pause
+ok 18 - commercial search with no cash returns to hand, while insufficient creative markers just pause
+  ---
+  duration_ms: 0.7508
+  type: 'test'
+  ...
+# Subtest: hiring prepays every growth execution fee plus hiring fee; no progress refund is awarded
+not ok 19 - hiring prepays every growth execution fee plus hiring fee; no progress refund is awarded
+  ---
+  duration_ms: 0.268
+  type: 'test'
+  location: 'E:\\Projects\\escape_velocity\\tests\\complete-engines-v24.2.test.mjs:84:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'hours')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    canPlace (file:///E:/Projects/escape_velocity/src/engine.js:161:7)
+    Module.place (file:///E:/Projects/escape_velocity/src/engine.js:181:47)
+    TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/complete-engines-v24.2.test.mjs:86:4)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+    Test.postRun (node:internal/test_runner/test:1235:19)
+    Test.run (node:internal/test_runner/test:1163:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: inspiration starts absent, forms on empty nights after settlement, never stacks, placement clears permanently until another settlement
+not ok 20 - inspiration starts absent, forms on empty nights after settlement, never stacks, placement clears permanently until another settlement
+  ---
+  duration_ms: 0.3228
+  type: 'test'
+  location: 'E:\\Projects\\escape_velocity\\tests\\complete-engines-v24.2.test.mjs:93:1'
+  failureType: 'testCodeFailure'
+  error: '请等待自己的日程行动。'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    assertTurn (file:///E:/Projects/escape_velocity/src/engine.js:130:78)
+    Module.unplace (file:///E:/Projects/escape_velocity/src/engine.js:195:35)
+    TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/complete-engines-v24.2.test.mjs:96:101)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+    Test.postRun (node:internal/test_runner/test:1235:19)
+    Test.run (node:internal/test_runner/test:1163:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: a growth card completing at night cannot produce a free inspiration marker in that same week
+ok 21 - a growth card completing at night cannot produce a free inspiration marker in that same week
+  ---
+  duration_ms: 0.2677
+  type: 'test'
+  ...
+# Subtest: creative marker requirement is a settlement condition, not a currency or purchase/placement cost
+ok 22 - creative marker requirement is a settlement condition, not a currency or purchase/placement cost
+  ---
+  duration_ms: 0.9923
+  type: 'test'
+  ...
+# Subtest: creative support without enough markers supplies neither sanity nor income and charges no upkeep
+not ok 23 - creative support without enough markers supplies neither sanity nor income and charges no upkeep
+  ---
+  duration_ms: 0.7492
+  type: 'test'
+  location: 'E:\\Projects\\escape_velocity\\tests\\complete-engines-v24.2.test.mjs:113:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    4 !== 6
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 6
+  actual: 4
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/complete-engines-v24.2.test.mjs:116:73)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1106:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+    Test.postRun (node:internal/test_runner/test:1235:19)
+    Test.run (node:internal/test_runner/test:1163:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+  ...
+# Subtest: invalid, duplicate and occupied inspiration slots do not count toward creative gates
+ok 24 - invalid, duplicate and occupied inspiration slots do not count toward creative gates
+  ---
+  duration_ms: 0.1246
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 20
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 120.0575

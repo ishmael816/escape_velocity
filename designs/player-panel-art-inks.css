@@ -1,0 +1,20 @@
+/* The two paper components share their inks. The dimensions belong to the SVG die lines. */
+.schedule-frame { stroke: #bca571; stroke-width: 2; fill: none; }
+.work-am, .work-pm { stroke: #496957; stroke-width: 1.45; }
+.work-am { fill: #eaf0d7; fill-opacity: .37; }
+.work-pm { fill: #d3e1c7; fill-opacity: .38; }
+.work-corner { stroke: #466852; stroke-width: 1.8; }
+.night { fill: #0f3952; fill-opacity: .17; stroke: #b2c2a9; stroke-width: 1.3; }
+.night-corner { stroke: #eee4bc; stroke-width: 1.35; }
+.rest-day { fill: #fceac3; fill-opacity: .30; stroke: #85683e; stroke-width: 1.25; }
+.rest-band { fill: #e7c483; fill-opacity: .78; }
+.day-seam { stroke: #634c2c; stroke-width: 2.4; }
+.lock-seal { fill: #fff2ce; stroke: #9c7949; stroke-width: 1; }
+.lock-ink { color: #473f2e; }
+.sanity-paper { fill: #e7e8c8; stroke: #314e47; stroke-width: .85; }
+.sanity-heart { color: #a3442e; }
+.saturday-edge { stroke: #83603a; }
+.artwork-preview { background: #e4ddc6; }
+@media screen {
+  .artwork-preview main { padding: 0; max-width: none; }
+}

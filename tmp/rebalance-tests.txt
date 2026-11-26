@@ -1,0 +1,1148 @@
+
+> escape-velocity-demo@0.24.2 test
+> node --test tests/*.test.mjs
+
+✔ regression: empty starts, obsolete options ignored, resource and event contracts retained (4.4594ms)
+✔ regression: seven full action rounds and rotated first player (1.9403ms)
+✔ regression: rejected purchases and wrong-turn actions preserve the entire state (2.286ms)
+✖ regression: past source, past destination and discard failures are atomic (2.5226ms)
+✖ regression: invalid slots, ownership, capital, skill and raw-sanity rejection are atomic (1.4258ms)
+✖ regression: rejected overlapping placement does not release existing capital (10.5966ms)
+✔ regression: 8h anchors to morning, moving and withdrawal release both halves (0.8143ms)
+✔ regression: team blocks either half (0) of an 8h activity without cost or fine (1.189ms)
+✔ regression: team blocks either half (1) of an 8h activity without cost or fine (0.5673ms)
+✔ regression: inspection hidden before lock, shared dates and idempotent repeated rolls (2.1175ms)
+✔ regression: duplicate inspection dates fine A-E only once (0.9358ms)
+✔ regression: duplicate inspection dates fine A-L only once (1.0265ms)
+✔ regression: shared inspection hits both players but never Sunday or night (1.5119ms)
+✔ regression: temporary Saturday leave pauses professional work without adding permanent sanity (0.3384ms)
+✔ regression: independent hidden seed and reload step-vs-resolveAll yield identical settlement (3.5161ms)
+✔ regression: duplicate growth recycles and another route cannot satisfy its skill gate (0.5765ms)
+✔ regression: protection selection is once before first action and never shields 8h (1.9641ms)
+✔ regression: completed protected growth cannot transfer its shield to the parallel card (0.3521ms)
+✔ regression: multiweek permission keeps progress through insufficient cash, withdrawal and reload (1.2673ms)
+✔ regression: discarding an unfinished permission clears progress and recycles it (0.3513ms)
+✔ regression: W-P1 can be bought before skills but cannot repeat an unlocked permission (0.562ms)
+✔ regression: W-P2 can be bought before skills but cannot repeat an unlocked permission (0.4924ms)
+✖ regression: sanity clamps without drift, skill or stacked autonomy gains (0.3628ms)
+✖ regression: persistent income and pressure have no five-week sanity drift (0.3563ms)
+✔ 2–4 players: only a whole day of passes locks the week, with no free resources (9.435ms)
+✔ one non-pass continues planning; passes across two different days do not combine (0.9676ms)
+✔ reload preserves partial-day passes, and rotated next week resets them (1.4935ms)
+✔ early finish executes later days, inspections and support exactly like a full locked week (13.9012ms)
+✖ all players includes escaped players, and a single pass does not lock that player out (0.6142ms)
+✔ an old partial-day save without pass tracking waits for a fully observed day (0.5543ms)
+✖ v24: a prepared B board qualifies without W support and pays its printed support fees (19.6874ms)
+✖ v24: the commercial middle tier is affordable with five cash and cannot farm its smaller principal (1.0518ms)
+✔ real engine matches prepared design board: early-basic (18.9209ms)
+✔ real engine matches prepared design board: early-capital (1.0821ms)
+✔ real engine matches prepared design board: mid-a (1.7445ms)
+✔ real engine matches prepared design board: mid-b (1.0358ms)
+✖ real engine matches prepared design board: late-a (6.1018ms)
+✖ real engine matches prepared design board: late-b (1.7544ms)
+✖ real engine matches prepared design board: late-c (1.3713ms)
+✖ real engine matches prepared design board: late-w (0.8515ms)
+✖ real engine matches prepared design board: late-ab (0.972ms)
+✖ real engine matches prepared design board: late-ac (0.822ms)
+✖ real engine matches prepared design board: late-wc (0.7373ms)
+✖ real engine matches prepared design board: zero-repeat (1.2622ms)
+✔ real engine matches prepared design board: night-support (0.5188ms)
+✔ real engine matches prepared design board: night-growth (0.3306ms)
+✔ v23: another lane purchase cannot keep stale cards on display beyond two weeks (15.3697ms)
+✔ v23: independently replenished offers keep their own age; exhausted expiry conserves instances (2.5195ms)
+✔ v23: direct growth uses a real finite card, full printed price and one purchase action (5.1491ms)
+✔ v23: direct growth failures are atomic and cannot mint copies from another player or completed archives (1.6236ms)
+✔ v23: direct growth from a public offer is identical to an ordinary buy including Monday status (0.6206ms)
+✔ v23: off-display growth does not secretly veto Monday market refresh (0.3135ms)
+✔ v23: moving three future cards frees a whole day without three paid actions (11.8337ms)
+✖ v23: free move/withdraw cannot farm capital, actions, income or free first placements (1.4561ms)
+✔ v23: free edits remain turn-bound, past-bound and locked during inspection or pending choice (1.6171ms)
+✖ v23: upgrading a basic activity uses free withdrawal plus one paid new arrangement (0.9408ms)
+✔ v23: protection remembers a candidate, never silently activates next week or transfers after growth (3.608ms)
+✔ v23: 2 players, W growth recovers from no visible growth at every seat (1.6276ms)
+✔ v23: 2 players, A growth recovers from no visible growth at every seat (1.154ms)
+✔ v23: 2 players, B growth recovers from no visible growth at every seat (1.3857ms)
+✔ v23: 2 players, C growth recovers from no visible growth at every seat (0.894ms)
+✔ v23: 3 players, W growth recovers from no visible growth at every seat (1.5092ms)
+✔ v23: 3 players, A growth recovers from no visible growth at every seat (1.5387ms)
+✔ v23: 3 players, B growth recovers from no visible growth at every seat (1.6111ms)
+✔ v23: 3 players, C growth recovers from no visible growth at every seat (2.2892ms)
+✔ v23: 4 players, W growth recovers from no visible growth at every seat (1.9418ms)
+✔ v23: 4 players, A growth recovers from no visible growth at every seat (2.0066ms)
+✔ v23: 4 players, B growth recovers from no visible growth at every seat (1.8749ms)
+✔ v23: 4 players, C growth recovers from no visible growth at every seat (1.9034ms)
+✔ 2–4 players: refresh only after every Monday action, with no extra money or action (4.3578ms)
+✔ a public purchase by either the first or last Monday player prevents the refresh (0.6241ms)
+✔ arranging, moving and withdrawing do not veto refresh (1.3019ms)
+✖ escaped players cannot prevent refresh by purchasing (0.2528ms)
+✔ failed purchase is atomic and does not count as a Monday purchase (1.0157ms)
+✔ old offers go below remaining deck; depleted lanes reuse old offers without loss (0.4812ms)
+✔ discard supplies replacements before set-aside old offers are returned (0.2897ms)
+✔ purchase status survives reload, resets next week, and later days never trigger a refresh (1.6691ms)
+✔ card pool contains no simultaneous positive support and printed stress (2.3365ms)
+✖ neutral software can be placed at zero sanity without manufacturing sanity or fees (5.2097ms)
+✔ neutral software still requires BB and a whole daytime slot (0.7017ms)
+✖ caught neutral software loses five income and one fine, with no hidden sanity penalty (0.7492ms)
+✔ team blocking neutral software half 0 cancels income but has no sanity side effect (1.1125ms)
+✔ team blocking neutral software half 1 cancels income but has no sanity side effect (0.8ms)
+✖ unfunded rest is withdrawn before software earns income; software cannot finance maintenance early (11.0289ms)
+✖ two software copies plus full rest qualify only if both income cards succeed and rest is funded (1.3946ms)
+✔ voluntary planning completion uses ordinary passes, never skips an unmarked player (3.7429ms)
+✔ completion can be cancelled between turns, survives reload, and expires after its week (2.6241ms)
+✔ completion stops before resolution and cannot consume a pending human search (1.6781ms)
+✔ completion cannot mark another turn, a bot, or a finished phase (1.0937ms)
+✔ staggered winners leave play; N−1 ends without an extra week (3.0905ms)
+✔ retired board stays frozen through events, support fees, search and reload (16.6945ms)
+✔ rotated rounds skip two retired seats and preserve partial passes on reload (0.9069ms)
+✔ early settlement still executes Sunday for remaining players (1.2108ms)
+✖ full acquisition: A buys, schedules, grows and escapes from default empty start (23.0529ms)
+✖ full acquisition: B buys, schedules, grows and escapes from default empty start (3.0821ms)
+✖ full acquisition: C buys, schedules, grows and escapes from default empty start (5.0624ms)
+✖ full acquisition: W buys, schedules, grows and escapes from default empty start (3.4679ms)
+✖ full acquisition: AC hybrid buys, schedules, grows and escapes from default empty start (2.6411ms)
+✖ full acquisition: basic zero-skill comparison buys, schedules, grows and escapes from default empty start (5.7017ms)
+✔ search costs two plus the chosen printed price, with two setup actions and no immediate arrangement (10.6662ms)
+✔ one remaining cash cannot buy search; skipping the revealed choice never refunds the source price (1.7403ms)
+✔ regression: search rejects wrong owner, stage, lane, candidate and insufficient cash atomically (8.3203ms)
+✔ regression: search skip returns all unchosen cards in exact bottom order (0.9354ms)
+✔ regression: search purchase returns all unchosen cards in exact bottom order (0.5837ms)
+✔ regression: search advanced purchase has full price, no skill bypass and no same-week arrangement (1.8097ms)
+✔ regression: search cannot spend pending income; reload pays earnings and salary exactly once (12.6914ms)
+✔ regression: same-slot parallel search and following player resume identically after reload at every pause (4.1385ms)
+✔ regression: preview neither reads hidden candidates nor mutates either RNG stream (1.8367ms)
+✔ regression: inspected or event-blocked search remains owned and scheduled, never opens or recycles (1.1241ms)
+✔ regression: exhausted search deck draws discard, excludes its source and conserves every instance (0.6052ms)
+✔ regression: search can reveal both public permissions in their actual duration decks (0.7052ms)
+✔ regression: humans remain pending; bots finish only their own search (0.8432ms)
+✔ regression: hire owner, target, affordability and double-selection failures are atomic; reload resumes same-slot queue (3.6508ms)
+✖ regression: hire cannot use pending earnings or rehire an archived name next week (1.0782ms)
+✔ regression: support placement and withdrawal change sanity immediately without paying or refunding fees (6.8486ms)
+✔ regression: support prepaid exactly once, including repeated rolls, reload and three weeks (9.2536ms)
+✔ regression: Sunday support funds earlier night growth, charged once (10.7868ms)
+✔ regression: support fees follow calendar order, skip an unaffordable expensive card and still fund a cheaper card (1.0925ms)
+✔ regression: unfunded support does not reactivate from later income or auto-arrange next week (1.3707ms)
+✔ regression: caught paid support loses whole-week effect, pays no upkeep, receives one fine (4.1792ms)
+✔ regression: team on 8h support half 0 disables it without upkeep or fines (0.4761ms)
+✔ regression: team on 8h support half 1 disables it without upkeep or fines (0.2479ms)
+✔ regression: protected 4h paid support remains funded and effective on an inspected day (0.8131ms)
+✖ regression: support and pressure are applied before the upper clamp; withdrawal cannot manufacture sanity (2.128ms)
+✔ regression: purchasing reduces preview support budget before the weekly bill (1.5986ms)
+✖ regression: locked capital cannot pay upkeep; caught investment retains principal and refunds exactly once (0.4903ms)
+✔ regression: discard directly releases invested principal without counting it as income (0.4083ms)
+✔ regression: interim earnings do not pay until the last slot and next week clears the bill (0.4028ms)
+✖ regression: pending ordinary cash cannot fund a later multweek project (0.8947ms)
+✖ regression: growth refunds, salary and event awards are cash but never side income (0.8562ms)
+✖ regression: escaped players continue side income but receive no employee salary or event bonus (0.425ms)
+✖ regression: weekly side income has no cap at the escape threshold (0.4497ms)
+✖ v23 UI: explicit protection target, growth action, old-save preservation and correct export version (28.9903ms)
+✖ UI feedback clears after a valid action, new game and timeout; failed actions retain the latest error (47.7221ms)
+✖ UI completion requires explicit risk confirmation, stops before dice, and leaves search to the player (34.0828ms)
+✖ UI reload pauses before bot actions; resume and cancel do not buy or erase prior consent (15.2006ms)
+✖ opening help interrupts pending automatic passes until the dialog is closed (13.0895ms)
+✖ fresh v24 UI renders, preserves v21 save, and shows the rebuilt catalogue and rules (33.208ms)
+✔ 32 rebuilt definitions have only 4h/8h, two distinct skills per route, and reachable gates (1.6661ms)
+✔ 2-player supply and all UIDs conserve the new copy policy (1.2676ms)
+✔ 3-player supply and all UIDs conserve the new copy policy (0.3102ms)
+✔ 4-player supply and all UIDs conserve the new copy policy (0.2656ms)
+✖ fresh version is isolated and old save key is never deleted or read as v24 (5.2989ms)
+✔ buying spends one action, does not arrange, and fills its market lane (1.0232ms)
+✔ all-pass ends scheduling and Monday refresh does not redraw the same offers immediately (1.0356ms)
+✔ 4h night has pressure2, is legal from sanity3 and cannot hold a second card (0.892ms)
+✔ night B support pays full upkeep and has net +1 after the unchanged pressure of 2 (1.6378ms)
+✔ night growth frees its pressure on archive and skills do not add sanity (0.5932ms)
+✔ same-name growth yields only one distinct skill (10.4592ms)
+✔ advanced card can be bought but cannot be scheduled before real archives (0.5813ms)
+✔ two 4h cards can share a daytime slot with a native parallel card (0.9539ms)
+✔ 8h cannot share either half with parallel and cannot be put at night (0.3461ms)
+✔ two ordinary 4h cards do not stack in daytime (0.3849ms)
+✔ 8h resolves once and its fixed income is not doubled (0.361ms)
+✔ same-name support adds linearly, charges all fees and does not accumulate next week (0.9386ms)
+✔ support insufficient funds returns the unfunded card and reverses its support (0.4669ms)
+✔ pending earnings cannot pay maintenance and a growth refund is received only at weekend (0.409ms)
+✖ fixed capital locks, moves without double payment, returns fully, and income is fixed (0.5866ms)
+✖ capital requires cash already in hand (0.2103ms)
+✖ work cash and salary do not count as escape income (0.4115ms)
+✖ professional cards reject night and Sunday, remain immune to workday inspection (0.6157ms)
+✔ shared duplicate inspection dates pause an 8h once and remove support without charging it (0.49ms)
+✔ preview leaves random streams, money and deck state untouched (1.6779ms)
+✔ double weekend needs two weeks and no prior side job, then leaves schedule (0.5949ms)
+✔ protection starts next week and protects only one parallel 4h card (1.1728ms)
+✔ one-shot search leaves schedule and preserves cards across pause, reload and completion (1.0225ms)
+✔ empty search decks complete without trapping resolution; source cannot reveal itself (0.3969ms)
+✔ search rejects removed 2h lane and empty selected lane without consuming options (0.4386ms)
+✔ recruiting uses 4h growth, excludes owned/archived cards, pays fee and suppresses refund (0.9742ms)
+✔ recruiting can skip free and insufficient money cannot partially charge (0.6417ms)
+✔ income threshold and sanity threshold both required; salary does not rescue it (0.1564ms)
+✔ escaping retains the existing N-1 end rule without adding a ranking (0.2553ms)
+✔ W obtains both different skills through paid market actions (0.4904ms)
+✔ A obtains both different skills through paid market actions (0.3432ms)
+✔ B obtains both different skills through paid market actions (0.3195ms)
+✔ C obtains both different skills through paid market actions (0.2792ms)
+ℹ tests 176
+ℹ suites 0
+ℹ pass 129
+ℹ fail 47
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1362.1283
+
+✖ failing tests:
+
+test at tests\actions-regression-v22.test.mjs:39:1
+✖ regression: past source, past destination and discard failures are atomic (2.5226ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 4
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/actions-regression-v22.test.mjs:46:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\actions-regression-v22.test.mjs:49:1
+✖ regression: invalid slots, ownership, capital, skill and raw-sanity rejection are atomic (1.4258ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at unchanged (file:///E:/Projects/escape_velocity/tests/regression-helpers-v22.mjs:7:10)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/actions-regression-v22.test.mjs:54:3)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at tests\actions-regression-v22.test.mjs:59:1
+✖ regression: rejected overlapping placement does not release existing capital (10.5966ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 4
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/actions-regression-v22.test.mjs:62:50)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\actions-regression-v22.test.mjs:158:1
+✖ regression: sanity clamps without drift, skill or stacked autonomy gains (0.3628ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  5 !== 7
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/actions-regression-v22.test.mjs:160:127)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\actions-regression-v22.test.mjs:165:1
+✖ regression: persistent income and pressure have no five-week sanity drift (0.3563ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/actions-regression-v22.test.mjs:167:41)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\all-pass-v22.test.mjs:50:1
+✖ all players includes escaped players, and a single pass does not lock that player out (0.6142ms)
+  Error: 请等待自己的日程行动。
+      at assertTurn (file:///E:/Projects/escape_velocity/src/engine.js:120:78)
+      at Module.buy (file:///E:/Projects/escape_velocity/src/engine.js:133:31)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/all-pass-v22.test.mjs:52:4)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\balance-v24.test.mjs:7:1
+✖ v24: a prepared B board qualifies without W support and pays its printed support fees (19.6874ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  9 !== 11
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/balance-v24.test.mjs:11:19)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 9,
+    expected: 11,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\balance-v24.test.mjs:15:1
+✖ v24: the commercial middle tier is affordable with five cash and cannot farm its smaller principal (1.0518ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 2
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/balance-v24.test.mjs:17:26)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\boards-v22.test.mjs:6:29
+✖ real engine matches prepared design board: late-a (6.1018ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(E.eligible(g,p))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/boards-v22.test.mjs:16:48)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\boards-v22.test.mjs:6:29
+✖ real engine matches prepared design board: late-b (1.7544ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(E.eligible(g,p))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/boards-v22.test.mjs:16:48)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\boards-v22.test.mjs:6:29
+✖ real engine matches prepared design board: late-c (1.3713ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(E.eligible(g,p))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/boards-v22.test.mjs:16:48)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\boards-v22.test.mjs:6:29
+✖ real engine matches prepared design board: late-w (0.8515ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(E.eligible(g,p))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/boards-v22.test.mjs:16:48)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\boards-v22.test.mjs:6:29
+✖ real engine matches prepared design board: late-ab (0.972ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  10 !== 11
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/boards-v22.test.mjs:13:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 10,
+    expected: 11,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\boards-v22.test.mjs:6:29
+✖ real engine matches prepared design board: late-ac (0.822ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(E.eligible(g,p))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/boards-v22.test.mjs:16:48)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\boards-v22.test.mjs:6:29
+✖ real engine matches prepared design board: late-wc (0.7373ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(E.eligible(g,p))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/boards-v22.test.mjs:16:48)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\boards-v22.test.mjs:6:29
+✖ real engine matches prepared design board: zero-repeat (1.2622ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(E.eligible(g,p))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/boards-v22.test.mjs:16:48)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\experience-v23.test.mjs:60:1
+✖ v23: free move/withdraw cannot farm capital, actions, income or free first placements (1.4561ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  5 !== 4
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/experience-v23.test.mjs:62:71)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\experience-v23.test.mjs:73:1
+✖ v23: upgrading a basic activity uses free withdrawal plus one paid new arrangement (0.9408ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 4
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/experience-v23.test.mjs:76:19)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\monday-market-v22.test.mjs:43:1
+✖ escaped players cannot prevent refresh by purchasing (0.2528ms)
+  Error: 请等待自己的日程行动。
+      at assertTurn (file:///E:/Projects/escape_velocity/src/engine.js:120:78)
+      at Module.buy (file:///E:/Projects/escape_velocity/src/engine.js:133:31)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/monday-market-v22.test.mjs:45:4)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\neutral-software-v24.1.test.mjs:10:1
+✖ neutral software can be placed at zero sanity without manufacturing sanity or fees (5.2097ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 5
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/neutral-software-v24.1.test.mjs:13:88)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\neutral-software-v24.1.test.mjs:24:1
+✖ caught neutral software loses five income and one fine, with no hidden sanity penalty (0.7492ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 5
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/neutral-software-v24.1.test.mjs:27:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\neutral-software-v24.1.test.mjs:38:1
+✖ unfunded rest is withdrawn before software earns income; software cannot finance maintenance early (11.0289ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  3 !== 5
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/neutral-software-v24.1.test.mjs:40:19)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\neutral-software-v24.1.test.mjs:43:1
+✖ two software copies plus full rest qualify only if both income cards succeed and rest is funded (1.3946ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  6 !== 10
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/neutral-software-v24.1.test.mjs:46:36)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 10,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\routes-regression-v22.test.mjs:21:27
+✖ full acquisition: A buys, schedules, grows and escapes from default empty start (23.0529ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  9 !== 10
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/routes-regression-v22.test.mjs:70:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 9,
+    expected: 10,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\routes-regression-v22.test.mjs:21:27
+✖ full acquisition: B buys, schedules, grows and escapes from default empty start (3.0821ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  6 !== 10
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/routes-regression-v22.test.mjs:70:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 10,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\routes-regression-v22.test.mjs:21:27
+✖ full acquisition: C buys, schedules, grows and escapes from default empty start (5.0624ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  6 !== 10
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/routes-regression-v22.test.mjs:70:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 10,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\routes-regression-v22.test.mjs:21:27
+✖ full acquisition: W buys, schedules, grows and escapes from default empty start (3.4679ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  9 !== 10
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/routes-regression-v22.test.mjs:70:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 9,
+    expected: 10,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\routes-regression-v22.test.mjs:21:27
+✖ full acquisition: AC hybrid buys, schedules, grows and escapes from default empty start (2.6411ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  6 !== 10
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/routes-regression-v22.test.mjs:70:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 10,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\routes-regression-v22.test.mjs:21:27
+✖ full acquisition: basic zero-skill comparison buys, schedules, grows and escapes from default empty start (5.7017ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  8 !== 10
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/routes-regression-v22.test.mjs:70:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 10,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\search-regression-v22.test.mjs:109:1
+✖ regression: hire cannot use pending earnings or rehire an archived name next week (1.0782ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/search-regression-v22.test.mjs:111:89)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\settlement-regression-v22.test.mjs:60:1
+✖ regression: support and pressure are applied before the upper clamp; withdrawal cannot manufacture sanity (2.128ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  7 !== 8
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/settlement-regression-v22.test.mjs:63:39)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 7,
+    expected: 8,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\settlement-regression-v22.test.mjs:72:1
+✖ regression: locked capital cannot pay upkeep; caught investment retains principal and refunds exactly once (0.4903ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/settlement-regression-v22.test.mjs:74:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\settlement-regression-v22.test.mjs:92:1
+✖ regression: pending ordinary cash cannot fund a later multweek project (0.8947ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  4 !== 5
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/settlement-regression-v22.test.mjs:94:92)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 4,
+    expected: 5,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\settlement-regression-v22.test.mjs:98:1
+✖ regression: growth refunds, salary and event awards are cash but never side income (0.8562ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      eventMoney: 2,
+  +   otherIncome: 2,
+  -   otherIncome: 3,
+      salary: 3,
+      sideIncome: 1,
+  +   total: 8,
+  -   total: 9,
+      week: 1
+    }
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/settlement-regression-v22.test.mjs:100:20)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { week: 1, sideIncome: 1, otherIncome: 2, salary: 3, eventMoney: 2, total: 8 },
+    expected: { week: 1, sideIncome: 1, otherIncome: 3, salary: 3, eventMoney: 2, total: 9 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\settlement-regression-v22.test.mjs:103:1
+✖ regression: escaped players continue side income but receive no employee salary or event bonus (0.425ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + null
+  - {
+  -   eventMoney: 0,
+  -   otherIncome: 0,
+  -   salary: 0,
+  -   sideIncome: 1,
+  -   total: 1,
+  -   week: 1
+  - }
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/settlement-regression-v22.test.mjs:105:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: { week: 1, sideIncome: 1, otherIncome: 0, salary: 0, eventMoney: 0, total: 1 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\settlement-regression-v22.test.mjs:109:1
+✖ regression: weekly side income has no cap at the escape threshold (0.4497ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  9 !== 12
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/settlement-regression-v22.test.mjs:111:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 9,
+    expected: 12,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\ui-experience-v23.test.mjs:5:1
+✖ v23 UI: explicit protection target, growth action, old-save preservation and correct export version (28.9903ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(root.innerHTML.includes('选择时段与目标牌'))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-experience-v23.test.mjs:19:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\ui-feedback-v23.test.mjs:5:1
+✖ UI feedback clears after a valid action, new game and timeout; failed actions retain the latest error (47.7221ms)
+  TypeError: Cannot read properties of undefined (reading 'name')
+      at render (file:///E:/Projects/escape_velocity/src/app.js:58:1538)
+      at Object.click (file:///E:/Projects/escape_velocity/src/app.js:67:90)
+      at click (file:///E:/Projects/escape_velocity/tests/ui-feedback-v23.test.mjs:15:42)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-feedback-v23.test.mjs:20:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests\ui-planning-completion-v24.1.test.mjs:18:1
+✖ UI completion requires explicit risk confirmation, stops before dice, and leaves search to the player (34.0828ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'planning'
+  - 'resolving'
+  
+      at file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:23:82
+      at harness (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:15:61)
+      at async TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:20:2)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'planning',
+    expected: 'resolving',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\ui-planning-completion-v24.1.test.mjs:29:1
+✖ UI reload pauses before bot actions; resume and cancel do not buy or erase prior consent (15.2006ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(root.innerHTML.includes('继续自动跳过'))
+  
+      at file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:32:3
+      at harness (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:15:61)
+      at async TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:31:2)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\ui-planning-completion-v24.1.test.mjs:38:1
+✖ opening help interrupts pending automatic passes until the dialog is closed (13.0895ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:42:32
+      at harness (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:15:61)
+      at async TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-planning-completion-v24.1.test.mjs:39:17)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\ui-v22.test.mjs:4:1
+✖ fresh v24 UI renders, preserves v21 save, and shows the rebuilt catalogue and rules (33.208ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(root.innerHTML.includes('v0.24.1'))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/ui-v22.test.mjs:10:2)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\v22.test.mjs:14:1
+✖ fresh version is isolated and old save key is never deleted or read as v24 (5.2989ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(src.includes('escape-velocity-game-v24.1'))
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v22.test.mjs:14:167)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\v22.test.mjs:29:1
+✖ fixed capital locks, moves without double payment, returns fully, and income is fixed (0.5866ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  5 !== 4
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v22.test.mjs:29:168)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 5,
+    expected: 4,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v22.test.mjs:30:1
+✖ capital requires cash already in hand (0.2103ms)
+  AssertionError [ERR_ASSERTION]: The "string" argument must be of type string. Received type object (null)
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v22.test.mjs:30:119)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: /资金不足/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\v22.test.mjs:31:1
+✖ work cash and salary do not count as escape income (0.4115ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v22.test.mjs:31:157)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\v22.test.mjs:32:1
+✖ professional cards reject night and Sunday, remain immune to workday inspection (0.6157ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///E:/Projects/escape_velocity/tests/v22.test.mjs:32:363)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

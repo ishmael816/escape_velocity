@@ -1,0 +1,154 @@
+[
+  {
+    "id": "sidebranch",
+    "frames": 24,
+    "visible": 14,
+    "rounds": 1,
+    "gain": [
+      [
+        1,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "longhaul",
+    "frames": 45,
+    "visible": 23,
+    "rounds": 1,
+    "gain": [
+      [
+        2,
+        5
+      ]
+    ]
+  },
+  {
+    "id": "triple",
+    "frames": 30,
+    "visible": 11,
+    "rounds": 1,
+    "gain": [
+      [
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "id": "bank",
+    "frames": 42,
+    "visible": 15,
+    "rounds": 2,
+    "gain": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "doublebridge",
+    "frames": 21,
+    "visible": 14,
+    "rounds": 1,
+    "gain": [
+      [
+        6,
+        2
+      ]
+    ]
+  },
+  {
+    "id": "greenconfluence",
+    "frames": 30,
+    "visible": 17,
+    "rounds": 1,
+    "gain": [
+      [
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "fourcolor",
+    "frames": 21,
+    "visible": 9,
+    "rounds": 1,
+    "gain": [
+      [
+        0,
+        3
+      ]
+    ]
+  },
+  {
+    "id": "vertical",
+    "frames": 12,
+    "visible": 7,
+    "rounds": 1,
+    "gain": [
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "relay",
+    "frames": 21,
+    "visible": 9,
+    "rounds": 1,
+    "gain": [
+      [
+        3,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "pipeline",
+    "frames": 42,
+    "visible": 15,
+    "rounds": 2,
+    "gain": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ]
+  },
+  {
+    "id": "burst",
+    "frames": 24,
+    "visible": 15,
+    "rounds": 1,
+    "gain": [
+      [
+        1,
+        4
+      ]
+    ]
+  },
+  {
+    "id": "confluence",
+    "frames": 30,
+    "visible": 17,
+    "rounds": 1,
+    "gain": [
+      [
+        3,
+        3
+      ]
+    ]
+  }
+]

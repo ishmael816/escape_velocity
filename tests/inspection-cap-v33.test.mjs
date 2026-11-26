@@ -18,7 +18,7 @@ test('each advertised round gets its own chase, while a previously hit date ends
  const g=checked([['B03',0],['B03',1],['B03',2]],[1,2,1,3,4],3);
  lock(g);E.rollInspections(g);
  assert.deepEqual(g.inspection.chains.map(c=>c.map(x=>x.face)),[[1,2],[1],[3,4]]);
- E.resolveAll(g);assert.equal(g.players[0].caught,3);assert.equal(g.players[0].money,30-3+3);
+ E.resolveAll(g);assert.equal(g.players[0].caught,3);assert.equal(g.players[0].money,30+3);
 });
 test('a miss ends only that player participation; protected cards do not trigger chasing',()=>{
  const g=checked([['B03',0],['B03',1]],[1,2]);rig(g,g.players[1],[['B03',1]]);
@@ -34,7 +34,7 @@ test('caught support retains sanity, waives execution fees, and cannot trigger a
  assert.equal(p.sanity,4);assert.equal(p.money,30);assert.equal(g.opportunity,null);
  assert.equal(p.supports[0].active,true);assert.equal(p.supports[0].fee,0);
  const before=structuredClone(g);E.rollInspections(g);assert.deepEqual(g,before);
- E.resolveAll(g);assert.equal(p.money,32);assert.equal(p.sanity,4);assert.equal(p.caught,1);
+ E.resolveAll(g);assert.equal(p.money,33);assert.equal(p.sanity,4);assert.equal(p.caught,1);
  // Withdrawing still cancels the placement effect.
  next(g);g.day=2;g.turn=0;
  while(E.activeBuyer(g)!==0)g.turn++;
@@ -48,5 +48,5 @@ test('mixed income/support and negative sanity remain on the board when caught',
 test('caught growth retains its progress and does not pay or advance',()=>{
  const g=checked([['B02',0]],[1,2]),p=g.players[0],c=p.cards[0];c.progress=1;
  lock(g);E.resolveAll(g);assert.equal(c.progress,1);assert.equal(p.skills.length,0);
- assert.equal(p.money,32);
+ assert.equal(p.money,33);
 });

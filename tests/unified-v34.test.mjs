@@ -20,14 +20,14 @@ test('Agent counts at most two OTHER placed automatic cards, never hand markers'
  const g=make(),agent=add(g,'B10',0);agent.auto=1;add(g,'B03',1).auto=1;add(g,'A06',2).auto=1;add(g,'B03',3).auto=1;add(g,'B03').auto=1;
  finish(g);assert.equal(g.players[0].weeklyEarnings.find(e=>e.uid===agent.uid).profit,4);
 });
-test('paid progress coins are returned once, on completion only',()=>{
- const g=make(),c=add(g,'B01',0);finish(g);assert.equal(g.players[0].money,62);assert.equal(E.cardAt(g.players[0],c.uid).progressCoins,1);
+test('paid progress uses cubes and pays a fixed completion bonus once',()=>{
+ const g=make(),c=add(g,'B01',0);finish(g);assert.equal(g.players[0].money,62);assert.equal(E.cardAt(g.players[0],c.uid).progress,1);
  next(g);finish(g);assert.equal(g.players[0].money,64);
- next(g);finish(g);assert.equal(g.players[0].money,69);assert.equal(g.players[0].skills[0].progressCoins,0);
+ next(g);finish(g);assert.equal(g.players[0].money,69);assert.equal(g.players[0].skills[0].progressCoins,undefined);
  next(g);finish(g);assert.equal(g.players[0].money,72);
 });
-test('free progress takes coins from supply, then returns them on completion',()=>{
- const g=make();const c=add(g,'W12',0);finish(g);assert.equal(g.players[0].money,63);assert.equal(E.cardAt(g.players[0],c.uid).progressCoins,1);
+test('free progress grants no cash before its fixed completion bonus',()=>{
+ const g=make();const c=add(g,'W12',0);finish(g);assert.equal(g.players[0].money,63);assert.equal(E.cardAt(g.players[0],c.uid).progress,1);
  next(g);finish(g);assert.equal(g.players[0].money,74);assert.equal(g.players[0].duty,1);
 });
 test('route-specific search never includes other routes and returns no candidates on depletion',()=>{

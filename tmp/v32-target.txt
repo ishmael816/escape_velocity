@@ -1,0 +1,33 @@
+✔ studio preserves every source card, event and mechanic in JSON round trips (8.5534ms)
+✔ new cards have distinct IDs and invalid engine combinations cannot be applied (8.8051ms)
+✔ edited special-effect values appear in both preview and generated documentation (2.9081ms)
+✔ edited inspiration search count is used by the actual settlement engine (4.287ms)
+✔ local apply backs up source, updates all generated files and rejects stale writes (47.5332ms)
+✔ UI completion requires explicit risk confirmation, stops before dice, and leaves search to the player (30.4761ms)
+✔ UI reload pauses before bot actions; resume and cancel do not buy or erase prior consent (9.2712ms)
+✔ opening help interrupts pending automatic passes until the dialog is closed (10.9652ms)
+✔ 55 definitions, 220 physical cards, fixed supply and generated docs agree (10.2888ms)
+✔ same empty night stacks inspiration; whole-pile conversion progresses only on success (4.1292ms)
+✔ placing on an inspired night clears the full pile and cannot restore it (0.8946ms)
+✔ invalid choice is atomic and pending choice survives JSON reload (1.9108ms)
+✔ automatic pipeline archives, replays and does not grant immunity (7.4937ms)
+✔ same-name archives count once as skill but twice for sale course (0.6112ms)
+✔ below bonus needs touching income and successful execution, resets each week (1.1559ms)
+✔ 8h adjacency does not skip gaps and below means the night (0.3188ms)
+✔ capital placement spends exchange cash, withdrawal returns tokens not money (0.6611ms)
+✔ trading sells investment tokens and revenue is not escape income (0.632ms)
+✔ preorder can fund its own purchase without double-crediting cash (0.448ms)
+✔ duty attaches once and consumed duty stops protecting the card (0.2885ms)
+✔ play costs do not repeat when moving; redeployment pays again (0.323ms)
+✔ artist transfers once, capped at four, withdrawal clears stored inspiration (0.5405ms)
+✔ hire charges full target cost and only archives after two actual hires (1.205ms)
+✔ unaffordable support withdraws; auto discounts but never makes fees negative (0.4205ms)
+✔ all 55 card definitions resolve or produce a legal resumable choice (23.3818ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 289.9756

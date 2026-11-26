@@ -1,0 +1,291 @@
+{
+  "source": "data/cardpool-v31.json",
+  "version": "0.32.1",
+  "activityTypes": 56,
+  "icons": {
+    "money": {
+      "label": "资金",
+      "type": "symbol"
+    },
+    "income": {
+      "label": "副业",
+      "type": "symbol"
+    },
+    "eye": {
+      "label": "看",
+      "type": "symbol"
+    },
+    "card1": {
+      "label": "一级牌",
+      "type": "symbol"
+    },
+    "card2": {
+      "label": "二级牌",
+      "type": "symbol"
+    },
+    "mind": {
+      "label": "理智",
+      "type": "symbol"
+    },
+    "archive": {
+      "label": "归档",
+      "type": "symbol"
+    },
+    "repeat": {
+      "label": "重复",
+      "type": "symbol"
+    },
+    "inspiration": {
+      "label": "灵感",
+      "color": "#C95D49",
+      "type": "token"
+    },
+    "auto": {
+      "label": "自动",
+      "color": "#247C70",
+      "type": "token"
+    },
+    "principal": {
+      "label": "本金",
+      "color": "#AD7126",
+      "type": "token"
+    },
+    "duty": {
+      "label": "履职",
+      "color": "#354E60",
+      "type": "token"
+    },
+    "progress": {
+      "label": "进度",
+      "color": "#75746D",
+      "type": "token"
+    },
+    "workday-protected": {
+      "label": "仅工作白天，免查岗",
+      "type": "compound-rule",
+      "sourceField": "professional",
+      "position": "art top right"
+    }
+  },
+  "groups": {
+    "条件奖励": [
+      "A06",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "B04",
+      "B06",
+      "B09",
+      "B10",
+      "W06",
+      "C03",
+      "C04",
+      "C06",
+      "A13",
+      "B14",
+      "C13"
+    ],
+    "每次消耗指示物": [
+      "A05",
+      "A10",
+      "A15",
+      "B14",
+      "W11",
+      "W13",
+      "C11"
+    ],
+    "打出消耗指示物": [
+      "A14",
+      "B13",
+      "W12",
+      "C13"
+    ],
+    "看牌机会": [
+      "A10",
+      "B04",
+      "B07",
+      "W06"
+    ],
+    "灵感生成": [
+      "A01",
+      "A03",
+      "A04",
+      "A07"
+    ],
+    "本金交易": [
+      "C03",
+      "C08",
+      "C09",
+      "C11"
+    ],
+    "本金装载": [
+      "C06",
+      "C10",
+      "C12"
+    ],
+    "成长归档": [
+      "A02",
+      "A04",
+      "A07",
+      "B01",
+      "B02",
+      "B05",
+      "B07",
+      "B11",
+      "W04",
+      "W05",
+      "W09",
+      "C01",
+      "C05",
+      "C07",
+      "W11",
+      "W12",
+      "W13"
+    ],
+    "完成奖励": [
+      "W04",
+      "W09",
+      "W11",
+      "W12"
+    ],
+    "工作时段且免查岗": [
+      "W04",
+      "W05",
+      "W06",
+      "W09",
+      "W11",
+      "W12",
+      "W13",
+      "W14"
+    ],
+    "仅非工作时段": [
+      "W01",
+      "W02",
+      "W03",
+      "W10",
+      "W16"
+    ]
+  },
+  "mechanicFrequency": {
+    "generate": [
+      "A01",
+      "A03",
+      "A04",
+      "A07"
+    ],
+    "wholeNight": [
+      "A02"
+    ],
+    "spend": [
+      "A05",
+      "A10",
+      "A15",
+      "B14",
+      "W11",
+      "W13",
+      "C11"
+    ],
+    "focus": [
+      "A06",
+      "A08",
+      "A09",
+      "A10",
+      "A11",
+      "B04",
+      "B06",
+      "B09",
+      "B10",
+      "W06",
+      "C03",
+      "C04",
+      "C06",
+      "A13",
+      "C13"
+    ],
+    "convert": [
+      "A08"
+    ],
+    "artist": [
+      "A09"
+    ],
+    "rightAuto": [
+      "B05"
+    ],
+    "replay": [
+      "B05"
+    ],
+    "belowBonus": [
+      "B06"
+    ],
+    "leftAuto": [
+      "B07"
+    ],
+    "agent": [
+      "B10"
+    ],
+    "sellCourse": [
+      "B11"
+    ],
+    "completion": [
+      "W04",
+      "W09",
+      "W11",
+      "W12"
+    ],
+    "duty": [
+      "W05",
+      "W13"
+    ],
+    "projectDuty": [
+      "W09"
+    ],
+    "trade": [
+      "C03",
+      "C08",
+      "C09",
+      "C11"
+    ],
+    "capital": [
+      "C06",
+      "C10",
+      "C12"
+    ],
+    "hire": [
+      "C07"
+    ],
+    "playSpend": [
+      "A14",
+      "B13",
+      "W12",
+      "C13"
+    ],
+    "optionalInspirationProfit": [
+      "A14"
+    ],
+    "autoProfit": [
+      "B12",
+      "C12"
+    ],
+    "focusDraw": [
+      "B14"
+    ],
+    "advanceCash": [
+      "C11"
+    ],
+    "autoRequiresFull": [
+      "C12"
+    ],
+    "salaryDice": [
+      "W14"
+    ],
+    "eventSplit": [
+      "W15"
+    ],
+    "salaryTransfer": [
+      "W16"
+    ]
+  },
+  "status": "design proposal; no gameplay change",
+  "defaultArchive": "次数耗尽归档，默认获得左上角对应技能1；只有额外奖励才印归档时说明。"
+}

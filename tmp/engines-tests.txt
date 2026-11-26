@@ -1,0 +1,1474 @@
+TAP version 13
+# Subtest: regression: empty starts, obsolete options ignored, resource and event contracts retained
+ok 1 - regression: empty starts, obsolete options ignored, resource and event contracts retained
+  ---
+  duration_ms: 2.5252
+  type: 'test'
+  ...
+# Subtest: regression: seven full action rounds and rotated first player
+ok 2 - regression: seven full action rounds and rotated first player
+  ---
+  duration_ms: 1.7995
+  type: 'test'
+  ...
+# Subtest: regression: rejected purchases and wrong-turn actions preserve the entire state
+ok 3 - regression: rejected purchases and wrong-turn actions preserve the entire state
+  ---
+  duration_ms: 2.0766
+  type: 'test'
+  ...
+# Subtest: regression: past source, past destination and discard failures are atomic
+ok 4 - regression: past source, past destination and discard failures are atomic
+  ---
+  duration_ms: 1.5941
+  type: 'test'
+  ...
+# Subtest: regression: invalid slots, ownership, capital, skill and raw-sanity rejection are atomic
+ok 5 - regression: invalid slots, ownership, capital, skill and raw-sanity rejection are atomic
+  ---
+  duration_ms: 1.1059
+  type: 'test'
+  ...
+# Subtest: regression: rejected overlapping placement does not release existing capital
+ok 6 - regression: rejected overlapping placement does not release existing capital
+  ---
+  duration_ms: 5.7823
+  type: 'test'
+  ...
+# Subtest: regression: 8h anchors to morning, moving and withdrawal release both halves
+ok 7 - regression: 8h anchors to morning, moving and withdrawal release both halves
+  ---
+  duration_ms: 0.5978
+  type: 'test'
+  ...
+# Subtest: regression: team blocks either half (0) of an 8h activity without cost or fine
+ok 8 - regression: team blocks either half (0) of an 8h activity without cost or fine
+  ---
+  duration_ms: 0.7429
+  type: 'test'
+  ...
+# Subtest: regression: team blocks either half (1) of an 8h activity without cost or fine
+ok 9 - regression: team blocks either half (1) of an 8h activity without cost or fine
+  ---
+  duration_ms: 0.4679
+  type: 'test'
+  ...
+# Subtest: regression: inspection hidden before lock, shared dates and idempotent repeated rolls
+ok 10 - regression: inspection hidden before lock, shared dates and idempotent repeated rolls
+  ---
+  duration_ms: 1.3113
+  type: 'test'
+  ...
+# Subtest: regression: duplicate inspection dates fine A-E only once
+ok 11 - regression: duplicate inspection dates fine A-E only once
+  ---
+  duration_ms: 0.8341
+  type: 'test'
+  ...
+# Subtest: regression: duplicate inspection dates fine A-L only once
+ok 12 - regression: duplicate inspection dates fine A-L only once
+  ---
+  duration_ms: 0.8717
+  type: 'test'
+  ...
+# Subtest: regression: shared inspection hits both players but never Sunday or night
+ok 13 - regression: shared inspection hits both players but never Sunday or night
+  ---
+  duration_ms: 1.3634
+  type: 'test'
+  ...
+# Subtest: regression: temporary Saturday leave pauses professional work without adding permanent sanity
+ok 14 - regression: temporary Saturday leave pauses professional work without adding permanent sanity
+  ---
+  duration_ms: 0.3013
+  type: 'test'
+  ...
+# Subtest: regression: independent hidden seed and reload step-vs-resolveAll yield identical settlement
+ok 15 - regression: independent hidden seed and reload step-vs-resolveAll yield identical settlement
+  ---
+  duration_ms: 3.3832
+  type: 'test'
+  ...
+# Subtest: regression: duplicate growth recycles and another route cannot satisfy its skill gate
+ok 16 - regression: duplicate growth recycles and another route cannot satisfy its skill gate
+  ---
+  duration_ms: 0.6598
+  type: 'test'
+  ...
+# Subtest: regression: protection selection is once before first action and never shields 8h
+ok 17 - regression: protection selection is once before first action and never shields 8h
+  ---
+  duration_ms: 1.0653
+  type: 'test'
+  ...
+# Subtest: regression: completed protected growth cannot transfer its shield to the parallel card
+ok 18 - regression: completed protected growth cannot transfer its shield to the parallel card
+  ---
+  duration_ms: 0.2709
+  type: 'test'
+  ...
+# Subtest: regression: multiweek permission keeps progress through insufficient cash, withdrawal and reload
+ok 19 - regression: multiweek permission keeps progress through insufficient cash, withdrawal and reload
+  ---
+  duration_ms: 1.3585
+  type: 'test'
+  ...
+# Subtest: regression: discarding an unfinished permission clears progress and recycles it
+ok 20 - regression: discarding an unfinished permission clears progress and recycles it
+  ---
+  duration_ms: 0.3594
+  type: 'test'
+  ...
+# Subtest: regression: W-P1 checks purchase skills and cannot repeat an unlocked permission
+ok 21 - regression: W-P1 checks purchase skills and cannot repeat an unlocked permission
+  ---
+  duration_ms: 0.436
+  type: 'test'
+  ...
+# Subtest: regression: W-P2 checks purchase skills and cannot repeat an unlocked permission
+ok 22 - regression: W-P2 checks purchase skills and cannot repeat an unlocked permission
+  ---
+  duration_ms: 0.3228
+  type: 'test'
+  ...
+# Subtest: regression: sanity clamps without drift, skill or stacked autonomy gains
+ok 23 - regression: sanity clamps without drift, skill or stacked autonomy gains
+  ---
+  duration_ms: 0.1939
+  type: 'test'
+  ...
+# Subtest: regression: persistent income and pressure have no five-week sanity drift
+ok 24 - regression: persistent income and pressure have no five-week sanity drift
+  ---
+  duration_ms: 0.9047
+  type: 'test'
+  ...
+# Subtest: 2–4 players: only a whole day of passes locks the week, with no free resources
+ok 25 - 2–4 players: only a whole day of passes locks the week, with no free resources
+  ---
+  duration_ms: 3.9384
+  type: 'test'
+  ...
+# Subtest: one non-pass continues planning; passes across two different days do not combine
+ok 26 - one non-pass continues planning; passes across two different days do not combine
+  ---
+  duration_ms: 0.9129
+  type: 'test'
+  ...
+# Subtest: reload preserves partial-day passes, and rotated next week resets them
+ok 27 - reload preserves partial-day passes, and rotated next week resets them
+  ---
+  duration_ms: 1.3071
+  type: 'test'
+  ...
+# Subtest: early finish executes later days, inspections and support exactly like a full locked week
+ok 28 - early finish executes later days, inspections and support exactly like a full locked week
+  ---
+  duration_ms: 8.3615
+  type: 'test'
+  ...
+# Subtest: only active players act; a single pass does not lock that player out
+ok 29 - only active players act; a single pass does not lock that player out
+  ---
+  duration_ms: 0.347
+  type: 'test'
+  ...
+# Subtest: an old partial-day save without pass tracking waits for a fully observed day
+ok 30 - an old partial-day save without pass tracking waits for a fully observed day
+  ---
+  duration_ms: 0.1631
+  type: 'test'
+  ...
+# Subtest: v24: a prepared B board qualifies without W support and pays its printed support fees
+ok 31 - v24: a prepared B board qualifies without W support and pays its printed support fees
+  ---
+  duration_ms: 9.0066
+  type: 'test'
+  ...
+# Subtest: v24: the 4h commercial investment is affordable with five cash and cannot farm its principal
+ok 32 - v24: the 4h commercial investment is affordable with five cash and cannot farm its principal
+  ---
+  duration_ms: 1.5307
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: early-basic
+ok 33 - real engine matches prepared design board: early-basic
+  ---
+  duration_ms: 8.3042
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: early-capital
+ok 34 - real engine matches prepared design board: early-capital
+  ---
+  duration_ms: 0.7755
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: mid-a
+ok 35 - real engine matches prepared design board: mid-a
+  ---
+  duration_ms: 1.5863
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: mid-b
+ok 36 - real engine matches prepared design board: mid-b
+  ---
+  duration_ms: 0.8776
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: late-a
+ok 37 - real engine matches prepared design board: late-a
+  ---
+  duration_ms: 1.389
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: late-b
+ok 38 - real engine matches prepared design board: late-b
+  ---
+  duration_ms: 1.1754
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: late-c
+ok 39 - real engine matches prepared design board: late-c
+  ---
+  duration_ms: 0.5578
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: late-w
+ok 40 - real engine matches prepared design board: late-w
+  ---
+  duration_ms: 0.6159
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: late-ab
+ok 41 - real engine matches prepared design board: late-ab
+  ---
+  duration_ms: 0.6244
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: late-ac
+ok 42 - real engine matches prepared design board: late-ac
+  ---
+  duration_ms: 0.7097
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: late-wc
+ok 43 - real engine matches prepared design board: late-wc
+  ---
+  duration_ms: 0.8016
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: zero-repeat
+ok 44 - real engine matches prepared design board: zero-repeat
+  ---
+  duration_ms: 1.1077
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: old-two-high
+ok 45 - real engine matches prepared design board: old-two-high
+  ---
+  duration_ms: 0.4657
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: four-high-a
+ok 46 - real engine matches prepared design board: four-high-a
+  ---
+  duration_ms: 0.4049
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: night-support
+ok 47 - real engine matches prepared design board: night-support
+  ---
+  duration_ms: 0.3243
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: night-growth
+ok 48 - real engine matches prepared design board: night-growth
+  ---
+  duration_ms: 0.6664
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: four-invested-w
+ok 49 - real engine matches prepared design board: four-invested-w
+  ---
+  duration_ms: 0.6045
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: four-invested-b
+ok 50 - real engine matches prepared design board: four-invested-b
+  ---
+  duration_ms: 0.3525
+  type: 'test'
+  ...
+# Subtest: real engine matches prepared design board: four-invested-c
+ok 51 - real engine matches prepared design board: four-invested-c
+  ---
+  duration_ms: 0.7753
+  type: 'test'
+  ...
+# Subtest: v24.2 bot: turn existing skills into a playable income before unrelated learning
+ok 52 - v24.2 bot: turn existing skills into a playable income before unrelated learning
+  ---
+  duration_ms: 6.0322
+  type: 'test'
+  ...
+# Subtest: v24.2 bot: an owned card does not repeat its purchase skill gate
+ok 53 - v24.2 bot: an owned card does not repeat its purchase skill gate
+  ---
+  duration_ms: 1.478
+  type: 'test'
+  ...
+# Subtest: v24.2 bot: the initial two-skill investment remains available
+ok 54 - v24.2 bot: the initial two-skill investment remains available
+  ---
+  duration_ms: 0.7341
+  type: 'test'
+  ...
+# Subtest: v24.2 bot: printed price alone does not make a capital income executable
+ok 55 - v24.2 bot: printed price alone does not make a capital income executable
+  ---
+  duration_ms: 0.6679
+  type: 'test'
+  ...
+# Subtest: v24.2 bot: sufficient purchase cash plus capital allows income conversion
+ok 56 - v24.2 bot: sufficient purchase cash plus capital allows income conversion
+  ---
+  duration_ms: 1.7009
+  type: 'test'
+  ...
+# Subtest: v24.2 bot: missing income skill does not suppress valid growth
+ok 57 - v24.2 bot: missing income skill does not suppress valid growth
+  ---
+  duration_ms: 0.5755
+  type: 'test'
+  ...
+# Subtest: v24.2 bot: a known blocked remaining schedule cannot trigger income preference
+ok 58 - v24.2 bot: a known blocked remaining schedule cannot trigger income preference
+  ---
+  duration_ms: 0.6593
+  type: 'test'
+  ...
+# Subtest: v24.2 bot: reload and unseen draw order do not change this visible-offer choice
+ok 59 - v24.2 bot: reload and unseen draw order do not change this visible-offer choice
+  ---
+  duration_ms: 3.6319
+  type: 'test'
+  ...
+# Subtest: v24.2 bot: support priority is unchanged by income conversion preference
+ok 60 - v24.2 bot: support priority is unchanged by income conversion preference
+  ---
+  duration_ms: 0.4956
+  type: 'test'
+  ...
+# Subtest: v24.2 bot: an unaffordable advanced capital requirement cannot retire current income
+ok 61 - v24.2 bot: an unaffordable advanced capital requirement cannot retire current income
+  ---
+  duration_ms: 5.7887
+  type: 'test'
+  ...
+# Subtest: v24.2 bot: funded upgrade retains a pressure-free capital income
+ok 62 - v24.2 bot: funded upgrade retains a pressure-free capital income
+  ---
+  duration_ms: 6.7094
+  type: 'test'
+  ...
+# Subtest: price is paid at purchase; capital is a separate reversible play requirement
+ok 63 - price is paid at purchase; capital is a separate reversible play requirement
+  ---
+  duration_ms: 4.7153
+  type: 'test'
+  ...
+# Subtest: sanity floor allows buying and arranging, then blocks execution below the line
+ok 64 - sanity floor allows buying and arranging, then blocks execution below the line
+  ---
+  duration_ms: 1.5968
+  type: 'test'
+  ...
+# Subtest: sanity ceiling is checked at execution rather than purchase or arrangement
+ok 65 - sanity ceiling is checked at execution rather than purchase or arrangement
+  ---
+  duration_ms: 0.816
+  type: 'test'
+  ...
+# Subtest: settlement projection adds payment fields without netting away receipts
+ok 66 - settlement projection adds payment fields without netting away receipts
+  ---
+  duration_ms: 0.684
+  type: 'test'
+  ...
+# Subtest: failed sanity line cancels positive effect and its fee, then can succeed next week
+ok 67 - failed sanity line cancels positive effect and its fee, then can succeed next week
+  ---
+  duration_ms: 0.8787
+  type: 'test'
+  ...
+# Subtest: failed sanity line does not pay execution cost, roll dice, archive, or advance progress
+ok 68 - failed sanity line does not pay execution cost, roll dice, archive, or advance progress
+  ---
+  duration_ms: 0.3942
+  type: 'test'
+  ...
+# Subtest: sanity line uses state after inspection removes positive effects
+ok 69 - sanity line uses state after inspection removes positive effects
+  ---
+  duration_ms: 7.1119
+  type: 'test'
+  ...
+# Subtest: card zones put skills in purchase, signed sanity in play, and sanity line and draws in settlement
+ok 70 - card zones put skills in purchase, signed sanity in play, and sanity line and draws in settlement
+  ---
+  duration_ms: 0.5151
+  type: 'test'
+  ...
+# Subtest: W-G1: paid multiweek execution, final reward once, real supply and reload
+ok 71 - W-G1: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 6.6811
+  type: 'test'
+  ...
+# Subtest: W-G2: paid multiweek execution, final reward once, real supply and reload
+ok 72 - W-G2: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 1.3669
+  type: 'test'
+  ...
+# Subtest: A-G1: paid multiweek execution, final reward once, real supply and reload
+ok 73 - A-G1: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 1.3962
+  type: 'test'
+  ...
+# Subtest: A-G2: paid multiweek execution, final reward once, real supply and reload
+ok 74 - A-G2: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 1.4481
+  type: 'test'
+  ...
+# Subtest: B-G1: paid multiweek execution, final reward once, real supply and reload
+ok 75 - B-G1: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 1.013
+  type: 'test'
+  ...
+# Subtest: B-G2: paid multiweek execution, final reward once, real supply and reload
+ok 76 - B-G2: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 1.3096
+  type: 'test'
+  ...
+# Subtest: C-G1: paid multiweek execution, final reward once, real supply and reload
+ok 77 - C-G1: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 0.8903
+  type: 'test'
+  ...
+# Subtest: C-G2: paid multiweek execution, final reward once, real supply and reload
+ok 78 - C-G2: paid multiweek execution, final reward once, real supply and reload
+  ---
+  duration_ms: 0.7507
+  type: 'test'
+  ...
+# Subtest: growth cannot advance or charge when cash, sanity line or inspection prevents execution
+ok 79 - growth cannot advance or charge when cash, sanity line or inspection prevents execution
+  ---
+  duration_ms: 1.2646
+  type: 'test'
+  ...
+# Subtest: growth withdrawal preserves progress, refunds sanity impact but not fees already paid
+ok 80 - growth withdrawal preserves progress, refunds sanity impact but not fees already paid
+  ---
+  duration_ms: 0.5508
+  type: 'test'
+  ...
+# Subtest: 2/3/4 players share exactly the same 148-card physical supply
+ok 81 - 2/3/4 players share exactly the same 148-card physical supply
+  ---
+  duration_ms: 0.8367
+  type: 'test'
+  ...
+# Subtest: overtime is off-work-only, creates structural pressure and never escape income
+ok 82 - overtime is off-work-only, creates structural pressure and never escape income
+  ---
+  duration_ms: 0.8686
+  type: 'test'
+  ...
+# Subtest: overtime pauses if temporary Saturday holiday ends while card stays in that slot
+ok 83 - overtime pauses if temporary Saturday holiday ends while card stays in that slot
+  ---
+  duration_ms: 0.5958
+  type: 'test'
+  ...
+# Subtest: W-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+ok 84 - W-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+  ---
+  duration_ms: 1.5838
+  type: 'test'
+  ...
+# Subtest: A-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+ok 85 - A-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+  ---
+  duration_ms: 0.9907
+  type: 'test'
+  ...
+# Subtest: B-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+ok 86 - B-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+  ---
+  duration_ms: 1.0402
+  type: 'test'
+  ...
+# Subtest: C-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+ok 87 - C-Q: repeated private search keeps source, pays printed fee, buys normally and preserves public market
+  ---
+  duration_ms: 0.536
+  type: 'test'
+  ...
+# Subtest: commercial search with no cash returns to hand, while insufficient creative markers just pause
+ok 88 - commercial search with no cash returns to hand, while insufficient creative markers just pause
+  ---
+  duration_ms: 0.3972
+  type: 'test'
+  ...
+# Subtest: hiring prepays every growth execution fee plus hiring fee; no progress refund is awarded
+ok 89 - hiring prepays every growth execution fee plus hiring fee; no progress refund is awarded
+  ---
+  duration_ms: 0.6213
+  type: 'test'
+  ...
+# Subtest: inspiration starts absent, forms on empty nights after settlement, never stacks, placement clears permanently until another settlement
+ok 90 - inspiration starts absent, forms on empty nights after settlement, never stacks, placement clears permanently until another settlement
+  ---
+  duration_ms: 0.3662
+  type: 'test'
+  ...
+# Subtest: a growth card completing at night cannot produce a free inspiration marker in that same week
+ok 91 - a growth card completing at night cannot produce a free inspiration marker in that same week
+  ---
+  duration_ms: 0.2627
+  type: 'test'
+  ...
+# Subtest: creative marker requirement is a settlement condition, not a currency or purchase/placement cost
+ok 92 - creative marker requirement is a settlement condition, not a currency or purchase/placement cost
+  ---
+  duration_ms: 1.6304
+  type: 'test'
+  ...
+# Subtest: creative support without enough markers supplies neither sanity nor income and charges no upkeep
+ok 93 - creative support without enough markers supplies neither sanity nor income and charges no upkeep
+  ---
+  duration_ms: 0.3699
+  type: 'test'
+  ...
+# Subtest: invalid, duplicate and occupied inspiration slots do not count toward creative gates
+ok 94 - invalid, duplicate and occupied inspiration slots do not count toward creative gates
+  ---
+  duration_ms: 0.1194
+  type: 'test'
+  ...
+# Subtest: v23: another lane purchase cannot keep stale cards on display beyond two weeks
+ok 95 - v23: another lane purchase cannot keep stale cards on display beyond two weeks
+  ---
+  duration_ms: 4.1365
+  type: 'test'
+  ...
+# Subtest: v23: independently replenished offers keep their own age; exhausted expiry conserves instances
+ok 96 - v23: independently replenished offers keep their own age; exhausted expiry conserves instances
+  ---
+  duration_ms: 1.2719
+  type: 'test'
+  ...
+# Subtest: v23: direct growth uses a real finite card, full printed price and one purchase action
+ok 97 - v23: direct growth uses a real finite card, full printed price and one purchase action
+  ---
+  duration_ms: 2.7343
+  type: 'test'
+  ...
+# Subtest: v23: direct growth failures are atomic and cannot mint copies from another player or completed archives
+ok 98 - v23: direct growth failures are atomic and cannot mint copies from another player or completed archives
+  ---
+  duration_ms: 1.3417
+  type: 'test'
+  ...
+# Subtest: v23: direct growth from a public offer is identical to an ordinary buy including Monday status
+ok 99 - v23: direct growth from a public offer is identical to an ordinary buy including Monday status
+  ---
+  duration_ms: 0.4452
+  type: 'test'
+  ...
+# Subtest: v23: off-display growth does not secretly veto Monday market refresh
+ok 100 - v23: off-display growth does not secretly veto Monday market refresh
+  ---
+  duration_ms: 0.2098
+  type: 'test'
+  ...
+# Subtest: v23: moving three future cards frees a whole day without three paid actions
+ok 101 - v23: moving three future cards frees a whole day without three paid actions
+  ---
+  duration_ms: 6.3245
+  type: 'test'
+  ...
+# Subtest: v23: free move/withdraw cannot farm capital, actions, income or free first placements
+ok 102 - v23: free move/withdraw cannot farm capital, actions, income or free first placements
+  ---
+  duration_ms: 1.1212
+  type: 'test'
+  ...
+# Subtest: v23: free edits remain turn-bound, past-bound and locked during inspection or pending choice
+ok 103 - v23: free edits remain turn-bound, past-bound and locked during inspection or pending choice
+  ---
+  duration_ms: 1.2478
+  type: 'test'
+  ...
+# Subtest: v23: upgrading a basic activity uses free withdrawal plus one paid new arrangement
+ok 104 - v23: upgrading a basic activity uses free withdrawal plus one paid new arrangement
+  ---
+  duration_ms: 0.5204
+  type: 'test'
+  ...
+# Subtest: v23: protection remembers a candidate, never silently activates next week or transfers after growth
+ok 105 - v23: protection remembers a candidate, never silently activates next week or transfers after growth
+  ---
+  duration_ms: 1.9283
+  type: 'test'
+  ...
+# Subtest: v23: 2 players, W growth recovers from no visible growth at every seat
+ok 106 - v23: 2 players, W growth recovers from no visible growth at every seat
+  ---
+  duration_ms: 2.4412
+  type: 'test'
+  ...
+# Subtest: v23: 2 players, A growth recovers from no visible growth at every seat
+ok 107 - v23: 2 players, A growth recovers from no visible growth at every seat
+  ---
+  duration_ms: 1.6075
+  type: 'test'
+  ...
+# Subtest: v23: 2 players, B growth recovers from no visible growth at every seat
+ok 108 - v23: 2 players, B growth recovers from no visible growth at every seat
+  ---
+  duration_ms: 1.078
+  type: 'test'
+  ...
+# Subtest: v23: 2 players, C growth recovers from no visible growth at every seat
+ok 109 - v23: 2 players, C growth recovers from no visible growth at every seat
+  ---
+  duration_ms: 1.2532
+  type: 'test'
+  ...
+# Subtest: v23: 3 players, W growth recovers from no visible growth at every seat
+ok 110 - v23: 3 players, W growth recovers from no visible growth at every seat
+  ---
+  duration_ms: 4.1111
+  type: 'test'
+  ...
+# Subtest: v23: 3 players, A growth recovers from no visible growth at every seat
+ok 111 - v23: 3 players, A growth recovers from no visible growth at every seat
+  ---
+  duration_ms: 4.5003
+  type: 'test'
+  ...
+# Subtest: v23: 3 players, B growth recovers from no visible growth at every seat
+ok 112 - v23: 3 players, B growth recovers from no visible growth at every seat
+  ---
+  duration_ms: 3.1935
+  type: 'test'
+  ...
+# Subtest: v23: 3 players, C growth recovers from no visible growth at every seat
+ok 113 - v23: 3 players, C growth recovers from no visible growth at every seat
+  ---
+  duration_ms: 2.2584
+  type: 'test'
+  ...
+# Subtest: v23: 4 players, W growth recovers from no visible growth at every seat
+ok 114 - v23: 4 players, W growth recovers from no visible growth at every seat
+  ---
+  duration_ms: 4.0283
+  type: 'test'
+  ...
+# Subtest: v23: 4 players, A growth recovers from no visible growth at every seat
+ok 115 - v23: 4 players, A growth recovers from no visible growth at every seat
+  ---
+  duration_ms: 4.7536
+  type: 'test'
+  ...
+# Subtest: v23: 4 players, B growth recovers from no visible growth at every seat
+ok 116 - v23: 4 players, B growth recovers from no visible growth at every seat
+  ---
+  duration_ms: 3.966
+  type: 'test'
+  ...
+# Subtest: v23: 4 players, C growth recovers from no visible growth at every seat
+ok 117 - v23: 4 players, C growth recovers from no visible growth at every seat
+  ---
+  duration_ms: 3.7433
+  type: 'test'
+  ...
+# Subtest: v24.2: any pair of repeat income activities cannot alone fund escape
+ok 118 - v24.2: any pair of repeat income activities cannot alone fund escape
+  ---
+  duration_ms: 64.7892
+  type: 'test'
+  ...
+# Subtest: bot keeps beneficial night support instead of oscillating between full days
+ok 119 - bot keeps beneficial night support instead of oscillating between full days
+  ---
+  duration_ms: 9.4466
+  type: 'test'
+  ...
+# Subtest: 2–4 players: refresh only after every Monday action, with no extra money or action
+ok 120 - 2–4 players: refresh only after every Monday action, with no extra money or action
+  ---
+  duration_ms: 4.1256
+  type: 'test'
+  ...
+# Subtest: a public purchase by either the first or last Monday player prevents the refresh
+ok 121 - a public purchase by either the first or last Monday player prevents the refresh
+  ---
+  duration_ms: 0.7125
+  type: 'test'
+  ...
+# Subtest: arranging, moving and withdrawing do not veto refresh
+ok 122 - arranging, moving and withdrawing do not veto refresh
+  ---
+  duration_ms: 0.9436
+  type: 'test'
+  ...
+# Subtest: escaped players cannot prevent refresh by purchasing
+ok 123 - escaped players cannot prevent refresh by purchasing
+  ---
+  duration_ms: 0.315
+  type: 'test'
+  ...
+# Subtest: failed purchase is atomic and does not count as a Monday purchase
+ok 124 - failed purchase is atomic and does not count as a Monday purchase
+  ---
+  duration_ms: 0.6462
+  type: 'test'
+  ...
+# Subtest: old offers go below remaining deck; depleted lanes reuse old offers without loss
+ok 125 - old offers go below remaining deck; depleted lanes reuse old offers without loss
+  ---
+  duration_ms: 0.343
+  type: 'test'
+  ...
+# Subtest: discard supplies replacements before set-aside old offers are returned
+ok 126 - discard supplies replacements before set-aside old offers are returned
+  ---
+  duration_ms: 0.5694
+  type: 'test'
+  ...
+# Subtest: purchase status survives reload, resets next week, and later days never trigger a refresh
+ok 127 - purchase status survives reload, resets next week, and later days never trigger a refresh
+  ---
+  duration_ms: 1.6924
+  type: 'test'
+  ...
+# Subtest: card pool contains no simultaneous positive support and printed stress
+ok 128 - card pool contains no simultaneous positive support and printed stress
+  ---
+  duration_ms: 0.7843
+  type: 'test'
+  ...
+# Subtest: neutral software can be placed at zero sanity without manufacturing sanity or fees
+ok 129 - neutral software can be placed at zero sanity without manufacturing sanity or fees
+  ---
+  duration_ms: 4.3773
+  type: 'test'
+  ...
+# Subtest: neutral software still requires BB and a whole daytime slot
+ok 130 - neutral software still requires BB and a whole daytime slot
+  ---
+  duration_ms: 0.7243
+  type: 'test'
+  ...
+# Subtest: caught neutral software loses three income and one fine, with no hidden sanity penalty
+ok 131 - caught neutral software loses three income and one fine, with no hidden sanity penalty
+  ---
+  duration_ms: 2.4277
+  type: 'test'
+  ...
+# Subtest: team blocking neutral software half 0 cancels income but has no sanity side effect
+ok 132 - team blocking neutral software half 0 cancels income but has no sanity side effect
+  ---
+  duration_ms: 1.2346
+  type: 'test'
+  ...
+# Subtest: team blocking neutral software half 1 cancels income but has no sanity side effect
+ok 133 - team blocking neutral software half 1 cancels income but has no sanity side effect
+  ---
+  duration_ms: 1.2202
+  type: 'test'
+  ...
+# Subtest: unfunded rest is withdrawn before software earns income; software cannot finance maintenance early
+ok 134 - unfunded rest is withdrawn before software earns income; software cannot finance maintenance early
+  ---
+  duration_ms: 6.0367
+  type: 'test'
+  ...
+# Subtest: two software copies plus full rest no longer reach the income threshold
+ok 135 - two software copies plus full rest no longer reach the income threshold
+  ---
+  duration_ms: 1.7888
+  type: 'test'
+  ...
+# Subtest: voluntary planning completion uses ordinary passes, never skips an unmarked player
+ok 136 - voluntary planning completion uses ordinary passes, never skips an unmarked player
+  ---
+  duration_ms: 3.1224
+  type: 'test'
+  ...
+# Subtest: completion can be cancelled between turns, survives reload, and expires after its week
+ok 137 - completion can be cancelled between turns, survives reload, and expires after its week
+  ---
+  duration_ms: 1.31
+  type: 'test'
+  ...
+# Subtest: completion stops before resolution and cannot consume a pending human search
+ok 138 - completion stops before resolution and cannot consume a pending human search
+  ---
+  duration_ms: 1.707
+  type: 'test'
+  ...
+# Subtest: completion cannot mark another turn, a bot, or a finished phase
+ok 139 - completion cannot mark another turn, a bot, or a finished phase
+  ---
+  duration_ms: 1.312
+  type: 'test'
+  ...
+# Subtest: staggered winners leave play; N−1 ends without an extra week
+ok 140 - staggered winners leave play; N−1 ends without an extra week
+  ---
+  duration_ms: 3.2178
+  type: 'test'
+  ...
+# Subtest: retired board stays frozen through events, support fees, search and reload
+ok 141 - retired board stays frozen through events, support fees, search and reload
+  ---
+  duration_ms: 9.2309
+  type: 'test'
+  ...
+# Subtest: rotated rounds skip two retired seats and preserve partial passes on reload
+ok 142 - rotated rounds skip two retired seats and preserve partial passes on reload
+  ---
+  duration_ms: 0.6281
+  type: 'test'
+  ...
+# Subtest: early settlement still executes Sunday for remaining players
+ok 143 - early settlement still executes Sunday for remaining players
+  ---
+  duration_ms: 1.1075
+  type: 'test'
+  ...
+# Subtest: full acquisition: late-a buys, schedules, grows and escapes from default empty start
+ok 144 - full acquisition: late-a buys, schedules, grows and escapes from default empty start
+  ---
+  duration_ms: 17.0194
+  type: 'test'
+  ...
+# {"route":"late-a","week":8,"purchases":7,"paidActions":14,"income":10,"settlementSanity":7,"cash":25,"lockedCapital":0}
+# Subtest: full acquisition: late-b buys, schedules, grows and escapes from default empty start
+ok 145 - full acquisition: late-b buys, schedules, grows and escapes from default empty start
+  ---
+  duration_ms: 5.2916
+  type: 'test'
+  ...
+# {"route":"late-b","week":9,"purchases":8,"paidActions":16,"income":10,"settlementSanity":7,"cash":23,"lockedCapital":0}
+# Subtest: full acquisition: late-c buys, schedules, grows and escapes from default empty start
+ok 146 - full acquisition: late-c buys, schedules, grows and escapes from default empty start
+  ---
+  duration_ms: 5.0925
+  type: 'test'
+  ...
+# {"route":"late-c","week":9,"purchases":7,"paidActions":14,"income":10,"settlementSanity":7,"cash":27,"lockedCapital":9}
+# Subtest: full acquisition: late-w buys, schedules, grows and escapes from default empty start
+ok 147 - full acquisition: late-w buys, schedules, grows and escapes from default empty start
+  ---
+  duration_ms: 5.5595
+  type: 'test'
+  ...
+# {"route":"late-w","week":11,"purchases":8,"paidActions":16,"income":10,"settlementSanity":6,"cash":32,"lockedCapital":0}
+# Subtest: full acquisition: late-ab buys, schedules, grows and escapes from default empty start
+ok 148 - full acquisition: late-ab buys, schedules, grows and escapes from default empty start
+  ---
+  duration_ms: 6.2371
+  type: 'test'
+  ...
+# {"route":"late-ab","week":15,"purchases":10,"paidActions":20,"income":10,"settlementSanity":6,"cash":28,"lockedCapital":0}
+# Subtest: full acquisition: late-ac buys, schedules, grows and escapes from default empty start
+ok 149 - full acquisition: late-ac buys, schedules, grows and escapes from default empty start
+  ---
+  duration_ms: 4.1727
+  type: 'test'
+  ...
+# {"route":"late-ac","week":10,"purchases":8,"paidActions":16,"income":10,"settlementSanity":8,"cash":25,"lockedCapital":3}
+# Subtest: full acquisition: late-wc buys, schedules, grows and escapes from default empty start
+ok 150 - full acquisition: late-wc buys, schedules, grows and escapes from default empty start
+  ---
+  duration_ms: 5.1185
+  type: 'test'
+  ...
+# {"route":"late-wc","week":12,"purchases":9,"paidActions":18,"income":10,"settlementSanity":7,"cash":21,"lockedCapital":3}
+# Subtest: full acquisition: zero-repeat buys, schedules, grows and escapes from default empty start
+ok 151 - full acquisition: zero-repeat buys, schedules, grows and escapes from default empty start
+  ---
+  duration_ms: 3.8577
+  type: 'test'
+  ...
+# {"route":"zero-repeat","week":7,"purchases":10,"paidActions":20,"income":10,"settlementSanity":7,"cash":28,"lockedCapital":6}
+# Subtest: full acquisition: two-player-W buys, schedules, grows and escapes from default empty start
+ok 152 - full acquisition: two-player-W buys, schedules, grows and escapes from default empty start
+  ---
+  duration_ms: 4.0302
+  type: 'test'
+  ...
+# {"route":"two-player-W","week":10,"purchases":8,"paidActions":16,"income":10,"settlementSanity":7,"cash":29,"lockedCapital":0}
+# Subtest: full acquisition: two-player-A buys, schedules, grows and escapes from default empty start
+ok 153 - full acquisition: two-player-A buys, schedules, grows and escapes from default empty start
+  ---
+  duration_ms: 3.0014
+  type: 'test'
+  ...
+# {"route":"two-player-A","week":9,"purchases":7,"paidActions":14,"income":10,"settlementSanity":8,"cash":29,"lockedCapital":0}
+# Subtest: full acquisition: two-player-B buys, schedules, grows and escapes from default empty start
+ok 154 - full acquisition: two-player-B buys, schedules, grows and escapes from default empty start
+  ---
+  duration_ms: 3.866
+  type: 'test'
+  ...
+# {"route":"two-player-B","week":10,"purchases":8,"paidActions":16,"income":10,"settlementSanity":7,"cash":27,"lockedCapital":0}
+# Subtest: full acquisition: two-player-C buys, schedules, grows and escapes from default empty start
+ok 155 - full acquisition: two-player-C buys, schedules, grows and escapes from default empty start
+  ---
+  duration_ms: 4.3227
+  type: 'test'
+  ...
+# {"route":"two-player-C","week":10,"purchases":7,"paidActions":14,"income":10,"settlementSanity":6,"cash":32,"lockedCapital":10}
+# Subtest: search costs two plus the chosen printed price, with two setup actions and no immediate arrangement
+ok 156 - search costs two plus the chosen printed price, with two setup actions and no immediate arrangement
+  ---
+  duration_ms: 4.4436
+  type: 'test'
+  ...
+# Subtest: one remaining cash cannot buy search; skipping the revealed choice never refunds the source price
+ok 157 - one remaining cash cannot buy search; skipping the revealed choice never refunds the source price
+  ---
+  duration_ms: 1.1724
+  type: 'test'
+  ...
+# Subtest: regression: search rejects wrong owner, stage, lane, candidate and insufficient cash atomically
+ok 158 - regression: search rejects wrong owner, stage, lane, candidate and insufficient cash atomically
+  ---
+  duration_ms: 6.3441
+  type: 'test'
+  ...
+# Subtest: regression: search skip returns all unchosen cards in exact bottom order
+ok 159 - regression: search skip returns all unchosen cards in exact bottom order
+  ---
+  duration_ms: 0.6578
+  type: 'test'
+  ...
+# Subtest: regression: search purchase returns all unchosen cards in exact bottom order
+ok 160 - regression: search purchase returns all unchosen cards in exact bottom order
+  ---
+  duration_ms: 0.3548
+  type: 'test'
+  ...
+# Subtest: regression: search advanced purchase has full price, no skill bypass and no same-week arrangement
+ok 161 - regression: search advanced purchase has full price, no skill bypass and no same-week arrangement
+  ---
+  duration_ms: 1.4397
+  type: 'test'
+  ...
+# Subtest: regression: search cannot spend pending income; reload pays earnings and salary exactly once
+ok 162 - regression: search cannot spend pending income; reload pays earnings and salary exactly once
+  ---
+  duration_ms: 7.1662
+  type: 'test'
+  ...
+# Subtest: regression: same-slot parallel search and following player resume identically after reload at every pause
+ok 163 - regression: same-slot parallel search and following player resume identically after reload at every pause
+  ---
+  duration_ms: 2.1082
+  type: 'test'
+  ...
+# Subtest: regression: preview neither reads hidden candidates nor mutates either RNG stream
+ok 164 - regression: preview neither reads hidden candidates nor mutates either RNG stream
+  ---
+  duration_ms: 2.2698
+  type: 'test'
+  ...
+# Subtest: regression: inspected or event-blocked search remains owned and scheduled, never opens or recycles
+ok 165 - regression: inspected or event-blocked search remains owned and scheduled, never opens or recycles
+  ---
+  duration_ms: 0.5509
+  type: 'test'
+  ...
+# Subtest: regression: exhausted search deck draws discard, excludes its source and conserves every instance
+ok 166 - regression: exhausted search deck draws discard, excludes its source and conserves every instance
+  ---
+  duration_ms: 0.3389
+  type: 'test'
+  ...
+# Subtest: regression: search can reveal both public permissions in their actual duration decks
+ok 167 - regression: search can reveal both public permissions in their actual duration decks
+  ---
+  duration_ms: 0.8441
+  type: 'test'
+  ...
+# Subtest: regression: humans remain pending; bots finish only their own search
+ok 168 - regression: humans remain pending; bots finish only their own search
+  ---
+  duration_ms: 1.3772
+  type: 'test'
+  ...
+# Subtest: regression: hire owner, target, affordability and double-selection failures are atomic; reload resumes same-slot queue
+ok 169 - regression: hire owner, target, affordability and double-selection failures are atomic; reload resumes same-slot queue
+  ---
+  duration_ms: 2.4115
+  type: 'test'
+  ...
+# Subtest: regression: hire cannot use pending earnings or rehire an archived name next week
+ok 170 - regression: hire cannot use pending earnings or rehire an archived name next week
+  ---
+  duration_ms: 1.6463
+  type: 'test'
+  ...
+# Subtest: regression: support placement and withdrawal change sanity immediately without paying or refunding fees
+ok 171 - regression: support placement and withdrawal change sanity immediately without paying or refunding fees
+  ---
+  duration_ms: 3.007
+  type: 'test'
+  ...
+# Subtest: regression: support prepaid exactly once, including repeated rolls, reload and three weeks
+ok 172 - regression: support prepaid exactly once, including repeated rolls, reload and three weeks
+  ---
+  duration_ms: 4.5818
+  type: 'test'
+  ...
+# Subtest: regression: Sunday support funds earlier night growth, charged once
+ok 173 - regression: Sunday support funds earlier night growth, charged once
+  ---
+  duration_ms: 6.7959
+  type: 'test'
+  ...
+# Subtest: regression: support fees follow calendar order, skip an unaffordable expensive card and still fund a cheaper card
+ok 174 - regression: support fees follow calendar order, skip an unaffordable expensive card and still fund a cheaper card
+  ---
+  duration_ms: 0.5223
+  type: 'test'
+  ...
+# Subtest: regression: unfunded support does not reactivate from later income or auto-arrange next week
+ok 175 - regression: unfunded support does not reactivate from later income or auto-arrange next week
+  ---
+  duration_ms: 1.0487
+  type: 'test'
+  ...
+# Subtest: regression: caught paid support loses whole-week effect, pays no upkeep, receives one fine
+ok 176 - regression: caught paid support loses whole-week effect, pays no upkeep, receives one fine
+  ---
+  duration_ms: 2.8425
+  type: 'test'
+  ...
+# Subtest: regression: team on 8h support half 0 disables it without upkeep or fines
+ok 177 - regression: team on 8h support half 0 disables it without upkeep or fines
+  ---
+  duration_ms: 0.3251
+  type: 'test'
+  ...
+# Subtest: regression: team on 8h support half 1 disables it without upkeep or fines
+ok 178 - regression: team on 8h support half 1 disables it without upkeep or fines
+  ---
+  duration_ms: 0.1709
+  type: 'test'
+  ...
+# Subtest: regression: protected 4h paid support remains funded and effective on an inspected day
+ok 179 - regression: protected 4h paid support remains funded and effective on an inspected day
+  ---
+  duration_ms: 0.3969
+  type: 'test'
+  ...
+# Subtest: regression: support and pressure are applied before the upper clamp; withdrawal cannot manufacture sanity
+ok 180 - regression: support and pressure are applied before the upper clamp; withdrawal cannot manufacture sanity
+  ---
+  duration_ms: 0.3046
+  type: 'test'
+  ...
+# Subtest: regression: purchasing reduces preview support budget before the weekly bill
+ok 181 - regression: purchasing reduces preview support budget before the weekly bill
+  ---
+  duration_ms: 0.8645
+  type: 'test'
+  ...
+# Subtest: regression: locked capital cannot pay upkeep; caught investment retains principal and refunds exactly once
+ok 182 - regression: locked capital cannot pay upkeep; caught investment retains principal and refunds exactly once
+  ---
+  duration_ms: 1.0254
+  type: 'test'
+  ...
+# Subtest: regression: discard directly releases invested principal without counting it as income
+ok 183 - regression: discard directly releases invested principal without counting it as income
+  ---
+  duration_ms: 0.2228
+  type: 'test'
+  ...
+# Subtest: regression: interim earnings do not pay until the last slot and next week clears the bill
+ok 184 - regression: interim earnings do not pay until the last slot and next week clears the bill
+  ---
+  duration_ms: 0.2913
+  type: 'test'
+  ...
+# Subtest: regression: pending ordinary cash cannot fund a later multweek project
+ok 185 - regression: pending ordinary cash cannot fund a later multweek project
+  ---
+  duration_ms: 0.9553
+  type: 'test'
+  ...
+# Subtest: regression: growth refunds, salary and event awards are cash but never side income
+ok 186 - regression: growth refunds, salary and event awards are cash but never side income
+  ---
+  duration_ms: 0.3987
+  type: 'test'
+  ...
+# Subtest: regression: escaped players receive no further settlement, income, salary or event bonus
+ok 187 - regression: escaped players receive no further settlement, income, salary or event bonus
+  ---
+  duration_ms: 0.2847
+  type: 'test'
+  ...
+# Subtest: regression: weekly side income has no cap at the escape threshold
+ok 188 - regression: weekly side income has no cap at the escape threshold
+  ---
+  duration_ms: 0.8913
+  type: 'test'
+  ...
+# Subtest: Sunday halves together cost 2 sanity; withdrawal and moves recalculate immediately
+ok 189 - Sunday halves together cost 2 sanity; withdrawal and moves recalculate immediately
+  ---
+  duration_ms: 7.6004
+  type: 'test'
+  ...
+# Subtest: one 8h occupies both halves and applies Sunday burden only once
+ok 190 - one 8h occupies both halves and applies Sunday burden only once
+  ---
+  duration_ms: 1.8196
+  type: 'test'
+  ...
+# Subtest: parallel cards count occupied time, not printed total hours
+ok 191 - parallel cards count occupied time, not printed total hours
+  ---
+  duration_ms: 0.3208
+  type: 'test'
+  ...
+# Subtest: Sunday night remains separate from daytime occupancy
+ok 192 - Sunday night remains separate from daytime occupancy
+  ---
+  duration_ms: 0.3805
+  type: 'test'
+  ...
+# Subtest: Sunday burden participates in placement legality and rejected placement is atomic
+ok 193 - Sunday burden participates in placement legality and rejected placement is atomic
+  ---
+  duration_ms: 1.1442
+  type: 'test'
+  ...
+# Subtest: outing stays +4 on workdays; Sunday-only compensation preserves net +4
+ok 194 - outing stays +4 on workdays; Sunday-only compensation preserves net +4
+  ---
+  duration_ms: 3.2558
+  type: 'test'
+  ...
+# Subtest: unfunded outing receives no Sunday compensation and returns to hand
+ok 195 - unfunded outing receives no Sunday compensation and returns to hand
+  ---
+  duration_ms: 0.5819
+  type: 'test'
+  ...
+# Subtest: team-paused outing loses its positive effect and Sunday compensation
+ok 196 - team-paused outing loses its positive effect and Sunday compensation
+  ---
+  duration_ms: 0.4721
+  type: 'test'
+  ...
+# Subtest: Sunday burden can block escape without changing income; moving to workdays restores eligibility
+ok 197 - Sunday burden can block escape without changing income; moving to workdays restores eligibility
+  ---
+  duration_ms: 0.979
+  type: 'test'
+  ...
+# Subtest: outing prints base +4 and a separate pictogram for Sunday-only +2
+ok 198 - outing prints base +4 and a separate pictogram for Sunday-only +2
+  ---
+  duration_ms: 0.5802
+  type: 'test'
+  ...
+# Subtest: v23 UI: explicit protection target, growth action, old-save preservation and correct export version
+ok 199 - v23 UI: explicit protection target, growth action, old-save preservation and correct export version
+  ---
+  duration_ms: 20.0348
+  type: 'test'
+  ...
+# Subtest: UI feedback clears after a valid action, new game and timeout; failed actions retain the latest error
+ok 200 - UI feedback clears after a valid action, new game and timeout; failed actions retain the latest error
+  ---
+  duration_ms: 26.3404
+  type: 'test'
+  ...
+# Subtest: UI completion requires explicit risk confirmation, stops before dice, and leaves search to the player
+ok 201 - UI completion requires explicit risk confirmation, stops before dice, and leaves search to the player
+  ---
+  duration_ms: 17.1961
+  type: 'test'
+  ...
+# Subtest: UI reload pauses before bot actions; resume and cancel do not buy or erase prior consent
+ok 202 - UI reload pauses before bot actions; resume and cancel do not buy or erase prior consent
+  ---
+  duration_ms: 8.4844
+  type: 'test'
+  ...
+# Subtest: opening help interrupts pending automatic passes until the dialog is closed
+ok 203 - opening help interrupts pending automatic passes until the dialog is closed
+  ---
+  duration_ms: 10.6445
+  type: 'test'
+  ...
+# Subtest: fresh v24 UI renders, preserves v21 save, and shows the rebuilt catalogue and rules
+ok 204 - fresh v24 UI renders, preserves v21 save, and shows the rebuilt catalogue and rules
+  ---
+  duration_ms: 24.6063
+  type: 'test'
+  ...
+# Subtest: 37 rebuilt definitions have only 4h/8h, two distinct skills per route, and reachable gates
+ok 205 - 37 rebuilt definitions have only 4h/8h, two distinct skills per route, and reachable gates
+  ---
+  duration_ms: 1.2087
+  type: 'test'
+  ...
+# Subtest: 2-player supply and all UIDs conserve the new copy policy
+ok 206 - 2-player supply and all UIDs conserve the new copy policy
+  ---
+  duration_ms: 1.0789
+  type: 'test'
+  ...
+# Subtest: 3-player supply and all UIDs conserve the new copy policy
+ok 207 - 3-player supply and all UIDs conserve the new copy policy
+  ---
+  duration_ms: 0.2632
+  type: 'test'
+  ...
+# Subtest: 4-player supply and all UIDs conserve the new copy policy
+ok 208 - 4-player supply and all UIDs conserve the new copy policy
+  ---
+  duration_ms: 0.3431
+  type: 'test'
+  ...
+# Subtest: fresh version is isolated and old save key is never deleted or read as v24
+ok 209 - fresh version is isolated and old save key is never deleted or read as v24
+  ---
+  duration_ms: 0.5995
+  type: 'test'
+  ...
+# Subtest: buying spends one action, does not arrange, and fills its market lane
+ok 210 - buying spends one action, does not arrange, and fills its market lane
+  ---
+  duration_ms: 1.0975
+  type: 'test'
+  ...
+# Subtest: all-pass ends scheduling and Monday refresh does not redraw the same offers immediately
+ok 211 - all-pass ends scheduling and Monday refresh does not redraw the same offers immediately
+  ---
+  duration_ms: 0.3628
+  type: 'test'
+  ...
+# Subtest: 4h night has pressure2, is legal from sanity3 and cannot hold a second card
+ok 212 - 4h night has pressure2, is legal from sanity3 and cannot hold a second card
+  ---
+  duration_ms: 0.4898
+  type: 'test'
+  ...
+# Subtest: night B support pays full upkeep and has net +1 after the unchanged pressure of 2
+ok 213 - night B support pays full upkeep and has net +1 after the unchanged pressure of 2
+  ---
+  duration_ms: 1.0733
+  type: 'test'
+  ...
+# Subtest: night growth frees its pressure on archive and skills do not add sanity
+ok 214 - night growth frees its pressure on archive and skills do not add sanity
+  ---
+  duration_ms: 0.9724
+  type: 'test'
+  ...
+# Subtest: same-name growth yields only one distinct skill
+ok 215 - same-name growth yields only one distinct skill
+  ---
+  duration_ms: 5.6595
+  type: 'test'
+  ...
+# Subtest: advanced purchase requires real archives; owned cards need no repeated skill check
+ok 216 - advanced purchase requires real archives; owned cards need no repeated skill check
+  ---
+  duration_ms: 0.4253
+  type: 'test'
+  ...
+# Subtest: two 4h cards can share a daytime slot with a native parallel card
+ok 217 - two 4h cards can share a daytime slot with a native parallel card
+  ---
+  duration_ms: 0.4124
+  type: 'test'
+  ...
+# Subtest: 8h cannot share either half with parallel and cannot be put at night
+ok 218 - 8h cannot share either half with parallel and cannot be put at night
+  ---
+  duration_ms: 0.2027
+  type: 'test'
+  ...
+# Subtest: two ordinary 4h cards do not stack in daytime
+ok 219 - two ordinary 4h cards do not stack in daytime
+  ---
+  duration_ms: 0.1426
+  type: 'test'
+  ...
+# Subtest: 8h resolves once and its fixed income is not doubled
+ok 220 - 8h resolves once and its fixed income is not doubled
+  ---
+  duration_ms: 0.2008
+  type: 'test'
+  ...
+# Subtest: same-name support adds linearly, charges all fees and does not accumulate next week
+ok 221 - same-name support adds linearly, charges all fees and does not accumulate next week
+  ---
+  duration_ms: 0.5258
+  type: 'test'
+  ...
+# Subtest: support insufficient funds returns the unfunded card and reverses its support
+ok 222 - support insufficient funds returns the unfunded card and reverses its support
+  ---
+  duration_ms: 0.5928
+  type: 'test'
+  ...
+# Subtest: pending earnings cannot pay maintenance and a growth refund is received only at weekend
+ok 223 - pending earnings cannot pay maintenance and a growth refund is received only at weekend
+  ---
+  duration_ms: 0.2255
+  type: 'test'
+  ...
+# Subtest: fixed capital locks, moves without double payment, returns fully, and income is fixed
+ok 224 - fixed capital locks, moves without double payment, returns fully, and income is fixed
+  ---
+  duration_ms: 0.2922
+  type: 'test'
+  ...
+# Subtest: capital requires cash already in hand
+ok 225 - capital requires cash already in hand
+  ---
+  duration_ms: 0.0796
+  type: 'test'
+  ...
+# Subtest: work cash and salary do not count as escape income
+ok 226 - work cash and salary do not count as escape income
+  ---
+  duration_ms: 0.1771
+  type: 'test'
+  ...
+# Subtest: professional cards reject night and Sunday, remain immune to workday inspection
+ok 227 - professional cards reject night and Sunday, remain immune to workday inspection
+  ---
+  duration_ms: 0.3389
+  type: 'test'
+  ...
+# Subtest: shared duplicate inspection dates pause an 8h once and remove support without charging it
+ok 228 - shared duplicate inspection dates pause an 8h once and remove support without charging it
+  ---
+  duration_ms: 0.2522
+  type: 'test'
+  ...
+# Subtest: preview leaves random streams, money and deck state untouched
+ok 229 - preview leaves random streams, money and deck state untouched
+  ---
+  duration_ms: 0.6971
+  type: 'test'
+  ...
+# Subtest: double weekend needs two weeks and no prior side job, then leaves schedule
+ok 230 - double weekend needs two weeks and no prior side job, then leaves schedule
+  ---
+  duration_ms: 0.4002
+  type: 'test'
+  ...
+# Subtest: protection starts next week and protects only one parallel 4h card
+ok 231 - protection starts next week and protects only one parallel 4h card
+  ---
+  duration_ms: 0.9104
+  type: 'test'
+  ...
+# Subtest: one-shot search leaves schedule and preserves cards across pause, reload and completion
+ok 232 - one-shot search leaves schedule and preserves cards across pause, reload and completion
+  ---
+  duration_ms: 0.7422
+  type: 'test'
+  ...
+# Subtest: empty search decks complete without trapping resolution; source cannot reveal itself
+ok 233 - empty search decks complete without trapping resolution; source cannot reveal itself
+  ---
+  duration_ms: 0.1864
+  type: 'test'
+  ...
+# Subtest: search rejects removed 2h lane and empty selected lane without consuming options
+ok 234 - search rejects removed 2h lane and empty selected lane without consuming options
+  ---
+  duration_ms: 0.2338
+  type: 'test'
+  ...
+# Subtest: recruiting uses 4h growth, excludes owned/archived cards, pays fee and suppresses refund
+ok 235 - recruiting uses 4h growth, excludes owned/archived cards, pays fee and suppresses refund
+  ---
+  duration_ms: 0.3566
+  type: 'test'
+  ...
+# Subtest: recruiting can skip free and insufficient money cannot partially charge
+ok 236 - recruiting can skip free and insufficient money cannot partially charge
+  ---
+  duration_ms: 0.2606
+  type: 'test'
+  ...
+# Subtest: income threshold and sanity threshold both required; salary does not rescue it
+ok 237 - income threshold and sanity threshold both required; salary does not rescue it
+  ---
+  duration_ms: 0.31
+  type: 'test'
+  ...
+# Subtest: escaping retains the existing N-1 end rule without adding a ranking
+ok 238 - escaping retains the existing N-1 end rule without adding a ranking
+  ---
+  duration_ms: 0.2576
+  type: 'test'
+  ...
+# Subtest: W obtains both different skills through paid market actions
+ok 239 - W obtains both different skills through paid market actions
+  ---
+  duration_ms: 0.6899
+  type: 'test'
+  ...
+# Subtest: A obtains both different skills through paid market actions
+ok 240 - A obtains both different skills through paid market actions
+  ---
+  duration_ms: 0.4951
+  type: 'test'
+  ...
+# Subtest: B obtains both different skills through paid market actions
+ok 241 - B obtains both different skills through paid market actions
+  ---
+  duration_ms: 0.7318
+  type: 'test'
+  ...
+# Subtest: C obtains both different skills through paid market actions
+ok 242 - C obtains both different skills through paid market actions
+  ---
+  duration_ms: 0.4931
+  type: 'test'
+  ...
+1..242
+# tests 242
+# suites 0
+# pass 242
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 685.979

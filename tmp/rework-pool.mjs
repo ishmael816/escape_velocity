@@ -1,0 +1,31 @@
+import fs from 'node:fs';
+const file='data/cardpool-v31.json',pool=JSON.parse(fs.readFileSync(file,'utf8'));
+const update=(id,props)=>Object.assign(pool.cards.find(c=>c.id===id),props);
+const base=(id,name,props={})=>({id,name,route:'W',hours:4,price:0,requires:'',kind:'repeat',copies:4,stress:0,support:0,upkeep:0,capital:0,minSanity:0,maxSanity:10,professional:false,parallel:false,advanced:false,cost:{},gain:{},mechanic:{},...props});
+pool.version='0.32.1';
+pool.cards=pool.cards.filter(c=>!['W07','W08'].includes(c.id));
+update('W03',{stress:2});
+update('W04',{price:3,stress:0,minSanity:2,progress:2,cost:{},gain:{},mechanic:{completion:{cash:5,duty:2}}});
+update('W05',{price:2,progress:2,cost:{money:2},gain:{},mechanic:{duty:1}});
+update('W06',{price:4,stress:1,maxSanity:10,gain:{cash:1},opportunity:{count:2,free:false,lane:4},mechanic:{focus:{min:6,cash:1}}});
+update('W09',{hours:8,price:8,requires:'WW',advanced:true,progress:3,cost:{money:3},mechanic:{projectDuty:true,completion:{weekend:true}}});
+update('W10',{name:'下楼遛弯',price:3,support:2,stress:0,upkeep:2,offHours:true});
+pool.cards.push(base('W14','向上管理',{hours:8,price:8,requires:'W',advanced:true,professional:true,cost:{money:2},mechanic:{salaryDice:true}}));
+pool.cards.push(base('W15','砸烂地球',{price:4,requires:'WW',kind:'once',maxSanity:1,mechanic:{eventSplit:true}}));
+pool.cards.push(base('W16','暗图大事',{hours:8,price:8,requires:'W',advanced:true,offHours:true,mechanic:{salaryTransfer:3}}));
+update('A13',{name:'带薪驻留',hours:8,price:8,requires:'WA',advanced:true,kind:'repeat',support:1,stress:0,gain:{profit:2},cost:{},mechanic:{focus:{min:6,profit:1}}});
+update('B12',{name:'企业试点',hours:8,price:7,requires:'WB',advanced:true,kind:'repeat',gain:{profit:2},mechanic:{autoProfit:1}});
+update('C13',{name:'企业团购',hours:8,price:6,requires:'WC',advanced:true,kind:'repeat',gain:{profit:2},mechanic:{playSpend:'principal',focus:{min:6,profit:1}}});
+update('B14',{name:'创意原型',hours:8,price:6,requires:'AB',advanced:true,kind:'repeat',gain:{profit:3},mechanic:{spend:'inspiration',focusDraw:6}});
+update('A14',{name:'自费出版',hours:8,price:6,requires:'AC',advanced:true,kind:'repeat',gain:{profit:2},mechanic:{playSpend:'principal',optionalInspirationProfit:1}});
+update('C12',{name:'自动补货',hours:8,price:6,requires:'BC',advanced:true,kind:'repeat',gain:{},mechanic:{capital:2,autoProfit:1,autoRequiresFull:true}});
+update('A08',{gain:{profit:2},mechanic:{convert:1,focus:{min:6,profit:1}}});
+pool.cards.find(c=>c.id==='A09').mechanic.artist=3;
+pool.cards.find(c=>c.id==='B09').maturation.mature=2;
+pool.cards.find(c=>c.id==='B10').mechanic.focus={min:8,cash:1};
+pool.cards.find(c=>c.id==='C06').mechanic.focus={min:8,cash:1};
+pool.cards.find(c=>c.id==='C11').mechanic.trade.delta=0;
+// These former growth cards are now repeatable combination cards.
+for(const id of ['A13','B12','C13','B14','A14','C12']){const c=pool.cards.find(c=>c.id===id);delete c.progress;delete c.opportunity;delete c.maturation;c.cost={};c.professional=false;c.offHours=false;}
+for(const c of pool.cards)delete c.effect;
+fs.writeFileSync(file,JSON.stringify(pool,null,2)+'\n');

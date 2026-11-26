@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二宇宙速度 · 周六覆板</title>
+<link rel="stylesheet" href="player-panel-art-inks.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #e3e4d9; color: #223f40; font: 15px/1.6 "Microsoft YaHei", sans-serif; }
+main { max-width: 460px; margin: 24px auto; padding: 0 16px; }
+p { margin: 0 0 12px; }
+.face-note { text-align: center; font-size: 14px; }
+a { color: #365949; }
+svg { display: block; width: min(100%, 210px, 19vh); height: auto; margin: auto; font-family: "Segoe UI", sans-serif; font-weight: 650; }
+@media screen {
+  #temporary, main:has(#temporary:target) #permanent { display: none; }
+  #temporary:target { display: block; }
+}
+@page { size: A4 portrait; margin: 8mm; }
+@media print {
+  body { background: white; }
+  main { max-width: none; margin: 0; padding: 0; }
+  p { display: none; }
+  section { width: 63mm; margin: 0 auto; break-inside: avoid; }
+  section + section { break-before: page; }
+  svg { width: 63mm; height: 188.5mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+<main>
+<p>将覆板对齐周六查岗带，下边贴齐夜格上沿。A4 原尺寸、长边双面打印，沿外框裁成 63 × 188.5 mm。</p>
+<section id="permanent" aria-label="永久双休面">
+  <p class="face-note">永久双休面　<a href="#temporary">查看临时双休面</a></p>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 377" role="img" aria-label="周六覆板，永久双休面">
+<defs>
+<symbol id="lock-permanent" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="22" height="16" rx="3"/><path d="M10 13V9a6 6 0 0 1 12 0v4m-6 6v3"/></g></symbol>
+</defs>
+<image href="player-panel-saturday-artwork-v33.png" width="126" height="377" preserveAspectRatio="xMidYMid slice"/>
+<rect width="126" height="25" fill="#f3e7c9" class="rest-band"/>
+<rect x="0.5" y="25.5" width="125" height="351" fill="#f3e7c9" class="rest-day" stroke="#ae9d7a"/>
+<path d="M2 201h122" stroke="#998765" class="day-seam" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+<g><title>上午空闲可锁牌</title><circle class="lock-seal" cx="63" cy="111" r="19"/><use class="lock-ink" href="#lock-permanent" x="48" y="96" width="30" height="30" color="#5e6658"/></g>
+<rect x="1" y="1" width="124" height="375" fill="none" stroke="#8f6945" class="saturday-edge" stroke-width="1.6"/>
+<path d="M2 14V2h13m96 0h13v12m0 349v12h-13m-96 0H2v-12" fill="none" stroke="#835730" stroke-width="2.8"/>
+  </svg>
+</section>
+<section id="temporary" aria-label="临时双休面">
+  <p class="face-note">临时双休面　<a href="#permanent">查看永久双休面</a></p>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 377" role="img" aria-label="周六覆板，临时双休面">
+<image href="player-panel-saturday-artwork-v33.png" width="126" height="377" preserveAspectRatio="xMidYMid slice"/>
+<rect width="126" height="25" fill="#f3e7c9" class="rest-band"/>
+<rect x="0.5" y="25.5" width="125" height="351" fill="#f3e7c9" class="rest-day" stroke="#ae9d7a"/>
+<path d="M2 201h122" stroke="#998765" class="day-seam" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>
+<rect x="1" y="1" width="124" height="375" fill="none" stroke="#8f6945" class="saturday-edge" stroke-width="1.6"/>
+<path d="M2 14V2h13m96 0h13v12m0 349v12h-13m-96 0H2v-12" fill="none" stroke="#835730" stroke-width="2.8"/>
+  </svg>
+</section>
+</main>
+</html>

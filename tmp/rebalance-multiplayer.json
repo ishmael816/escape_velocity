@@ -1,0 +1,251 @@
+{
+  "schema": 2,
+  "note": "Policy v2 permits useful duplicate cards for every policy. Basic prioritises zero-skill for four weeks then can grow A; repeat never grows. Display age resets on re-admission; continuous UID age can be longer when finite pools are exhausted. N-1 censors the last player; unresolved means watchdog, not loss. Policy probes are not human win rates. Revision 5 also retires obsolete cards in policy memory, preventing immediately re-arranging what it just withdrew; permits multi-step pressure reduction. Same revision is used for both engines.",
+  "seeds": [
+    101,
+    673
+  ],
+  "totalGames": 126,
+  "ended": 125,
+  "maxMarketAge": 2,
+  "maxContinuousMarketAge": 2,
+  "summary": {
+    "basic": {
+      "samples": 58,
+      "escaped": 40,
+      "censored": 18,
+      "unresolved": 0,
+      "firstShare2p": 0.3125,
+      "escapeWeekMean": 9.675,
+      "escapeWeekP90": 12,
+      "cardsMean": 7.5,
+      "maintenanceMean": 2.175,
+      "idleWeeksMean": 3.1551724137931036,
+      "longestIdleP90": 3,
+      "reordersMean": 1.6724137931034482,
+      "paidReordersMean": 0
+    },
+    "W": {
+      "samples": 58,
+      "escaped": 50,
+      "censored": 7,
+      "unresolved": 1,
+      "firstShare2p": 0.375,
+      "escapeWeekMean": 7.02,
+      "escapeWeekP90": 10,
+      "cardsMean": 5.86,
+      "maintenanceMean": 1.48,
+      "idleWeeksMean": 1.2241379310344827,
+      "longestIdleP90": 1,
+      "reordersMean": 0.8275862068965517,
+      "paidReordersMean": 0
+    },
+    "A": {
+      "samples": 58,
+      "escaped": 51,
+      "censored": 7,
+      "unresolved": 0,
+      "firstShare2p": 0.625,
+      "escapeWeekMean": 7.607843137254902,
+      "escapeWeekP90": 10,
+      "cardsMean": 7.117647058823529,
+      "maintenanceMean": 1.1764705882352942,
+      "idleWeeksMean": 1.3103448275862069,
+      "longestIdleP90": 2,
+      "reordersMean": 1.2241379310344827,
+      "paidReordersMean": 0
+    },
+    "B": {
+      "samples": 58,
+      "escaped": 56,
+      "censored": 2,
+      "unresolved": 0,
+      "firstShare2p": 0.8125,
+      "escapeWeekMean": 7.178571428571429,
+      "escapeWeekP90": 9,
+      "cardsMean": 6.410714285714286,
+      "maintenanceMean": 2.482142857142857,
+      "idleWeeksMean": 0.9310344827586207,
+      "longestIdleP90": 1,
+      "reordersMean": 1.206896551724138,
+      "paidReordersMean": 0
+    },
+    "C": {
+      "samples": 58,
+      "escaped": 55,
+      "censored": 3,
+      "unresolved": 0,
+      "firstShare2p": 0.625,
+      "escapeWeekMean": 7.6909090909090905,
+      "escapeWeekP90": 11,
+      "cardsMean": 6.0181818181818185,
+      "maintenanceMean": 1.6727272727272726,
+      "idleWeeksMean": 1.3793103448275863,
+      "longestIdleP90": 2,
+      "reordersMean": 0.9827586206896551,
+      "paidReordersMean": 0
+    },
+    "mixed": {
+      "samples": 58,
+      "escaped": 49,
+      "censored": 9,
+      "unresolved": 0,
+      "firstShare2p": 0.625,
+      "escapeWeekMean": 7.73469387755102,
+      "escapeWeekP90": 10,
+      "cardsMean": 6.489795918367347,
+      "maintenanceMean": 0.5306122448979592,
+      "idleWeeksMean": 0.29310344827586204,
+      "longestIdleP90": 1,
+      "reordersMean": 1.1896551724137931,
+      "paidReordersMean": 0
+    },
+    "repeat": {
+      "samples": 58,
+      "escaped": 6,
+      "censored": 51,
+      "unresolved": 1,
+      "firstShare2p": 0,
+      "escapeWeekMean": 12.5,
+      "escapeWeekP90": 18,
+      "cardsMean": 10,
+      "maintenanceMean": 4,
+      "idleWeeksMean": 5.258620689655173,
+      "longestIdleP90": 4,
+      "reordersMean": 1.5517241379310345,
+      "paidReordersMean": 0
+    }
+  },
+  "evaluatorRevision": 5,
+  "engineRulesVersion": 24,
+  "uniqueConfigurations": 126,
+  "endedBy24": 125,
+  "details": "rebalance-multiplayer-details.json.gz",
+  "failures": [
+    {
+      "n": 2,
+      "seed": 673,
+      "roster": [
+        "W",
+        "repeat"
+      ],
+      "players": [
+        {
+          "id": 0,
+          "policy": "W",
+          "firstProjected": null,
+          "firstEligible": null,
+          "escaped": null,
+          "productiveIdle": 22,
+          "longestIdle": 21,
+          "consecutiveIdle": 21,
+          "freeReorders": 2,
+          "paidReorders": 0,
+          "winShare": 0,
+          "final": {
+            "week": 30,
+            "income": 6,
+            "sanity": 10,
+            "cash": 201,
+            "skills": {
+              "W": 2,
+              "A": 0,
+              "B": 0,
+              "C": 0
+            },
+            "cards": 6,
+            "advancedIncomeCards": 2,
+            "maintenance": 1,
+            "productive": 0,
+            "reorders": 0,
+            "paidReorders": 0,
+            "event": "inspection"
+          },
+          "censored": false,
+          "failure": {
+            "hand": [],
+            "board": [
+              "B-S",
+              "W-H",
+              "W-M",
+              "C-E",
+              "W-M",
+              "W-H"
+            ],
+            "market": [
+              "C-U",
+              "C-G2",
+              "W-P2",
+              "C-M",
+              "W-G2",
+              "B-G1",
+              "C-X",
+              "W-P1",
+              "C-H",
+              "W-S"
+            ]
+          }
+        },
+        {
+          "id": 1,
+          "policy": "repeat",
+          "firstProjected": null,
+          "firstEligible": null,
+          "escaped": null,
+          "productiveIdle": 24,
+          "longestIdle": 22,
+          "consecutiveIdle": 22,
+          "freeReorders": 3,
+          "paidReorders": 0,
+          "winShare": 0,
+          "final": {
+            "week": 30,
+            "income": 7,
+            "sanity": 6,
+            "cash": 174,
+            "skills": {
+              "W": 0,
+              "A": 0,
+              "B": 0,
+              "C": 0
+            },
+            "cards": 9,
+            "advancedIncomeCards": 0,
+            "maintenance": 3,
+            "productive": 0,
+            "reorders": 0,
+            "paidReorders": 0,
+            "event": "inspection"
+          },
+          "censored": false,
+          "failure": {
+            "hand": [],
+            "board": [
+              "A-L",
+              "W-S",
+              "B-S",
+              "A-L",
+              "B-E",
+              "B-E",
+              "C-E",
+              "A-E",
+              "A-E"
+            ],
+            "market": [
+              "C-U",
+              "C-G2",
+              "W-P2",
+              "C-M",
+              "W-G2",
+              "B-G1",
+              "C-X",
+              "W-P1",
+              "C-H",
+              "W-S"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

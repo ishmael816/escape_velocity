@@ -1,0 +1,22 @@
+import {createRequire} from 'node:module';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import path from 'node:path';
+import fs from 'node:fs';
+const require=createRequire(import.meta.url);
+const {chromium}=require('C:/Users/luozhongqian/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const root=path.dirname(fileURLToPath(import.meta.url));
+const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const page=await browser.newPage({viewport:{width:1400,height:850},deviceScaleFactor:2});
+await page.goto(pathToFileURL(path.join(root,'samples-v4.html')).href);
+await page.evaluate(()=>document.fonts.ready);
+await page.evaluate(async()=>{const i=new Image();i.src='illustration-atlas-v4.png';await i.decode();});
+const audit=await page.evaluate(()=>Array.from(document.querySelectorAll('.card')).map(c=>{
+const r=c.getBoundingClientRect(),rules=c.querySelector('.rules'),foot=c.querySelector('.foot');
+const overflow=[...c.querySelectorAll('.rules p,.name,.foot,.storage')].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().bottom>r.bottom).map(e=>e.textContent);
+return {id:c.dataset.id,width:r.width,height:r.height,bodyPt:parseFloat(getComputedStyle(rules).fontSize)*.75,overflow,artHeight:c.querySelector('.art').getBoundingClientRect().height,footerInside:foot.getBoundingClientRect().bottom<=r.bottom};}));
+fs.writeFileSync(path.join(root,'samples-v4-check.json'),JSON.stringify(audit,null,2));
+await page.screenshot({path:path.join(root,'samples-v4.png'),fullPage:true});
+for(const id of ['W06','C12'])await page.locator(`[data-id="${id}"]`).screenshot({path:path.join(root,`sample-v4-${id}.png`)});
+await browser.close();
+console.log(JSON.stringify(audit));
+if(audit.some(c=>c.overflow.length||!c.footerInside)||Math.abs(audit[3].height/audit[0].height-2)>.001)process.exitCode=1;

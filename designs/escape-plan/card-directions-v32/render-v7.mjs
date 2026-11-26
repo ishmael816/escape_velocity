@@ -1,0 +1,13 @@
+import {createRequire} from 'node:module';
+import {pathToFileURL} from 'node:url';
+import fs from 'node:fs';
+const require=createRequire(import.meta.url);
+const {chromium}=require('C:/Users/luozhongqian/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const root='E:/Projects/escape_velocity/designs/escape-plan/card-directions-v32';
+const b=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
+const p=await b.newPage({viewport:{width:1390,height:740},deviceScaleFactor:2});
+await p.goto(pathToFileURL(root+'/samples-v7.html').href);await p.evaluate(()=>document.fonts.ready);
+await p.screenshot({path:root+'/samples-v7.png',fullPage:true});
+await p.locator('[data-id="B05"]').screenshot({path:root+'/sample-v7-B05.png'});
+const checks=await p.locator('.card').evaluateAll(cs=>cs.map(c=>({id:c.dataset.id,width:c.clientWidth,height:c.clientHeight,overflow:[...c.querySelectorAll('.rules p,header,footer')].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().bottom>c.getBoundingClientRect().bottom).map(e=>e.textContent),text:c.innerText})));
+fs.writeFileSync(root+'/samples-v7-check.json',JSON.stringify(checks,null,2));console.log(JSON.stringify(checks));await b.close();if(checks.some(c=>c.overflow.length))process.exitCode=1;

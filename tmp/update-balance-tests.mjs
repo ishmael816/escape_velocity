@@ -1,0 +1,31 @@
+import fs from 'node:fs';
+function edit(path,from,to){const s=fs.readFileSync(path,'utf8');if(!s.includes(from))throw Error(path+': missing '+from);fs.writeFileSync(path,s.replaceAll(from,to));}
+for(const file of fs.readdirSync('tests').filter(x=>x.endsWith('.test.mjs'))){const path='tests/'+file,s=fs.readFileSync(path,'utf8');if(s.includes('escape-velocity-game-v32-mixed-pool'))edit(path,'escape-velocity-game-v32-mixed-pool','escape-velocity-game-v32-balance-2');}
+const mix='tests/mixed-pool-v32.test.mjs';
+edit(mix,'money-3+g.config.salary+5','money-2+g.config.salary+5');
+edit(mix,'p.settlement.otherIncome,2','p.settlement.otherIncome,3');
+edit(mix,'fit the 2–3 income band','fit the 3–4 income band');
+edit(mix,"['B12','WB',3]","['B12','WB',4]");
+edit(mix,"['A14','AC',2],['C12','BC',3]","['A14','AC',3],['C12','BC',4]");
+edit(mix,'assert.equal(p.income,2);','assert.equal(p.income,1);');
+edit(mix,'assert.equal(g.players[0].income,3);assert.equal(E.inspirationCount(g.players[0]),0);','assert.equal(g.players[0].income,3);assert.equal(g.players[0].settlement.otherIncome,2);assert.equal(E.inspirationCount(g.players[0]),0);');
+const sanity='tests/sanity-engines.test.mjs';
+edit(sanity,'income is partial below 6, full at 6; business and writing share the threshold','sanity 6 rewards cash while writing and business keep printed income');
+edit(sanity,"[['A06',1,2],['A08',2,3],['C13',2,3]]","[['A06',1,1],['A08',3,3],['C13',3,3]]");
+edit(sanity,"assert.equal(g.players[0].income,expected,type+' @'+sanity);","assert.equal(g.players[0].income,expected,type+' @'+sanity);assert.equal(g.players[0].settlement.otherIncome,sanity>=6?1:0);");
+edit(sanity,'creative free search spends inspiration and scales from two to four candidates','creative free search spends inspiration and scales from two to three I candidates');
+edit(sanity,'g.opportunity.count,sanity===6?4:2);assert(g.opportunity.free);','g.opportunity.count,sanity===6?3:2);assert(g.opportunity.free);assert.equal(g.opportunity.lane,4);');
+edit(sanity,'g.players[0].income,sanity===6?4:3','g.players[0].income,sanity===6?3:2');
+edit(sanity,'mature subscription reaches three income at sanity 6','mature subscription has three income and sanity 6 adds cash');
+edit(sanity,'g.players[0].income,sanity===6?3:2);\n }\n});\ntest(\'capital investment',"g.players[0].income,3);assert.equal(g.players[0].settlement.otherIncome,sanity===6?1:0);\n }\n});\ntest('capital investment");
+edit(sanity,'assert.equal(g.players[0].income,3);assert.equal(g.players[0].settlement.otherIncome,sanity===8?1:0)','assert.equal(g.players[0].income,4);assert.equal(g.players[0].settlement.otherIncome,sanity===8?1:0)');
+edit(sanity,'painting rolls once below 8, twice taking higher at 8; mean is 13/9','painting keeps income 1; bonus cash mean rises from 0.5 to 0.75 at sanity 8');
+edit(sanity,'assert.equal(g.players[0].income,base===7?2:0);','assert.equal(g.players[0].income,1);assert.equal(g.players[0].settlement.otherIncome,base===7?1:0);');
+edit(sanity,'/36,13/9);','/36,0.75);');
+const markers='tests/v32-markers.test.mjs';
+edit(markers,'assert.equal(p.money,66);','assert.equal(p.money,64);');
+edit(markers,'finish(g);assert.equal(g.players[0].income,3);\n next(g);g.players[0].schedule','finish(g);assert.equal(g.players[0].income,2);\n next(g);g.players[0].schedule');
+edit(markers,"g.players[0].schedule['0-0']=[];finish(g);assert.equal(g.players[0].income,2)","g.players[0].schedule['0-0']=[];finish(g);assert.equal(g.players[0].income,1)");
+edit(markers,'finish(g);assert.equal(p.income,3);','finish(g);assert.equal(p.income,4);');
+edit(markers,'assert.equal(p.income,1);assert.equal(p.money,70);','assert.equal(p.income,2);assert.equal(p.money,71);');
+edit(markers,'assert.equal(p.money,52);','assert.equal(p.money,53);');

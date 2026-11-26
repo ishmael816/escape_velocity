@@ -2,7 +2,7 @@ import * as E from '../src/engine.js';
 import { writeFileSync } from 'node:fs';
 const games=[];
 for(const playerCount of [2,3,4])for(const seed of process.argv.includes('--matrix')?[7,42,20261009,1,2,3,4,5,6,8,9,10]:[7,42,20261009]){
- const g=E.createGame({playerCount,seed});g.players.forEach(p=>p.bot=true);
+ const g=E.createGame({playerCount,seed,edition:'splice'});g.players.forEach(p=>p.bot=true);
  let marketSignature=JSON.stringify(g.market),unchangedMarketWeeks=0,longestUnchangedMarketWeeks=0;
  const weeklyEconomy=[];
  while(g.phase!=='ended'&&g.week<=35){

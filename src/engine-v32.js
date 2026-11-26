@@ -9,7 +9,7 @@ export const tokenNames={inspiration:'灵感',principal:'货品',duty:'履职',a
 export function tokenSources(p,kind){
  if(kind==='inspiration')return [...new Set(p.inspirationSlots)].filter(k=>!cardsInSlot(p,k).length).map(key=>({key,count:p.inspirationSlots.filter(k=>k===key).length,label:slotLabel({day:+key[0],period:2})}));
  const field=kind==='principal'?'principal':kind==='duty'?'duty':'auto';
- const reserve=kind==='auto'?0:p[field]||0;
+ const reserve=p[field]||0;
  return [...(reserve?[{key:'reserve',count:reserve,label:kind==='duty'?'工资区':'库存'}]:[]),...p.cards.filter(c=>kind!=='duty'&&findPlacement(p,c.uid)&&c[field]>0).map(c=>({key:c.uid,count:c[field],label:getCard(c).name}))];
 }
 export const tokenCount=(p,kind)=>tokenSources(p,kind).reduce((n,x)=>n+x.count,0);
@@ -37,7 +37,7 @@ export function neighbors(p,c,direction){
  const result=locations.flatMap(t=>{const n={day:t.day+delta[0],period:t.period+delta[1]};return n.day>=0&&n.day<7&&n.period>=0&&n.period<3?cardsInSlot(p,n):[];});
  return [...new Map(result.filter(x=>x.uid!==c.uid).map(x=>[x.uid,x])).values()];
 }
-export function effectiveCost(c,d){return Math.max(0,(d.cost.money||0)-Math.max(0,(c.auto||0)-(d.upkeep||0)));}
+export function effectiveCost(c,d){return Math.max(0,(d.cost.money||0)+(d.upkeep||0)-(c.auto||0));}
 export function release(p,c){p.principal=(p.principal||0)+(c.principal||0);p.duty=(p.duty||0)+(c.duty||0);for(const k of ['principal','duty','art','auto','progress','progressCoins','lastProgressWeek'])delete c[k];}
 export function playOptions(p,c,g){
  const m=getCard(c).mechanic||{},old=!!findPlacement(p,c.uid);
@@ -57,8 +57,8 @@ export function applyPlay(g,p,c,options={}){
   for(const [kind,n] of Object.entries(m.playResources||{}))spendMany(p,kind,n,options.resources?.[kind]);
   if(m.capital){
    const n=options.capital??0;if(!Number.isSafeInteger(n)||n<0||n>m.capital)throw Error('超出货品容量。');
-   const reserve=Math.min(n,p.principal||0),cost=(n-reserve)*GOODS_PRICE;
-   if(p.money<cost)throw Error('资金不足，无法购入货品。');p.money-=cost;p.principal=(p.principal||0)-reserve;c.principal=n;
+   if(n>(p.principal||0))throw Error('库存货品不足。');
+   p.principal=(p.principal||0)-n;c.principal=n;
   }
   if(m.artist==='onePerNight'||m.artist==='all'){
    c.art=0;
@@ -75,6 +75,10 @@ export function applyPlay(g,p,c,options={}){
    if(m.distinctNights&&new Set(keys).size!==n)throw Error('每个空夜最多移动一枚灵感。');
    for(const key of keys)spend(p,'inspiration',key);c.art=n;
   }
+ }
+ if(options.installAuto){
+  if(old||c.auto||!(p.auto>0))throw Error('没有可安装的库存自动。');
+  p.auto--;c.auto=1;
  }
  if(options.duty)throw Error('履职留在工资区，查岗命中后可消耗保护。');
 }
@@ -95,7 +99,7 @@ export function resolve(g,p,s,c){
  const d=getCard(c),m=d.mechanic;
  if(c.lastExecutedWeek===g.week||m.eventSplit)return;
  syncSanity(g,p);
- if(p.sanity<(d.minSanity||0)||p.sanity>(d.maxSanity??10)){const support=p.supports?.find(x=>x.uid===c.uid&&x.active);if(support){p.money+=support.fee;support.active=false;syncSanity(g,p);}log(g,p,d.name+'：理智线未满足，暂停。','warning');return;}
+ if(p.sanity<(d.minSanity||0)||p.sanity>(d.maxSanity??10)){const support=p.supports?.find(x=>x.uid===c.uid&&x.active);if(support){support.active=false;syncSanity(g,p);}log(g,p,d.name+'：排程余量线未满足，暂停。','warning');return;}
  if(d.professional&&coveredSlots(d,s).some(t=>!workType(p,t))||d.offHours&&coveredSlots(d,s).some(t=>workType(p,t))){log(g,p,d.name+'：时段条件不符，暂停。','warning');return;}
  if(m.completion?.weekend&&p.weekend){log(g,p,d.name+'：已获得双休。','warning');return;}
  if(p.money<effectiveCost(c,d)){feeFailure(g,p,c);return;}
@@ -143,7 +147,7 @@ function depositGoods(p,n,v){
  }
 }
 function usesBoardIncome(m){return !!(m.capital||m.artist||m.salaryTransfer||m.autoProfit||m.agent);}
-function boardIncome(p,c){
+export function boardIncome(p,c){
  const m=getCard(c).mechanic;
  const automated=m.agent?Math.min(m.agent,p.cards.filter(x=>x.uid!==c.uid&&x.auto&&findPlacement(p,x.uid)).length):0;
  const machine=m.autoProfit&&c.auto&&(!m.autoRequiresFull||c.principal===m.capital)?m.autoProfit:0;
@@ -153,23 +157,33 @@ export function settleBoardIncome(p){
  for(const entry of p.weeklyEarnings){
   if(!entry.readBoard)continue;
   const c=cardAt(p,entry.uid),extra=c&&findPlacement(p,c.uid)?boardIncome(p,c):0;
-  entry.money+=extra;entry.profit+=extra;delete entry.readBoard;
+  entry.profit+=extra;delete entry.readBoard;
  }
 }
 function earn(p,c,money,profit=0,readBoard=false){
- if(money||profit||readBoard)p.weeklyEarnings.push({uid:c.uid,type:c.type,money,profit,...(readBoard?{readBoard:true}:{})});
+ const extra=readBoard?boardIncome(p,c):0;
+ p.money+=money+extra;
+ if(money||profit||readBoard)p.weeklyEarnings.push({uid:c.uid,type:c.type,money:money+extra,profit,cashProfit:profit+extra,...(readBoard?{readBoard:true}:{})});
 }
 export function advanceProgress(g,p,c){
  const d=getCard(c),m=d.mechanic;
- if(!d.progressTarget)return;
+ if(!d.progressTarget){
+  if(d.once){
+   release(p,c);
+   changeSchedule(g,p,without(p.schedule,c.uid));
+   p.cards=p.cards.filter(x=>x.uid!==c.uid);
+   recycle(g,p,c);
+   log(g,p,d.name+'：活动结束，弃置并腾出时段。','progress');
+  }
+  return;
+ }
  c.progress=(c.progress||0)+1;c.lastProgressWeek=g.week;
- c.progressCoins=(c.progressCoins||0)+1;
  if(m.projectDuty)c.projectDuty=c.progress;
- log(g,p,d.name+'：放钱币，'+c.progress+'/'+d.progressTarget,'progress');
+ log(g,p,d.name+'：放进度方块，'+c.progress+'/'+d.progressTarget,'progress');
  if(c.progress<d.progressTarget)return;
- const end=m.completion||{};p.money+=c.progressCoins;earn(p,c,end.cash||0);awardDuty(g,p,end.duty||0);if(end.weekend)p.weekendFrom=g.week+1;delete c.projectDuty;
- const completed=c.progress;release(p,c);c.progress=completed;c.progressCoins=0;changeSchedule(g,p,without(p.schedule,c.uid));p.cards=p.cards.filter(x=>x.uid!==c.uid);p.skills.push(c);
- log(g,p,d.name+'：完成归档'+(end.weekend?'，下周起永久双休':'')+(end.duty?'，履职 +'+end.duty:''),'unlock');
+ const end=m.completion||{};earn(p,c,end.cash||0);awardDuty(g,p,end.duty||0);if(end.weekend)p.weekendFrom=g.week+1;delete c.projectDuty;
+ const completed=c.progress;release(p,c);c.progress=completed;changeSchedule(g,p,without(p.schedule,c.uid));p.cards=p.cards.filter(x=>x.uid!==c.uid);p.skills.push(c);
+ log(g,p,d.name+'：完成归档'+(end.weekend?'，下周起永久双休':'')+(end.duty?'，履职 +'+end.duty:'')+(end.cash?'，完成奖金 +'+end.cash:''),'unlock');
 }
 function execute(g,p,c,v){
  const d=getCard(c),m=focusedMechanic(d,p),f=selection(g,p,c),focus=m.focus&&p.sanity>=m.focus.min?m.focus:null;
@@ -210,7 +224,7 @@ function execute(g,p,c,v){
   }else{spendMany(p,'principal',v.quantity,m.trade.own?Array(v.quantity).fill(c.uid):v.goodsSources??(v.capitalSource?Array(v.quantity).fill(v.capitalSource):undefined));cash+=amount;}
  }
  earn(p,c,profit+cash-advance,profit,usesBoardIncome(m));c.lastExecutedWeek=g.week;if(d.income)p.jobsDone++;
- log(g,p,d.name+'：'+(fee?'支付 '+fee+'；':'')+'副业 '+profit+(usesBoardIncome(m)?'＋周末牌面指示物':'')+'，其他资金 '+cash+(advance?'（其中已使用 '+advance+'）':''),'income');
+ log(g,p,d.name+'：'+(fee?'支付 '+fee+'；':'')+'活动营收 '+profit+(usesBoardIncome(m)?'＋牌面指示物（资金立即到账）':'')+'，其他资金 '+cash+(advance?'（其中已使用 '+advance+'）':''),'income');
  advanceProgress(g,p,c);syncSanity(g,p);
  if(m.focusDraw&&p.sanity>=m.focusDraw&&!g.previewMode){
   if(m.automatedLook&&c.auto){
@@ -230,7 +244,7 @@ export function beginDutyChoice(g){
 export function chooseDuty(g,id,uid=null){
  const q=g.opportunity;if(g.phase!=='resolving'||q?.stage!=='duty'||q.player!==id)throw Error('当前没有查岗保护选择。');
  const p=g.players[id],c=cardAt(p,uid);
- if(uid!==null){if(!c||!q.targets.includes(uid)||!p.duty)throw Error('请选择本次命中的牌。');p.duty--;p.inspectionProtected.push(uid);q.targets=q.targets.filter(x=>x!==uid);log(g,p,'消耗履职1，保护「'+getCard(c).name+'」本周免查停和罚款。');}
+ if(uid!==null){if(!c||!q.targets.includes(uid)||!p.duty)throw Error('请选择本次命中的牌。');p.duty--;p.inspectionProtected.push(uid);q.targets=q.targets.filter(x=>x!==uid);log(g,p,'消耗履职1，保护「'+getCard(c).name+'」本周免查停。');}
  if(uid===null||!q.targets.length||!p.duty)g.opportunity=null;
 }
 export function choose(g,id,value){

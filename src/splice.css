@@ -1,0 +1,17 @@
+.splice-copy{order:3;min-width:0;padding:4px 6px;color:#303d34;font-size:11px;line-height:1.4}
+.splice-copy span,.splice-copy small{display:block}
+.splice-copy small{color:#5e584c;font-variant-numeric:tabular-nums}
+.splice-socket{display:flex;align-items:center;justify-content:center;gap:3px;color:var(--socket);font-size:10px;font-weight:700;line-height:1.2}
+.splice-socket::before{content:"";width:12px;height:6px;background:var(--socket)}
+.splice-socket.upper{order:-1}.splice-socket.upper::before{border-radius:0 0 8px 8px}
+.splice-socket.lower{order:8}.splice-socket.lower::before{border-radius:8px 8px 0 0}
+.route-A{--socket:#9d3c43}.route-W{--socket:#4a5a70}.route-B{--socket:#326a45}.route-C{--socket:#815812}
+.scheduled-card .splice-copy{padding:1px 3px;font-size:10px;line-height:1.2}
+.scheduled-card:has(.splice-copy) .scheduled-actions{display:none}
+.scheduled-card:has(.splice-copy) .card-name{flex:none}
+.splice-options{display:flex;flex-wrap:wrap;gap:8px}.splice-options button{min-height:36px}
+.splice-face{position:relative;display:flex;flex-direction:column;gap:4px}
+.splice-detail{font-size:15px;line-height:1.6}.splice-detail p{margin:.65em 0}
+.board-stock{overflow-wrap:anywhere}
+@media(max-width:759px){.mini-card .splice-copy{font-size:13px}.simple-app .week-context{flex-basis:100%}}
+

@@ -1,3 +1,4 @@
+import {stockText} from './splice-cards.js';
 // Camera state is presentation-only: changing the view never advances a turn.
 let focus='market',phaseKey='',handOpen=false,lastWheel=0,wheelTotal=0,lastWheelAt=0;
 const node=(tag,cls)=>{const el=document.createElement(tag);el.className=cls;return el;};
@@ -21,18 +22,19 @@ export function mountTabletop(g,p,selected){
  const board=node('section','player-surface');board.setAttribute('aria-label',p.name+'的玩家版图');
  board.append(calendar);
  const side=node('div','physical-board-side');
- const stock=node('div','board-stock');stock.textContent=`库存货品 ${p.principal||0}　·　履职 ${p.duty||0}`;
- const salary=node('div','board-salary');salary.textContent=`资金 ${p.money}　理智 ${p.sanity} / 10`;
- const archive=node('div','board-archive');archive.textContent=`归档 ${p.skills.length} 张`;
+ const stock=node('div','board-stock');stock.textContent=p.tokens?stockText(p):`库存货品 ${p.principal||0} · 自动 ${p.auto||0}　·　履职 ${p.duty||0}`;
+ const salary=node('div','board-salary');salary.textContent=`资金 ${p.money}`;
+ const archive=node('div','board-archive');archive.textContent=`归档 ${p.skills.length} 张 · 可交付 ${p.skills.filter(c=>!c.delivered).length} 张`;
  const reserved=main.querySelector('.reserved-tray');side.append(stock,salary);if(reserved)side.append(reserved);side.append(archive);board.append(side);
  if(p.weekend||p.tempWeekend){const overlay=node('img','saturday-overlay');overlay.src='/assets/tabletop/saturday-'+(p.weekend?'permanent':'temporary')+'.png';overlay.alt=p.weekend?'永久双休':'本周双休';calendar.append(overlay);}
  const hand=main.querySelector('.simple-hand'),drawer=node('section','tabletop-hand-drawer');
  if(hand){drawer.append(hand);const count=hand.querySelector('.section-label>span')?.textContent||'0';bar.querySelector('[data-table-hand]').textContent='手牌 '+count;}
  const cue=main.querySelector('.selection-bar'),relation=main.querySelector('.relation-hint');
  const task=node('div','tabletop-task');if(cue)task.append(cue);if(relation)task.append(relation);
+ const reservedPurchase=main.querySelector('.reserved-purchase');if(reservedPurchase)task.append(reservedPurchase);
  const refresh=market.querySelector('.market-refresh-choice');if(refresh)task.append(refresh);
  const protection=main.querySelector('.simple-protection');if(protection?.querySelector('select'))task.append(protection);
- const tools=node('details','tabletop-tools'),summary=node('summary','');summary.textContent='库存、理智明细与本周记录';tools.append(summary);
+ const tools=node('details','tabletop-tools'),summary=node('summary','');summary.textContent='库存、排程余量明细与本周记录';tools.append(summary);
  // Keep placement choices outside the collapsed inventory: these need an answer.
  const editor=main.querySelector('.slot-editor');if(editor&&editor.querySelector('button,input,select'))task.append(editor);
  while(main.firstChild)tools.append(main.firstChild);
@@ -54,7 +56,11 @@ export function mountTabletop(g,p,selected){
  },{passive:false});
  stage.addEventListener('click',e=>{
   const surface=e.target.closest('.simple-market')?'market':e.target.closest('.player-surface')?'board':null;
-  if(surface&&surface!==focus&&window.innerWidth>=760){e.preventDefault();e.stopPropagation();focusTable(surface);}
+  if(surface&&surface!==focus&&window.innerWidth>=760){
+   focusTable(surface);
+   // A visible control must work on its first click, even on the other surface.
+   if(!e.target.closest('button,a,input,select,summary')){e.preventDefault();e.stopPropagation();}
+  }
  },true);
  focusTable(focus);
 }

@@ -45,5 +45,5 @@ test('weekend queue follows rotated seats and grants one choice even with both f
  rig(g,g.players[1],[['A08',6]]);until(g,5);assert.equal(E.activeBuyer(g),2);assert.deepEqual(g.weekendReserve.remaining,[0]);E.chooseReserve(g,2);assert.equal(E.activeBuyer(g),0);E.chooseReserve(g,0);assert.equal(g.phase,'resolving');assert.equal(g.actionCount,15);
 });
 test('refresh protection forbids refreshing, but still allows weekend reservation',()=>{
- const g=make();E.pass(g,0);E.pass(g,1);E.chooseMarketRefresh(g,0,0);E.chooseMarketRefresh(g,1);const c=E.marketCell(g,'A',0);until(g,5);E.chooseReserve(g,0,c.uid);assert.equal(g.players[0].reserved.uid,c.uid);assert(E.refreshProtected(g,0));
+ const g=make();E.refreshMarket(g,0,[E.marketCell(g,'W',0).uid,E.marketCell(g,'A',0).uid]);const c=E.marketCell(g,'A',0);until(g,5);E.chooseReserve(g,0,c.uid);assert.equal(g.players[0].reserved.uid,c.uid);assert(E.marketCardProtected(g,c));
 });

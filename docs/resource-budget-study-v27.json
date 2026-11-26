@@ -1,0 +1,757 @@
+{
+  "notes": [
+    "Design study only, not a gameplay simulation.",
+    "Inspiration: existing v26 proposed rules; safe search and supports; target sanity 6; free rearrangement.",
+    "Growth: target sanity 2/3, safe search; fixed background while completing one grower; minimizes expected completion cost; no discount or income reinvestment.",
+    "Growth fullCost includes whole extra support purchase, even if reusable afterwards: conservative project accounting, not a global optimum.",
+    "No additional generic time/risk surcharge: already included in portfolio difference.",
+    "Capital and search examples are explicit scenarios, not calibrated universal prices."
+  ],
+  "inspiration": [
+    {
+      "n": 3,
+      "empty": 0,
+      "cost": 7.75,
+      "delta": 0,
+      "nights": 3,
+      "days": 2,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 3,
+      "empty": 1,
+      "cost": 7.75,
+      "delta": 0,
+      "nights": 3,
+      "days": 2,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 3,
+      "empty": 2,
+      "cost": 7.75,
+      "delta": 0,
+      "nights": 3,
+      "days": 2,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 3,
+      "empty": 3,
+      "cost": 7.75,
+      "delta": 0,
+      "nights": 3,
+      "days": 2,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 3,
+      "empty": 4,
+      "cost": 7.75,
+      "delta": 0,
+      "nights": 3,
+      "days": 2,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 3,
+      "empty": 5,
+      "cost": null,
+      "delta": null,
+      "nights": null,
+      "days": null,
+      "support4": null,
+      "support8": null
+    },
+    {
+      "n": 5,
+      "empty": 0,
+      "cost": 9.472222222222221,
+      "delta": 0,
+      "nights": 3,
+      "days": 3,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 5,
+      "empty": 1,
+      "cost": 9.472222222222221,
+      "delta": 0,
+      "nights": 3,
+      "days": 3,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 5,
+      "empty": 2,
+      "cost": 9.472222222222221,
+      "delta": 0,
+      "nights": 3,
+      "days": 3,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 5,
+      "empty": 3,
+      "cost": 9.472222222222221,
+      "delta": 0,
+      "nights": 3,
+      "days": 3,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 5,
+      "empty": 4,
+      "cost": 9.472222222222221,
+      "delta": 0,
+      "nights": 3,
+      "days": 3,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 5,
+      "empty": 5,
+      "cost": null,
+      "delta": null,
+      "nights": null,
+      "days": null,
+      "support4": null,
+      "support8": null
+    },
+    {
+      "n": 7,
+      "empty": 0,
+      "cost": 11.930555555555554,
+      "delta": 0,
+      "nights": 3,
+      "days": 4,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 7,
+      "empty": 1,
+      "cost": 11.930555555555554,
+      "delta": 0,
+      "nights": 3,
+      "days": 4,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 7,
+      "empty": 2,
+      "cost": 11.930555555555554,
+      "delta": 0,
+      "nights": 3,
+      "days": 4,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 7,
+      "empty": 3,
+      "cost": 11.930555555555554,
+      "delta": 0,
+      "nights": 3,
+      "days": 4,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 7,
+      "empty": 4,
+      "cost": 11.930555555555554,
+      "delta": 0,
+      "nights": 3,
+      "days": 4,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 7,
+      "empty": 5,
+      "cost": null,
+      "delta": null,
+      "nights": null,
+      "days": null,
+      "support4": null,
+      "support8": null
+    },
+    {
+      "n": 9,
+      "empty": 0,
+      "cost": 14.777777777777777,
+      "delta": 0,
+      "nights": 5,
+      "days": 4,
+      "support4": 4,
+      "support8": 0
+    },
+    {
+      "n": 9,
+      "empty": 1,
+      "cost": 14.777777777777777,
+      "delta": 0,
+      "nights": 5,
+      "days": 4,
+      "support4": 4,
+      "support8": 0
+    },
+    {
+      "n": 9,
+      "empty": 2,
+      "cost": 14.777777777777777,
+      "delta": 0,
+      "nights": 5,
+      "days": 4,
+      "support4": 4,
+      "support8": 0
+    },
+    {
+      "n": 9,
+      "empty": 3,
+      "cost": 15.583333333333334,
+      "delta": 0.8055555555555571,
+      "nights": 3,
+      "days": 5,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 9,
+      "empty": 4,
+      "cost": 15.583333333333334,
+      "delta": 0.8055555555555571,
+      "nights": 3,
+      "days": 5,
+      "support4": 3,
+      "support8": 0
+    },
+    {
+      "n": 9,
+      "empty": 5,
+      "cost": null,
+      "delta": null,
+      "nights": null,
+      "days": null,
+      "support4": null,
+      "support8": null
+    }
+  ],
+  "growth": [
+    {
+      "n": 2,
+      "target": 2,
+      "id": "G1",
+      "success": 0.8333333333333334,
+      "weeks": 2.4,
+      "weeklyCost": 1,
+      "upfront": 2,
+      "fullCost": 4.4,
+      "finalCash": 0,
+      "days": 1,
+      "placement": [
+        {
+          "id": "G1",
+          "sunday": 0,
+          "nights": 0,
+          "work": 1,
+          "expectedExecutions": 0.8333333333333334
+        },
+        {
+          "id": "Q",
+          "sunday": 1,
+          "nights": 0,
+          "work": 0,
+          "expectedExecutions": 1
+        },
+        {
+          "id": "R",
+          "sunday": 0,
+          "nights": 1,
+          "work": 1,
+          "expectedExecutions": 1.8333333333333335
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "target": 2,
+      "id": "G2",
+      "success": 0.8055555555555556,
+      "weeks": 3.7241379310344827,
+      "weeklyCost": 1.6666666666666665,
+      "upfront": 2,
+      "fullCost": 7.206896551724137,
+      "finalCash": 1,
+      "days": 2,
+      "placement": [
+        {
+          "id": "G2",
+          "sunday": 0,
+          "nights": 0,
+          "work": 1,
+          "expectedExecutions": 0.8055555555555556
+        },
+        {
+          "id": "Q",
+          "sunday": 1,
+          "nights": 0,
+          "work": 0,
+          "expectedExecutions": 1
+        },
+        {
+          "id": "R",
+          "sunday": 0,
+          "nights": 0,
+          "work": 2,
+          "expectedExecutions": 1.6111111111111112
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "target": 2,
+      "id": "G1",
+      "success": 0.8055555555555556,
+      "weeks": 2.4827586206896552,
+      "weeklyCost": 1,
+      "upfront": 2,
+      "fullCost": 4.482758620689655,
+      "finalCash": 0,
+      "days": 2,
+      "placement": [
+        {
+          "id": "G1",
+          "sunday": 0,
+          "nights": 0,
+          "work": 1,
+          "expectedExecutions": 0.8055555555555556
+        },
+        {
+          "id": "Q",
+          "sunday": 1,
+          "nights": 0,
+          "work": 0,
+          "expectedExecutions": 1
+        },
+        {
+          "id": "R",
+          "sunday": 0,
+          "nights": 1,
+          "work": 3,
+          "expectedExecutions": 3.416666666666667
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "target": 2,
+      "id": "G2",
+      "success": 0.7685185185185185,
+      "weeks": 3.9036144578313254,
+      "weeklyCost": 2.027777777777778,
+      "upfront": 2,
+      "fullCost": 8.91566265060241,
+      "finalCash": 1,
+      "days": 3,
+      "placement": [
+        {
+          "id": "G2",
+          "sunday": 0,
+          "nights": 0,
+          "work": 1,
+          "expectedExecutions": 0.7685185185185185
+        },
+        {
+          "id": "Q",
+          "sunday": 1,
+          "nights": 0,
+          "work": 0,
+          "expectedExecutions": 1
+        },
+        {
+          "id": "R",
+          "sunday": 0,
+          "nights": 0,
+          "work": 4,
+          "expectedExecutions": 3.074074074074074
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "target": 2,
+      "id": "G1",
+      "success": 0.7685185185185185,
+      "weeks": 2.602409638554217,
+      "weeklyCost": 1,
+      "upfront": 2,
+      "fullCost": 4.602409638554217,
+      "finalCash": 0,
+      "days": 3,
+      "placement": [
+        {
+          "id": "G1",
+          "sunday": 0,
+          "nights": 0,
+          "work": 1,
+          "expectedExecutions": 0.7685185185185185
+        },
+        {
+          "id": "Q",
+          "sunday": 1,
+          "nights": 0,
+          "work": 0,
+          "expectedExecutions": 1
+        },
+        {
+          "id": "R",
+          "sunday": 0,
+          "nights": 1,
+          "work": 5,
+          "expectedExecutions": 4.842592592592593
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "target": 2,
+      "id": "G2",
+      "success": 0.7175925925925927,
+      "weeks": 4.180645161290322,
+      "weeklyCost": 2.61111111111111,
+      "upfront": 2,
+      "fullCost": 11.916129032258057,
+      "finalCash": 1,
+      "days": 4,
+      "placement": [
+        {
+          "id": "G2",
+          "sunday": 0,
+          "nights": 0,
+          "work": 1,
+          "expectedExecutions": 0.7175925925925927
+        },
+        {
+          "id": "Q",
+          "sunday": 1,
+          "nights": 0,
+          "work": 0,
+          "expectedExecutions": 1
+        },
+        {
+          "id": "R",
+          "sunday": 0,
+          "nights": 0,
+          "work": 6,
+          "expectedExecutions": 4.305555555555556
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "target": 3,
+      "id": "G1",
+      "success": 0.8055555555555556,
+      "weeks": 2.4827586206896552,
+      "weeklyCost": 1.1666666666666665,
+      "upfront": 2,
+      "fullCost": 4.896551724137931,
+      "finalCash": 0,
+      "days": 2,
+      "placement": [
+        {
+          "id": "G1",
+          "sunday": 0,
+          "nights": 0,
+          "work": 1,
+          "expectedExecutions": 0.8055555555555556
+        },
+        {
+          "id": "Q",
+          "sunday": 1,
+          "nights": 0,
+          "work": 0,
+          "expectedExecutions": 1
+        },
+        {
+          "id": "R",
+          "sunday": 0,
+          "nights": 0,
+          "work": 2,
+          "expectedExecutions": 1.6111111111111112
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "target": 3,
+      "id": "G2",
+      "success": 0.8055555555555556,
+      "weeks": 3.7241379310344827,
+      "weeklyCost": 3.166666666666667,
+      "upfront": 5,
+      "fullCost": 15.793103448275865,
+      "finalCash": 1,
+      "days": 2,
+      "placement": [
+        {
+          "id": "G2",
+          "sunday": 0,
+          "nights": 0,
+          "work": 1,
+          "expectedExecutions": 0.8055555555555556
+        },
+        {
+          "id": "Q",
+          "sunday": 1,
+          "nights": 0,
+          "work": 0,
+          "expectedExecutions": 1
+        },
+        {
+          "id": "R",
+          "sunday": 0,
+          "nights": 0,
+          "work": 2,
+          "expectedExecutions": 1.6111111111111112
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "target": 3,
+      "id": "G1",
+      "success": 0.7685185185185185,
+      "weeks": 2.602409638554217,
+      "weeklyCost": 1.4444444444444446,
+      "upfront": 2,
+      "fullCost": 5.759036144578314,
+      "finalCash": 0,
+      "days": 3,
+      "placement": [
+        {
+          "id": "G1",
+          "sunday": 0,
+          "nights": 0,
+          "work": 1,
+          "expectedExecutions": 0.7685185185185185
+        },
+        {
+          "id": "Q",
+          "sunday": 1,
+          "nights": 0,
+          "work": 0,
+          "expectedExecutions": 1
+        },
+        {
+          "id": "R",
+          "sunday": 0,
+          "nights": 0,
+          "work": 4,
+          "expectedExecutions": 3.074074074074074
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "target": 3,
+      "id": "G2",
+      "success": 0.7685185185185185,
+      "weeks": 3.9036144578313254,
+      "weeklyCost": 3.444444444444445,
+      "upfront": 5,
+      "fullCost": 17.445783132530124,
+      "finalCash": 1,
+      "days": 3,
+      "placement": [
+        {
+          "id": "G2",
+          "sunday": 0,
+          "nights": 0,
+          "work": 1,
+          "expectedExecutions": 0.7685185185185185
+        },
+        {
+          "id": "Q",
+          "sunday": 1,
+          "nights": 0,
+          "work": 0,
+          "expectedExecutions": 1
+        },
+        {
+          "id": "R",
+          "sunday": 0,
+          "nights": 0,
+          "work": 4,
+          "expectedExecutions": 3.074074074074074
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "target": 3,
+      "id": "G1",
+      "success": 0.7175925925925927,
+      "weeks": 2.787096774193548,
+      "weeklyCost": 1.9166666666666652,
+      "upfront": 2,
+      "fullCost": 7.341935483870963,
+      "finalCash": 0,
+      "days": 4,
+      "placement": [
+        {
+          "id": "G1",
+          "sunday": 0,
+          "nights": 0,
+          "work": 1,
+          "expectedExecutions": 0.7175925925925927
+        },
+        {
+          "id": "Q",
+          "sunday": 1,
+          "nights": 0,
+          "work": 0,
+          "expectedExecutions": 1
+        },
+        {
+          "id": "R",
+          "sunday": 0,
+          "nights": 0,
+          "work": 6,
+          "expectedExecutions": 4.305555555555556
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "target": 3,
+      "id": "G2",
+      "success": 0.7175925925925927,
+      "weeks": 4.180645161290322,
+      "weeklyCost": 3.916666666666665,
+      "upfront": 5,
+      "fullCost": 20.374193548387087,
+      "finalCash": 1,
+      "days": 4,
+      "placement": [
+        {
+          "id": "G2",
+          "sunday": 0,
+          "nights": 0,
+          "work": 1,
+          "expectedExecutions": 0.7175925925925927
+        },
+        {
+          "id": "Q",
+          "sunday": 1,
+          "nights": 0,
+          "work": 0,
+          "expectedExecutions": 1
+        },
+        {
+          "id": "R",
+          "sunday": 0,
+          "nights": 0,
+          "work": 6,
+          "expectedExecutions": 4.305555555555556
+        }
+      ]
+    }
+  ],
+  "capital": [
+    {
+      "locked": 3,
+      "freeCashPerWeek": 1,
+      "missedWeeks": 3,
+      "lostNet": 3,
+      "weeklyCost": 1,
+      "lambda": 0.3333333333333333
+    },
+    {
+      "locked": 3,
+      "freeCashPerWeek": 2,
+      "missedWeeks": 2,
+      "lostNet": 2,
+      "weeklyCost": 0.6666666666666666,
+      "lambda": 0.2222222222222222
+    },
+    {
+      "locked": 3,
+      "freeCashPerWeek": 3,
+      "missedWeeks": 1,
+      "lostNet": 1,
+      "weeklyCost": 0.3333333333333333,
+      "lambda": 0.1111111111111111
+    },
+    {
+      "locked": 3,
+      "spareCashAfterLock": 3,
+      "missedWeeks": 0,
+      "lostNet": 0,
+      "weeklyCost": 0,
+      "lambda": 0
+    }
+  ],
+  "search": [
+    {
+      "deck": 40,
+      "targets": 4,
+      "draw": 3,
+      "hit": 0.2773279352226721,
+      "grossOpportunity": 0.4159919028340081
+    },
+    {
+      "deck": 40,
+      "targets": 8,
+      "draw": 3,
+      "hit": 0.49797570850202433,
+      "grossOpportunity": 0.7469635627530364
+    },
+    {
+      "deck": 40,
+      "targets": 12,
+      "draw": 3,
+      "hit": 0.668421052631579,
+      "grossOpportunity": 1.0026315789473685
+    }
+  ],
+  "checkRisk": [
+    {
+      "days": 1,
+      "q": 0.16666666666666666
+    },
+    {
+      "days": 2,
+      "q": 0.19444444444444445
+    },
+    {
+      "days": 3,
+      "q": 0.2314814814814815
+    },
+    {
+      "days": 4,
+      "q": 0.28240740740740733
+    },
+    {
+      "days": 5,
+      "q": 0.3549382716049383
+    },
+    {
+      "days": 6,
+      "q": 0.4624485596707819
+    }
+  ]
+}

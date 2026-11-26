@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>交互回归场景</title>
+<button data-s="cash">现金逃离</button><button data-s="reserved">待买区</button><button data-s="tuesday">周二待买</button><button data-s="summary">周末结果</button><button data-s="schedule">日程操作</button><button data-s="target">相邻目标</button><button data-s="victory">逃离纪念</button>
+<button data-s="event">事件揭露</button><button data-s="bonus">奖金揭露</button><button data-s="team">团建揭露</button><script type="module">
+import {make,rig,finish} from '/tmp/ui-helpers.js';
+import * as E from '/src/engine.js';
+import {EVENTS} from '/src/cards.js';
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{
+ const g=make(),p=g.players[0];p.money=13;
+ if(['event','bonus','team'].includes(b.dataset.s)){const ev=EVENTS.find(e=>b.dataset.s==='event'?e.wellbeing?.effect==='hand':e.kind===b.dataset.s);g.inspection={...ev,rolls:[],times:[],blockedTimes:ev.blockedTimes.map(([day,period])=>({day,period}))};g.eventRevealPending=true;}
+ if(b.dataset.s==='cash'){g.config.startSanity=6;p.money=47;E.syncSanity(g,p);finish(g);}
+ if(b.dataset.s==='tuesday')g.day=1;
+ if(['reserved','tuesday'].includes(b.dataset.s))p.reserved={uid:'reserved-report',type:'W06'};
+ if(b.dataset.s==='schedule'){rig(g,p,[['B06',3,0],['A06',3,1]]);g.day=2;g.turn=0;}
+ if(b.dataset.s==='target'){rig(g,p,[['B06',3,0],['A06',3,1]]);g.phase='resolving';g.opportunity={stage:'v32',player:0,uid:p.cards[0].uid};}
+ if(['summary','victory'].includes(b.dataset.s)){rig(g,p,[['B06',3,0],['A06',3,1]]);finish(g);while(g.opportunity){E.chooseActivity(g,g.opportunity.player,{target:p.cards[1].uid});E.resolveAll(g);}}
+ if(b.dataset.s==='victory'){p.income=10;p.sanity=6;g.escapeDecisions[0]=true;g.config.startSanity=6;}
+ localStorage.setItem('escape-velocity-ui-regression',JSON.stringify(g));location.href='/tmp/ui-demo.html';
+};
+</script>
+
+
+
+

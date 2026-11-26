@@ -1,3 +1,4 @@
+import {ROUTES} from './routes.js';
 // Shared by the browser editor and the local write API. No game state is edited here.
 export const clone = value => JSON.parse(JSON.stringify(value));
 export const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
@@ -33,22 +34,22 @@ export function validatePool(pool) {
  for(const c of pool.cards){
   if(!common(c))continue; const name=c.name||c.id;
   for(const key of Object.keys(c))if(!fields.has(key))fail(name,`当前引擎不支持字段 ${key}`);
-  if(!['W','A','B','C'].includes(c.route))fail(name,'流派须为 W / A / B / C');
+  if(!['W','A','B','C'].includes(c.route))fail(name,'流派须为履职、创意、技术或商业');
   if(![4,8].includes(c.hours))fail(name,'时长仅支持 4h / 8h');
   if(c.copies!==4)fail(name,'活动牌固定每种 4 张');
   if(!['repeat','growth','once'].includes(c.kind))fail(name,'持久度无效');
   for(const key of numbers)if(c[key]!==undefined)integer(c[key],name,key,0,['minSanity','maxSanity','stress','support','lowSanityAt'].includes(key)?10:99);
   integer(c.price,name,'价格');
   for(const key of booleans)if(c[key]!==undefined&&typeof c[key]!=='boolean')fail(name,`${key}须为布尔值`);
-  if(typeof c.requires!=='string'||!/^[WABC]{0,12}$/.test(c.requires))fail(name,'技能只接受 W / A / B / C');
-  else for(const r of 'WABC')if([...c.requires].filter(x=>x===r).length>pool.cards.filter(x=>x?.route===r&&x.kind==='growth').length)fail(name,`${r} 技能门槛超过该流派成长牌种数`);
-  if((c.minSanity||0)>(c.maxSanity??10))fail(name,'理智下限不能高于上限');
-  if(c.stress&&c.support)fail(name,'理智影响用正负单一数值，不同时填写压力和支持');
+  if(typeof c.requires!=='string'||!/^[WABC]{0,12}$/.test(c.requires))fail(name,'请选择有效的归档流派和数量');
+  else for(const r of 'WABC')if([...c.requires].filter(x=>x===r).length>pool.cards.filter(x=>x?.route===r&&x.kind==='growth').reduce((n,c)=>n+(c.copies||0),0))fail(name,`${ROUTES[r].name}归档门槛超过该流派实体牌总数`);
+  if((c.minSanity||0)>(c.maxSanity??10))fail(name,'排程余量下限不能高于上限');
+  if(c.stress&&c.support)fail(name,'排程余量影响用正负单一数值，不同时填写压力和支持');
   for(const [key,allowed] of [['cost',['money']],['gain',['profit','cash','salary']]]){
    if(!object(c[key])){fail(name,`${key}须为对象`);continue;}
    for(const [k,v] of Object.entries(c[key])){if(!allowed.includes(k))fail(name,`不支持 ${key}.${k}`);integer(v,name,`${key}.${k}`);}
   }
-  if(pool.rulesVersion===31&&c.kind==='growth'&&(![2,3].includes(c.progress)||!(c.cost?.money>0)||!(c.minSanity>0)))fail(name,'成长牌需要 2/3 次进度、执行费和正理智门槛');
+  if(pool.rulesVersion===31&&c.kind==='growth'&&(![2,3].includes(c.progress)||!(c.cost?.money>0)||!(c.minSanity>0)))fail(name,'成长牌需要 2/3 次进度、执行费和正排程余量门槛');
   if(c.kind==='growth'&&(!Number.isInteger(c.progress)||c.progress<1||c.progress>12))fail(name,'归档需要1–12次进度');
   if(c.mechanic!==undefined){
    const m=c.mechanic;
@@ -64,23 +65,23 @@ export function validatePool(pool) {
     }
     if(m.focus!==undefined){
      const f=m.focus;
-     if(!object(f))fail(name,'高理智奖励须为对象');
+     if(!object(f))fail(name,'高排程余量奖励须为对象');
      else{
-      integer(f.min,name,'高理智门槛',1,10);
-      for(const k of Object.keys(f))if(!['min','profit','cash','look','belowBonus','reroll'].includes(k))fail(name,'未知高理智奖励 '+k);
+      integer(f.min,name,'高排程余量门槛',1,10);
+      for(const k of Object.keys(f))if(!['min','profit','cash','look','belowBonus','reroll'].includes(k))fail(name,'未知高排程余量奖励 '+k);
       for(const k of ['profit','cash','look','belowBonus'])if(f[k]!==undefined)integer(f[k],name,'focus.'+k,1,k==='look'?12:10);
       if(f.reroll!==undefined&&typeof f.reroll!=='boolean')fail(name,'重掷须为布尔值');
       if(f.reroll&&!c.dice)fail(name,'重掷需要收益骰');
       if(f.look&&!c.opportunity)fail(name,'看牌奖励需要过牌效果');
       if(f.belowBonus&&!m.belowBonus)fail(name,'下邻奖励需要基础下邻效果');
-      if(f.profit&&!(c.gain?.profit||c.dice?.resource==='profit'||m.agent||m.artist||m.capital||c.maturation))fail(name,'副业奖励需要基础副业效果');
-      if(c.kind!=='repeat')fail(name,'高理智奖励当前仅用于多次活动');
+      if(f.profit&&!(c.gain?.profit||c.dice?.resource==='profit'||m.agent||m.artist||m.capital||c.maturation))fail(name,'活动营收奖励需要基础活动营收效果');
+      if(c.kind!=='repeat')fail(name,'高排程余量奖励当前仅用于多次活动');
      }
     }
     for(const k of numeric)if(m[k]!==undefined&&!(k==='artist'&&['onePerNight','all'].includes(m[k])))integer(m[k],name,'mechanic.'+k,1,k==='generate'?7:20);
     for(const k of flags)if(m[k]!==undefined&&typeof m[k]!=='boolean')fail(name,k+'须为布尔值');
     if((m.fullSale||m.autoRestock)&&!m.capital)fail(name,'出货或自动补货需要货品容量');
-    if(m.automatedLook&&(!m.focusDraw||c.opportunity))fail(name,'自动选牌需要高理智抽牌，不能叠加其他找牌');
+    if(m.automatedLook&&(!m.focusDraw||c.opportunity))fail(name,'自动选牌需要高排程余量抽牌，不能叠加其他找牌');
     for(const k of tokens)if(m[k]!==undefined&&!['inspiration','principal','duty','auto'].includes(m[k]))fail(name,k+'指示物无效');
     if(m.completion!==undefined){
      if(!object(m.completion))fail(name,'完成奖励须为对象');
@@ -102,7 +103,7 @@ export function validatePool(pool) {
       if(m.trade.own&&!m.capital)fail(name,'自身出货需要货品容量');
      }
     }
-    if(m.hire&&(!(c.hireFee>0)||c.kind!=='growth'||c.opportunity||m.spend||m.trade||m.completion))fail(name,'招募需要归档进度及招聘费，不能叠加其他选择或完成奖励');
+    if(m.hire&&(!(c.hireFee>0)||c.kind!=='growth'||c.opportunity||m.spend||m.trade||Object.keys(m.completion||{}).some(k=>k!=='cash')))fail(name,'招募需要归档进度及招聘费，不能叠加其他选择，完成奖励仅支持固定资金');
     if(m.advanceCash&&(!m.trade||m.trade.mode!=='buy'||!(c.gain?.cash>0)))fail(name,'预付收益只支持本次现金进货');
     if([m.artist,m.agent,m.capital,c.maturation].filter(Boolean).length>1)fail(name,'只能选一种动态收入机制');
     if(m.rightAuto&&m.belowBonus)fail(name,'每次只支持一种相邻目标');
@@ -146,28 +147,30 @@ export function validatePool(pool) {
   if(c.condition){
    if(!['lowSanity','inspiration','professional','capitalJob'].includes(c.condition))fail(name,'条件收益类型无效');
    integer(c.conditionalBonus,name,'条件奖励');
-   if(c.condition==='lowSanity')integer(c.lowSanityAt,name,'低理智门槛',0,10);
+   if(c.condition==='lowSanity')integer(c.lowSanityAt,name,'低排程余量门槛',0,10);
    if(c.condition==='inspiration')integer(c.inspirationBonusAt,name,'灵感门槛',1,7);
   }
  }
  for(const c of pool.events){
   if(!common(c))continue;const name=c.name||c.id;
-  for(const k of Object.keys(c))if(!['id','name','copies','inspectionCount','blocked','cash','temporaryWeekend','wellbeing'].includes(k))fail(name,`未知事件字段 ${k}`);
+  for(const k of Object.keys(c))if(!['id','name','copies','inspectionCount','blocked','cash','temporaryWeekend','wellbeing','effect','timing','text'].includes(k))fail(name,`未知事件字段 ${k}`);
+  if(c.effect&&!['inspection','night','wellbeing','sunday','bonus','intern','news','dinner','rain','ai','frontdesk','screenshot','tea'].includes(c.effect))fail(name,'未知事件效果');
+  if(c.effect&&!['reveal','settlement'].includes(c.timing))fail(name,'事件须注明生效时点');
   if(c.wellbeing!==undefined){
    const r=c.wellbeing;
-   if(!object(r))fail(name,'理智事件须为对象');
+   if(!object(r))fail(name,'排程余量事件须为对象');
    else{
-    integer(r.max,name,'事件理智上限',0,3);
-    if(!['hospital','hand','withdraw','discard'].includes(r.effect))fail(name,'未知理智惩罚');
-    if(r.effect==='discard'&&r.max!==0)fail(name,'永久弃置日程仅限理智0');
-    if(Object.keys(r).some(k=>!['max','effect'].includes(k)))fail(name,'未知理智事件字段');
+    integer(r.max,name,'事件排程余量上限',0,3);
+    if(!['hospital','hand','withdraw','discard','discardAny'].includes(r.effect))fail(name,'未知排程余量惩罚');
+    if(['discard','discardAny'].includes(r.effect)&&r.max!==0)fail(name,'永久弃置日程仅限排程余量0');
+    if(Object.keys(r).some(k=>!['max','effect'].includes(k)))fail(name,'未知排程余量事件字段');
    }
   }
   integer(c.copies,name,'张数',1,20);integer(c.inspectionCount??0,name,'查岗轮数',0,6);
   if(c.cash!==undefined)integer(c.cash,name,'奖金');
   if(c.temporaryWeekend!==undefined&&typeof c.temporaryWeekend!=='boolean')fail(name,'双休须为布尔值');
   if(c.blocked&&(!object(c.blocked)||c.blocked.day!==7||!['am','pm'].includes(c.blocked.slot)))fail(name,'当前团建支持周日上午/下午');
-  if([!!c.inspectionCount,!!c.blocked,!!c.cash,!!c.temporaryWeekend].filter(Boolean).length!==1)fail(name,'每张事件须选择一个效果');
+  if(!c.effect&&[!!c.inspectionCount,!!c.blocked,!!c.cash,!!c.temporaryWeekend].filter(Boolean).length!==1)fail(name,'每张事件须选择一个效果');
  }
  return errors;
 }

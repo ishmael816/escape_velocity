@@ -1,0 +1,206 @@
+{
+  "source": "dda84103ae6d043eab3bc7e44f3c8cf171b6051f",
+  "preparedBoards": [
+    {
+      "name": "A double publication",
+      "skills": "AA",
+      "plan": [
+        [
+          "A-H",
+          6
+        ],
+        [
+          "A-H",
+          0
+        ],
+        [
+          "A-M",
+          1
+        ]
+      ],
+      "quiet": {
+        "income": 10,
+        "sanity": 7
+      },
+      "price": 15,
+      "capital": 0,
+      "upkeep": 0,
+      "survival": [
+        {
+          "checks": 0,
+          "pass": 1,
+          "total": 1
+        },
+        {
+          "checks": 1,
+          "pass": 4,
+          "total": 6
+        },
+        {
+          "checks": 2,
+          "pass": 16,
+          "total": 36
+        },
+        {
+          "checks": 3,
+          "pass": 64,
+          "total": 216
+        }
+      ]
+    },
+    {
+      "name": "B double subscription",
+      "skills": "BB",
+      "plan": [
+        [
+          "B-H",
+          0
+        ],
+        [
+          "B-H",
+          1
+        ],
+        [
+          "B-S",
+          6
+        ]
+      ],
+      "quiet": {
+        "income": 10,
+        "sanity": 6
+      },
+      "price": 14,
+      "capital": 0,
+      "upkeep": 1,
+      "survival": [
+        {
+          "checks": 0,
+          "pass": 1,
+          "total": 1
+        },
+        {
+          "checks": 1,
+          "pass": 4,
+          "total": 6
+        },
+        {
+          "checks": 2,
+          "pass": 16,
+          "total": 36
+        },
+        {
+          "checks": 3,
+          "pass": 64,
+          "total": 216
+        }
+      ]
+    },
+    {
+      "name": "C double brand, night support",
+      "skills": "CC",
+      "plan": [
+        [
+          "C-H",
+          6
+        ],
+        [
+          "C-H",
+          0
+        ],
+        [
+          "B-S",
+          1,
+          2
+        ]
+      ],
+      "quiet": {
+        "income": 10,
+        "sanity": 6
+      },
+      "price": 12,
+      "capital": 8,
+      "upkeep": 1,
+      "survival": [
+        {
+          "checks": 0,
+          "pass": 1,
+          "total": 1
+        },
+        {
+          "checks": 1,
+          "pass": 5,
+          "total": 6
+        },
+        {
+          "checks": 2,
+          "pass": 25,
+          "total": 36
+        },
+        {
+          "checks": 3,
+          "pass": 125,
+          "total": 216
+        }
+      ]
+    },
+    {
+      "name": "W double training, night support",
+      "skills": "WW",
+      "plan": [
+        [
+          "W-H",
+          6
+        ],
+        [
+          "W-H",
+          0
+        ],
+        [
+          "W-M",
+          1
+        ],
+        [
+          "B-S",
+          2,
+          2
+        ]
+      ],
+      "quiet": {
+        "income": 10,
+        "sanity": 6
+      },
+      "price": 15,
+      "capital": 0,
+      "upkeep": 1,
+      "survival": [
+        {
+          "checks": 0,
+          "pass": 1,
+          "total": 1
+        },
+        {
+          "checks": 1,
+          "pass": 4,
+          "total": 6
+        },
+        {
+          "checks": 2,
+          "pass": 16,
+          "total": 36
+        },
+        {
+          "checks": 3,
+          "pass": 64,
+          "total": 216
+        }
+      ]
+    }
+  ],
+  "careerOpening": {
+    "assumptions": "favourable offers; quiet week; actual purchases and scheduling; three copies from shared finite supply",
+    "actions": 6,
+    "income": 0,
+    "sanity": 0,
+    "cash": 14
+  }
+}

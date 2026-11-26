@@ -1,0 +1,176 @@
+{
+  "note": "Heuristic bots verify legal progress, not human enjoyment, route balance or playtime. No fixed week cap exists in the game; 35 weeks is the test watchdog.",
+  "games": [
+    {
+      "starterActivity": "nap",
+      "playerCount": 2,
+      "seed": 7,
+      "ended": true,
+      "weeks": 9,
+      "escapeWeeks": [
+        9,
+        null
+      ],
+      "averageSlots": 8.9,
+      "maxSlots": 13,
+      "income": [
+        10,
+        4
+      ]
+    },
+    {
+      "starterActivity": "nap",
+      "playerCount": 2,
+      "seed": 42,
+      "ended": true,
+      "weeks": 13,
+      "escapeWeeks": [
+        13,
+        null
+      ],
+      "averageSlots": 10.1,
+      "maxSlots": 15,
+      "income": [
+        10,
+        4
+      ]
+    },
+    {
+      "starterActivity": "nap",
+      "playerCount": 2,
+      "seed": 20261009,
+      "ended": true,
+      "weeks": 8,
+      "escapeWeeks": [
+        8,
+        null
+      ],
+      "averageSlots": 7.3,
+      "maxSlots": 10,
+      "income": [
+        10,
+        5
+      ]
+    },
+    {
+      "starterActivity": "nap",
+      "playerCount": 3,
+      "seed": 7,
+      "ended": false,
+      "weeks": 35,
+      "escapeWeeks": [
+        null,
+        null,
+        13
+      ],
+      "averageSlots": 11,
+      "maxSlots": 15,
+      "income": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "starterActivity": "nap",
+      "playerCount": 3,
+      "seed": 42,
+      "ended": false,
+      "weeks": 35,
+      "escapeWeeks": [
+        12,
+        null,
+        null
+      ],
+      "averageSlots": 8.1,
+      "maxSlots": 10,
+      "income": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "starterActivity": "nap",
+      "playerCount": 3,
+      "seed": 20261009,
+      "ended": false,
+      "weeks": 35,
+      "escapeWeeks": [
+        null,
+        null,
+        14
+      ],
+      "averageSlots": 8.2,
+      "maxSlots": 12,
+      "income": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "starterActivity": "nap",
+      "playerCount": 4,
+      "seed": 7,
+      "ended": false,
+      "weeks": 35,
+      "escapeWeeks": [
+        null,
+        null,
+        6,
+        null
+      ],
+      "averageSlots": 11.9,
+      "maxSlots": 15,
+      "income": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "starterActivity": "nap",
+      "playerCount": 4,
+      "seed": 42,
+      "ended": false,
+      "weeks": 35,
+      "escapeWeeks": [
+        null,
+        null,
+        13,
+        15
+      ],
+      "averageSlots": 12.2,
+      "maxSlots": 14,
+      "income": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "starterActivity": "nap",
+      "playerCount": 4,
+      "seed": 20261009,
+      "ended": false,
+      "weeks": 35,
+      "escapeWeeks": [
+        14,
+        8,
+        null,
+        null
+      ],
+      "averageSlots": 12.2,
+      "maxSlots": 17,
+      "income": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -75,17 +75,17 @@ test('painting spends one inspiration for a 50 percent four-cash bonus, never ex
  }
 });
 
-test('12 physical events preserve 8 inspections, five conditional risks, one permanent loss at zero',()=>{
+test('21 physical events include 11 inspections, three sanity risks and one permanent loss at zero',()=>{
  const sum=f=>pool.events.filter(f).reduce((n,e)=>n+e.copies,0);
- assert.equal(sum(()=>true),12);assert.equal(sum(e=>e.inspectionCount),8);assert.equal(sum(e=>e.wellbeing),5);
- assert.equal(sum(e=>e.wellbeing?.effect==='discard'),1);assert.equal(pool.events.find(e=>e.wellbeing?.effect==='discard').wellbeing.max,0);
+ assert.equal(sum(()=>true),21);assert.equal(sum(e=>e.inspectionCount),11);assert.equal(sum(e=>e.wellbeing),3);
+ assert.equal(sum(e=>e.wellbeing?.effect==='discardAny'),1);assert.equal(pool.events.find(e=>e.wellbeing?.effect==='discardAny').wellbeing.max,0);
 });
-test('event eligibility uses paid support after inspection; no repeated risk checks',()=>{
+test('event eligibility uses placement sanity; later fee failure never repeats risk checks',()=>{
  const g=board(3,[['W10',6]]),p=g.players[0];add(g,p,'A06');risk(g,'hand',3);
  lock(g);E.rollInspections(g);assert.equal(g.opportunity,null);assert.equal(p.sanity,5);
  const before=structuredClone(g);E.rollInspections(g);assert.deepEqual(g,before);
  const h=board(3,[['W10',6]]);h.players[0].money=0;add(h,h.players[0],'A06');risk(h,'hand',3);
- lock(h);E.rollInspections(h);assert.equal(h.opportunity.stage,'wellbeing');assert.equal(h.opportunity.sanity,3);
+ lock(h);E.rollInspections(h);assert.equal(h.opportunity,null);assert.equal(h.players[0].sanity,5);E.resolveAll(h);assert.equal(h.players[0].sanity,3);assert.equal(h.opportunity,null);
 });
 test('discard choices are atomic, resumable, cannot skip, and process multiple players once',()=>{
  let g=board(2,[]);for(const p of g.players)add(g,p,'A06');risk(g,'hand');lock(g);E.rollInspections(g);
@@ -109,10 +109,10 @@ test('zero-sanity discard removes one board card and clears markers; no eligible
  assert(!p.cards.includes(c));assert.equal(p.principal,2);assert.equal(c.progress,undefined);assert.equal(c.auto,undefined);assert(g.discard[8].includes(c));
  const h=board(0,[]);risk(h,'discard',0);drain(h);assert.equal(h.opportunity,null);
 });
-test('hospital pauses all periods, refunds paused support, preserves progress and charges no fine',()=>{
+test('hospital pauses all periods, waives paused support, preserves progress and charges no fine',()=>{
  const g=board(0,[['B02',0],['W10',0,1],['A06',0,2]]),p=g.players[0];p.freeDays=[0];p.cards[0].progress=1;
  risk(g,'hospital');g.diceRandom=seedFor([1,2]);lock(g);E.rollInspections(g);
- assert.equal(p.hospitalDay,0);assert.equal(p.money,60);assert.equal(p.supports[0].active,false);assert.equal(p.sanity,0);
+ assert.equal(p.hospitalDay,0);assert.equal(p.money,60);assert.equal(p.supports[0].active,true);assert.equal(p.sanity,1);
  drain(g);assert.equal(p.money,63);assert.equal(p.income,0);assert.equal(p.caught,0);assert.equal(p.cards[0].progress,1);assert.equal(p.cards.length,3);
 });
 test('hospital pauses an 8h card exactly once, does not leak to next week, and ignores retired seats',()=>{

@@ -1,0 +1,37 @@
+{"n":2,"seed":7,"week":6,"ended":true}
+{"n":2,"seed":42,"week":9,"ended":true}
+{"n":2,"seed":20261009,"week":8,"ended":true}
+{"n":2,"seed":1,"week":7,"ended":true}
+{"n":2,"seed":2,"week":8,"ended":true}
+{"n":2,"seed":3,"week":8,"ended":true}
+{"n":2,"seed":4,"week":9,"ended":true}
+{"n":2,"seed":5,"week":7,"ended":true}
+{"n":2,"seed":6,"week":7,"ended":true}
+{"n":2,"seed":8,"week":8,"ended":true}
+{"n":2,"seed":9,"week":6,"ended":true}
+{"n":2,"seed":10,"week":7,"ended":true}
+{"n":3,"seed":7,"week":6,"ended":true}
+{"n":3,"seed":42,"week":7,"ended":true}
+{"n":3,"seed":20261009,"week":9,"ended":true}
+{"n":3,"seed":1,"week":8,"ended":true}
+{"n":3,"seed":2,"week":7,"ended":true}
+{"n":3,"seed":3,"week":8,"ended":true}
+{"n":3,"seed":4,"week":8,"ended":true}
+{"n":3,"seed":5,"week":7,"ended":true}
+{"n":3,"seed":6,"week":8,"ended":true}
+{"n":3,"seed":8,"week":8,"ended":true}
+{"n":3,"seed":9,"week":10,"ended":true}
+{"n":3,"seed":10,"week":8,"ended":true}
+{"n":4,"seed":7,"week":8,"ended":true}
+{"n":4,"seed":42,"week":9,"ended":true}
+file:///E:/Projects/escape_velocity/tmp/probe-bot-loop.mjs:8
+   if(++turns>1000){fs.writeFileSync('tmp/stuck-bot-budget.json',JSON.stringify(g,null,2));throw Error(JSON.stringify({n,seed,week:g.week,day:g.day,buyer:E.activeBuyer(g),logs:g.logs.slice(-12)}));}
+                                                                                                 ^
+
+Error: {"n":4,"seed":20261009,"week":8,"day":4,"buyer":2,"logs":[{"week":8,"day":4,"player":2,"text":"调整「手作放松」→ 周六夜晚","tone":"normal","slot":null},{"week":8,"day":4,"player":2,"text":"调整「手作放松」→ 周五夜晚","tone":"normal","slot":null},{"week":8,"day":4,"player":2,"text":"调整「手作放松」→ 周六夜晚","tone":"normal","slot":null},{"week":8,"day":4,"player":2,"text":"调整「手作放松」→ 周五夜晚","tone":"normal","slot":null},{"week":8,"day":4,"player":2,"text":"调整「手作放松」→ 周六夜晚","tone":"normal","slot":null},{"week":8,"day":4,"player":2,"text":"调整「手作放松」→ 周五夜晚","tone":"normal","slot":null},{"week":8,"day":4,"player":2,"text":"调整「手作放松」→ 周六夜晚","tone":"normal","slot":null},{"week":8,"day":4,"player":2,"text":"调整「手作放松」→ 周五夜晚","tone":"normal","slot":null},{"week":8,"day":4,"player":2,"text":"调整「手作放松」→ 周六夜晚","tone":"normal","slot":null},{"week":8,"day":4,"player":2,"text":"调整「手作放松」→ 周五夜晚","tone":"normal","slot":null},{"week":8,"day":4,"player":2,"text":"调整「手作放松」→ 周六夜晚","tone":"normal","slot":null},{"week":8,"day":4,"player":2,"text":"调整「手作放松」→ 周五夜晚","tone":"normal","slot":null}]}
+    at file:///E:/Projects/escape_velocity/tmp/probe-bot-loop.mjs:8:98
+    at ModuleJob.run (node:internal/modules/esm/module_job:413:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:660:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.13.0
