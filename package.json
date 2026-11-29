@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/generate-v31.mjs --check && node scripts/build-static.mjs",
+    "build": "node scripts/generate-v31.mjs --check && node scripts/build-static.mjs && node scripts/build-card-review.mjs --web",
     "generate": "node scripts/generate-v31.mjs",
     "check:cards": "node scripts/generate-v31.mjs --check",
     "dev": "node server.mjs",

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逃逸计划 · 卡牌批注</title><!-- STYLE --></head><body>
+<header class="mast"><strong class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="9"/><ellipse cx="18" cy="18" rx="18" ry="5" transform="rotate(-38 18 18)"/></svg>逃逸计划</strong><h1>卡牌批注</h1><button id="export">导出批注</button></header>
+<main>
+<aside id="library"><div class="shelf"><h2>卡池</h2><span id="total"></span></div>
+<input id="search" type="search" aria-label="搜索牌名" placeholder="搜索牌名…">
+<div class="filters"><select id="group" aria-label="牌类或流派"><option value="">全部卡牌</option><optgroup label="牌类"><option>Ⅰ级活动</option><option>Ⅱ级交付</option><option>公共委托</option><option>查岗</option></optgroup><optgroup label="流派"><option>矿工</option><option>歌者</option><option>炉匠</option><option>掮客</option></optgroup></select><select id="scope" aria-label="筛选批注"><option value="">全部状态</option><option>待审</option><option>需修改</option><option>保留</option></select></div>
+<nav id="list" aria-label="选牌"></nav></aside>
+<section class="desk" aria-label="牌面"><div class="deskbar"><span id="position"></span><button id="drawer" aria-expanded="false" aria-controls="library">选牌</button></div>
+<div class="stage"><div id="art"></div></div>
+<div class="pager"><button id="previous">上一张</button><button id="next">下一张</button></div></section>
+<section class="notes" aria-label="批注编辑"><span id="kind"></span><h2 id="name"></h2>
+<p id="reading"></p><div id="details"></div>
+<fieldset><legend>审阅结论</legend><div class="choices"><label><input type="radio" name="verdict" value="待审"><span>待审</span></label><label><input type="radio" name="verdict" value="需修改"><span>需修改</span></label><label><input type="radio" name="verdict" value="保留"><span>保留</span></label></div></fieldset>
+<label class="noteLabel" for="note">我的批注</label><textarea id="note" rows="6" placeholder="记下问题或想试的改法…"></textarea>
+<div class="foot"><span id="saved" role="status"></span><span id="progress"></span></div><progress id="bar" aria-label="审阅进度"></progress></section>
+</main><!-- APP --></body></html>

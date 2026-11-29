@@ -12,7 +12,8 @@ const server = http.createServer(async (request, response) => {
   try {
     const url = new URL(request.url, 'http://localhost');
     if(url.pathname === '/api/cardpool') { await studioApi(request,response); return; }
-    const requested = decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname);
+    const aliases = { '/': '/index.html', '/card-review.html': '/output/拼接卡牌物料/卡牌批注.html' };
+    const requested = decodeURIComponent(aliases[url.pathname] ?? url.pathname);
     const filename = path.resolve(root, '.' + requested);
     const relative = path.relative(root, filename);
     if (relative.startsWith('..') || path.isAbsolute(relative) || relative.startsWith('.') || relative.includes('node_modules')) {
