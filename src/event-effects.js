@@ -1,12 +1,14 @@
 import {trackScores,trackTier,immuneTo} from './score-tracks.js';
+import {currentCommission,canClaim,claimCommission,commissionOptions} from './public-commissions.js';
 import {getCard,ROUTES,slotLabel} from './cards.js';
 import {playingPlayers,eventFor,findPlacement,coveredSlots,workType,skillCounts,returnToHand,recycle,shuffle,log} from './engine.js';
 
 export function upgradeEvents(g){
- if(g.eventModel==='flavor-v1')return;
+ const model=g.config.edition==='splice'?'public-commissions-v1':'flavor-v1';
+ if(g.eventModel===model)return;
  // Preserve the current week's revealed event and any choice in progress.
  // The next draw uses the new pool rather than reinterpreting old indices.
- g.inspectionDeck=[];g.inspectionDiscard=[];g.eventModel='flavor-v1';
+ g.inspectionDeck=[];g.inspectionDiscard=[];g.eventModel=model;
 }
 
 export function eventPaused(g,p,c,s){
@@ -39,6 +41,10 @@ export function beginEvents(g,timing){
  const order=Array.from({length:g.players.length},(_,i)=>g.players[(g.first+i)%g.players.length]).filter(p=>!p.escaped);
  g.eventQueue??=[];
  for(const p of order){
+  if(timing==='commission'){
+   if(canClaim(g,p))g.eventQueue.push({player:p.id,effect:'commission',source:currentCommission(g).name});
+   continue;
+  }
   const e=eventFor(g,p),effect=e.effect;
   if(timing==='reveal'&&p.healthDrawWeek!==g.week){
    p.healthDrawWeek=g.week;
@@ -70,6 +76,7 @@ export function continueEvents(g){
 }
 export function eventOptions(g){
  const q=g.opportunity,p=g.players[q.player];
+ if(q.effect==='commission')return [...commissionOptions(g,p),{value:null,label:'本周跳过'}];
  if(q.effect==='intern')return [{value:'yes',label:'支付2资金，抽1张履职I级牌'},{value:null,label:'不参加'}];
  if(q.effect==='draw-route')return availableRoutes(g).map(r=>({value:r,label:ROUTES[r].name+' · '+(q.drawCount>1?'看'+q.drawCount+'选1':'抽1张')}));
  if(q.effect==='draw-card'&&q.reserve)return [...q.options.map(c=>({value:c.uid,label:'待购 · '+getCard(c).name+' '+getCard(c).price.money+'元',card:c})),{value:null,label:'跳过'}];
@@ -81,6 +88,7 @@ export function eventOptions(g){
 export function chooseEvent(g,id,value){
  const q=g.opportunity,p=g.players[id];
  if(q?.stage!=='event'||q.player!==id||!eventOptions(g).some(x=>x.value===value))throw Error('请选择当前事件的有效选项。');
+ if(q.effect==='commission'&&value!==null){const choice=commissionOptions(g,p).find(o=>o.value===value);claimCommission(g,p,value);log(g,p,'完成公共委托「'+q.source+'」：'+choice.label,'progress');}
  if(q.effect==='intern'&&value==='yes'){if(p.money<2)throw Error('资金不足。');const cards=drawRoute(g,'W',1);if(!cards.length)throw Error('履职牌堆已空。');p.money-=2;p.cards.push(...cards);log(g,p,q.source+'：资金 −2，取得「'+getCard(cards[0]).name+'」。');}
  if(q.effect==='draw-route'){
   const options=drawRoute(g,value,q.drawCount);

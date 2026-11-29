@@ -1,6 +1,6 @@
 # 逃离工位 · 网页试玩版
 
-当前 Demo 为 v0.37 双轨拼接版。玩家可阅读 [A4 游戏说明书](output/pdf/rulebook-v0.37.pdf) 或 [文字版](docs/rulebook-v0.37.md)。
+当前 Demo 为 v0.37 双轨拼接版。玩家可阅读 [A4 游戏说明书](output/pdf/rulebook-v0.37.pdf) 或 [文字版](docs/rulebook-v0.37.md)。[事件牌 A4 裁切版](output/pdf/events-v0.37.pdf)含 9 张查岗和 6 张公共委托。
 
 ## v0.36 历史说明
 

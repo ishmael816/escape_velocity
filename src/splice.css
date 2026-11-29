@@ -1,10 +1,12 @@
 .splice-copy{order:3;min-width:0;padding:4px 6px;color:#303d34;font-size:11px;line-height:1.4}
 .splice-copy span,.splice-copy small{display:block}
+.splice-delivery{display:grid;justify-items:start;gap:2px;margin-top:.35em}
+.splice-delivery svg{display:block;width:100%;max-width:9em;height:auto}
 .splice-copy small{color:#5e584c;font-variant-numeric:tabular-nums}
-.splice-socket{display:flex;align-items:center;justify-content:center;gap:3px;color:var(--socket);font-size:10px;font-weight:700;line-height:1.2}
-.splice-socket::before{content:"";width:12px;height:6px;background:var(--socket)}
-.splice-socket.upper{order:-1}.splice-socket.upper::before{border-radius:0 0 8px 8px}
-.splice-socket.lower{order:8}.splice-socket.lower::before{border-radius:8px 8px 0 0}
+.marker-icon{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.2em}
+.splice-socket{display:flex;justify-content:flex-end;padding-right:4px;line-height:0}
+.splice-socket .marker-icon{width:clamp(26px,33%,52px);height:auto;aspect-ratio:2;background:#fff9ec}
+.splice-socket.upper{order:-1}.splice-socket.lower{order:8}
 .route-A{--socket:#9d3c43}.route-W{--socket:#4a5a70}.route-B{--socket:#326a45}.route-C{--socket:#815812}
 .scheduled-card .splice-copy{padding:1px 3px;font-size:10px;line-height:1.2}
 .scheduled-card:has(.splice-copy) .scheduled-actions{display:none}
@@ -15,3 +17,5 @@
 .board-stock{overflow-wrap:anywhere}
 @media(max-width:759px){.mini-card .splice-copy{font-size:13px}.simple-app .week-context{flex-basis:100%}}
 
+
+.active-commission{border-inline-start:3px solid #267668;padding:6px 12px;display:grid;gap:3px;color:#223d38;background:#eff5ef}.active-commission small{color:#465c55}

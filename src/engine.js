@@ -5,6 +5,7 @@ import * as Wellbeing from './wellbeing.js';
 import * as V32 from './engine-v32.js';
 import * as Split from './event-split.js';
 import * as Events from './event-effects.js';
+import {spliceEvents} from './public-commissions.js';
 import {CARDS,ADVANCED,SPLICE_CARDS,MARKET_LIMITS,marketLane,DEFAULTS,EVENTS,getCard,slotKey,slotLabel,DAYS,cardCopies,cardPhases,archiveText,ROUTES} from './cards.js';
 import {hours} from './card-visuals.js';
 
@@ -35,7 +36,7 @@ export const coveredSlots=(d,s)=>d.hours===8?[{day:s.day,period:0},{day:s.day,pe
 const resolvingCards=(p,s)=>cardsInSlot(p,s).filter(c=>getCard(c).hours!==8||s.period===1);
 export function findPlacement(p,uid){const key=Object.keys(p.schedule).find(k=>p.schedule[k].includes(uid));return key?{key,day:Number(key[0]),period:Number(key[2])}:null;}
 export const unplacedCards=p=>[...p.cards.filter(c=>!findPlacement(p,c.uid)),...p.skills.filter(c=>!c.delivered&&getCard(c).mechanic?.replay)];
-export function skillCounts(p){const out={W:0,A:0,B:0,C:0};for(const c of p.skills){const r=getCard(c)?.skill;if(r)out[r]++;}return out;}
+export function skillCounts(p){const out={W:0,A:0,B:0,C:0};for(const c of p.skills){const d=getCard(c),r=d?.splice?d.route:d?.skill;if(r)out[r]++;}return out;}
 export function skillMissing(p,d){if(d.skillCount)return Array(Math.max(0,d.skillCount-p.skills.length)).fill('*');const have=skillCounts(p);return [...d.requires||''].filter(r=>--have[r]<0);}
 export const qualified=(p,d)=>!skillMissing(p,d).length;
 export function canBuy(g,p,d,extra=0){
@@ -47,7 +48,7 @@ export function canBuy(g,p,d,extra=0){
 }
 export const nightStress=(g,h)=>h?g.config.nightStress4:0;
 export function sundayStress(g,p,schedule=p.schedule){const planned={...p,schedule};return slotHours(planned,{day:6,period:0})+slotHours(planned,{day:6,period:1})>=8?(g.config.sundayStress??1):0;}
-function scheduleStress(g,p,schedule=p.schedule){let n=sundayStress(g,p,schedule);for(const [key,uids]of Object.entries(schedule)){const defs=uids.map(uid=>getCard(cardAt(p,uid))).filter(Boolean);n+=defs.reduce((sum,d)=>sum+(d.stress||0),0);if(key.endsWith('-2'))n+=nightStress(g,occupiedHours(defs));}return n;}
+function scheduleStress(g,p,schedule=p.schedule){let n=sundayStress(g,p,schedule);for(const [key,uids]of Object.entries(schedule)){const defs=uids.map(uid=>getCard(cardAt(p,uid))).filter(Boolean);n+=defs.reduce((sum,d)=>sum+(d.stress||0),0);if(key.endsWith('-2')&&!defs.some(d=>d.job==='freeNight'))n+=nightStress(g,occupiedHours(defs));}return n;}
 // Sanity is a placement effect. Fees are paid when each activity executes;
 // an unaffordable repeat activity returns to hand and loses its placement effect.
 export function supportPlan(g,p,schedule=p.schedule){
@@ -80,7 +81,12 @@ export const eventFor=(g,p)=>g.eventOverrides?.[p.id]||g.inspection;
 export const eventBlocksSlot=(g,p,s)=>!p.escaped&&!immuneTo(p,'blocked')&&(eventFor(g,p).blockedTimes||[]).some(t=>slotKey(t)===slotKey(s));
 export const inspected=(g,p,s)=>!!workType(p,s)&&(g.inspection.playerTimes?.[p.id]||g.inspection.times||[]).some(t=>slotKey(t)===slotKey(s));
 export function protectedActivity(p,c,s){return !!p.inspectionProtected?.includes(c.uid)||p.protectedSlot===slotKey(s)&&(p.protectedUid!==undefined?p.protectedUid:cardsInSlot(p,s).find(x=>getCard(x).hours<=4&&!getCard(x).professional)?.uid)===c.uid;}
-function inspectionProtection(g,p,c,s){return g.inspectionResolved&&p.inspectionProtected?p.inspectionProtected.includes(c.uid):protectedActivity(p,c,s);}
+function inspectionProtection(g,p,c,s){
+ if(getCard(c).job==='soloSafety'&&s.period!==2){
+  const alone=g.phase==='resolving'&&p.commissionWeek?.week===g.week&&p.lockedDaytime?p.lockedDaytime[s.day]===1:!cardsInSlot(p,{day:s.day,period:1-s.period}).length;
+  if(alone)return true;
+ }
+ return g.inspectionResolved&&p.inspectionProtected?p.inspectionProtected.includes(c.uid):protectedActivity(p,c,s);}
 function caughtByInspection(g,p,c,s){return !getCard(c).professional&&coveredSlots(getCard(c),s).some(t=>inspected(g,p,t)&&!inspectionProtection(g,p,c,t));}
 export function activityDanger(g,p,c,s){if(Wellbeing.hospitalPaused(g,p,c,s)||Events.eventPaused(g,p,c,s))return true;const d=getCard(c);return coveredSlots(d,s).some(t=>eventBlocksSlot(g,p,t)||(!d.professional&&inspected(g,p,t)&&!inspectionProtection(g,p,c,t)));}
 
@@ -211,8 +217,15 @@ function resetExecution(p){p.salaryAdvance=0;for(const c of p.cards){delete c.we
 function startWeek(g){
  g.eventStages={};g.eventQueue=[];for(const p of g.players)p.eventPaused=[];
  g.phase='planning';g.weekendReserve=null;g.day=0;g.turn=0;g.actionCount=0;g.dayPasses=0;g.endedByPass=false;g.timeline=[];g.cursor=0;g.resolutionQueue=null;g.inspectionResolved=false;g.wellbeingQueue=[];g.marketRefresh=null;g.marketProtected=[];g.mondayMarketBought=false;g.mondayRefreshOffered=false;g.eventOverrides={};g.eventSplitQueue=null;g.eventSplitDone=false;g.dutyAwards=[];g.dutyProtectionQueue=[];g.pendingInspectionCare=false;
- if(!g.inspectionDeck.length){g.inspectionDeck=shuffle(g,EVENTS.map((_,i)=>i));g.inspectionDiscard=[];}
- const index=g.inspectionDeck.pop();g.inspectionDiscard.push(index);const e=EVENTS[index];g.freightPrice=2+index%3;g.inspection={...e,times:[],rolls:[],blockedTimes:(e.blockedTimes||[]).map(([day,period])=>({day,period}))};
+ Events.upgradeEvents(g);
+ const pool=g.config.edition==='splice'?spliceEvents:EVENTS;
+ if(!g.inspectionDeck.length){g.inspectionDeck=shuffle(g,pool.map((_,i)=>i).filter(i=>i!==g.publicCommission?.index));g.inspectionDiscard=[];}
+ const index=g.inspectionDeck.pop(),e=pool[index];
+ if(e.kind==='commission'){
+  if(g.publicCommission)g.inspectionDiscard.push(g.publicCommission.index);
+  g.publicCommission={index,cardId:e.id,claimed:[]};
+ }else g.inspectionDiscard.push(index);
+ g.freightPrice=e.freightPrice??(2+index%3);g.inspection={...e,times:[],rolls:[],blockedTimes:(e.blockedTimes||[]).map(([day,period])=>({day,period}))};
  for(const p of playingPlayers(g)){if(p.weekendFrom&&p.weekendFrom<=g.week)p.weekend=true;p.tempWeekend=e.kind==='weekend';resetExecution(p);p.caught=0;p.protectedSlot=null;delete p.protectedUid;delete p.inspectionProtected;p.protectionChosen=false;p.actedThisWeek=false;p.emptyNights=null;p.emptyNightSlots=[];clearOccupiedInspiration(p);syncSanity(g,p);}
  log(g,null,`公开本周事件「${e.name}」：${e.text}`,'inspection');
  Events.beginEvents(g,'reveal');
@@ -421,7 +434,7 @@ export function rollInspections(g){
  g.inspection.playerTimes=Object.fromEntries(players.map(p=>[p.id,[...hit[p.id]].flatMap(day=>[0,1].map(period=>({day,period})))]));
  g.inspectionResolved=true;g.diceRolls.push({week:g.week,kind:'inspection',faces:rolls,chains});
  log(g,null,chains.length?'查岗 / 追查：'+chains.map(c=>c.map(x=>x.face+'['+(x.players.map(id=>id+1).join(',')||'落空')+']').join(' → ')).join('；')+'。方括号为被命中的玩家；各自落空或重复后退出，每轮最多追查一次。':'本周无查岗骰。','dice');
- for(const p of players.filter(p=>p.tokens))for(const c of p.cards){const s=findPlacement(p,c.uid);if(c.brace&&s&&caughtByInspection(g,p,c,s)&&!coveredSlots(getCard(c),s).some(t=>eventBlocksSlot(g,p,t))&&!Events.eventPaused(g,p,c,s)){delete c.brace;c.bracedWeek=g.week;p.inspectionProtected.push(c.uid);log(g,p,getCard(c).name+'消耗支护，抵挡查岗。','progress');}}
+ for(const p of players.filter(p=>p.tokens))for(const c of p.cards){const s=findPlacement(p,c.uid);if(c.brace&&s&&caughtByInspection(g,p,c,s)&&!coveredSlots(getCard(c),s).some(t=>eventBlocksSlot(g,p,t))&&!Events.eventPaused(g,p,c,s)){delete c.brace;c.bracedWeek=g.week;p.inspectionProtected.push(c.uid);log(g,p,getCard(c).name+'消耗头盔，抵挡查岗。','progress');}}
  g.dutyProtectionQueue=players.map(p=>({player:p.id,targets:p.cards.filter(c=>{const s=findPlacement(p,c.uid);return s&&caughtByInspection(g,p,c,s)&&!coveredSlots(getCard(c),s).some(t=>eventBlocksSlot(g,p,t));}).map(c=>c.uid)}));
  g.pendingInspectionCare=true;V32.beginDutyChoice(g);if(!g.opportunity)finishInspectionCare(g);return rolls;
 }
@@ -497,6 +510,9 @@ function resolveSlot(g,p,s,onlyUid){for(const c of resolvingCards(p,s).filter(c=
  const d=getCard(c),coverage=coveredSlots(d,s),incoming=p.pendingBoost;p.pendingBoost=null;
  if(coverage.some(t=>eventBlocksSlot(g,p,t))){log(g,p,`${slotLabel(s)} · ${d.name}：团建占用，暂停保留。`,'warning',s);continue;}
  const caught=caughtByInspection(g,p,c,s);
+ if(caught&&d.job==='buySafety'&&p.money>=1&&!g.previewMode){
+  g.opportunity={stage:'splice',player:p.id,uid:c.uid,effect:'rescue',source:d.name,options:[{value:'pay',label:'付1金币，照常执行'}]};continue;
+ }
  if(caught){p.caught++;log(g,p,`${slotLabel(s)} · ${d.name}：摸鱼抓包，本周结算暂停，不罚现金，排程余量影响保留。`,'caught',s);continue;}
  resolveActivity(g,p,s,c,incoming);
 }}
@@ -513,7 +529,7 @@ export function step(g){
   while(g.resolutionQueue.length&&!g.opportunity){const task=g.resolutionQueue.shift();resolveSlot(g,g.players[task.player],s,task.uid);}
   if(g.opportunity)return s;
  }
- g.resolutionQueue=null;g.cursor++;
+ g.resolutionQueue=null;if(s)g.cursor++;
  V32.beginDutyChoice(g);if(g.cursor>=g.timeline.length&&!g.opportunity)finishWeek(g);
  return s;
 }
@@ -606,7 +622,7 @@ export function botOpportunity(g){
  if(g.opportunity?.stage==='event')return Events.botEvent(g);
  const q=g.opportunity;if(!q||!g.players[q.player].bot)return;
  const p=g.players[q.player];
- if(q.stage==='splice'){chooseActivity(g,p.id,(q.effect==='sale'?q.options.at(-1):q.options[0]).value);return;}
+ if(q.stage==='splice'){chooseActivity(g,p.id,(['sale','basic-sale','basic-closeMine'].includes(q.effect)?q.options.at(-1):q.options[0]).value);return;}
  if(q.stage==='event-split'){chooseActivity(g,p.id,q.options[0].inspectionCount<q.options[1].inspectionCount?0:1);return;}
  if(q.stage==='duty'){chooseActivity(g,p.id,null);return;}
  if(q.stage==='wellbeing'){const candidates=Wellbeing.wellbeingCandidates(g,p.id,q.effect).sort((a,b)=>botValue(g,p,a)-botValue(g,p,b));chooseActivity(g,p.id,candidates[0]?.uid);return;}
@@ -632,7 +648,9 @@ function endResources(g,p){
  p.settlement={week:g.week,sideIncome:p.income,cashProfit,activityMoney,otherIncome:other,salary,eventMoney,dividend,total};
  log(g,p,`本周活动营收 ${p.income}；活动资金 ${activityMoney} 已逐张到账；现在领取工资 ${salary}＋事件 ${eventMoney}＋信用分红 ${dividend}。本周收入合计 ${total}。`,'income');
 }
-function finishWeek(g){for(const p of playingPlayers(g))endResources(g,p);g.history.push({week:g.week,actions:g.actionCount,steps:g.timeline.length,event:g.inspection.name,inspectionRolls:[...g.inspection.rolls||[]],players:g.players.map(p=>({id:p.id,scores:trackScores(p),income:p.income,money:p.money,sanity:p.sanity,skills:skillCounts(p),caught:p.caught,escaped:p.escaped,escapedWeek:p.escapedWeek}))});g.phase='escape';g.escapeDecisions={};for(const p of turnOrder(g)){if(!eligible(g,p))g.escapeDecisions[p.id]=false;for(const draft of [...p.drafts])openDraft(g,p.id,draft.id);}}
+function finishWeek(g){
+ if(g.publicCommission){Events.beginEvents(g,'commission');if(g.opportunity)return;}
+ for(const p of playingPlayers(g))endResources(g,p);g.history.push({week:g.week,actions:g.actionCount,steps:g.timeline.length,event:g.inspection.name,inspectionRolls:[...g.inspection.rolls||[]],players:g.players.map(p=>({id:p.id,scores:trackScores(p),income:p.income,money:p.money,sanity:p.sanity,skills:skillCounts(p),caught:p.caught,escaped:p.escaped,escapedWeek:p.escapedWeek}))});g.phase='escape';g.escapeDecisions={};for(const p of turnOrder(g)){if(!eligible(g,p))g.escapeDecisions[p.id]=false;for(const draft of [...p.drafts])openDraft(g,p.id,draft.id);}}
 export function openDraft(g,id,draftId){if(g.phase!=='escape'||g.players[id].escaped)throw Error('周末未逃离玩家才能抽选。');const p=g.players[id],draft=p.drafts.find(d=>d.id===draftId);if(!draft||draft.options)throw Error('候选已经揭晓。');draft.options=[];const seen=new Set([...p.cards,...p.drafts.flatMap(d=>d.options||[])].map(c=>c.type));for(const deck of Object.values(g.decks))for(let i=deck.length-1;i>=0&&draft.options.length<2;i--){const c=deck[i],d=getCard(c);if(d.tier==='advanced'&&(draft.pool==='any'||d.route===draft.pool)&&!seen.has(c.type)){draft.options.push(...deck.splice(i,1));seen.add(c.type);}}if(!draft.options.length){p.drafts=p.drafts.filter(d=>d.id!==draftId);p.money+=1;log(g,p,'未亮出的牌中没有符合条件的高级牌，补偿 1 资金。');}}
 export function chooseAdvanced(g,id,draftId,uid){if(g.phase!=='escape'||g.players[id].escaped)throw Error('周末未逃离玩家才能选牌。');const p=g.players[id],draft=p.drafts.find(d=>d.id===draftId),c=draft?.options?.find(x=>x.uid===uid);if(!c)throw Error('请选择候选牌。');p.cards.push(c);for(const other of draft.options.filter(x=>x.uid!==uid))g.decks[marketLane(getCard(other))].unshift(other);p.drafts=p.drafts.filter(d=>d.id!==draftId);log(g,p,`取得「${getCard(c).name}」。`,'unlock');}
 export const escapeCashTarget=g=>g.config.escapeCash??50;
@@ -652,7 +670,7 @@ export function closeWeek(g){
  g.week++;g.first=(g.first+1)%g.players.length;g.first=turnOrder(g)[0].id;startWeek(g);
 }
 // Public preview never reads the random stream or predicts hidden inspection dates.
-export function preview(g,id){const retired=g.players[id];if(retired.escaped)return {income:retired.income,money:retired.money,sanity:retired.sanity,inspiration:inspirationCount(retired),warnings:[],incomeLow:retired.income,incomeHigh:retired.income,uncertain:false,retired:true};const run=mode=>{const clone=structuredClone(g),p=clone.players[id];clone.logs=[];clone.previewMode=mode;clone.inspection.times=[];clone.inspection.playerTimes={};clone.phase='resolving';delete p.supportWeek;resetExecution(p);for(const c of p.cards)delete c.lastExecutedWeek;p.emptyNightSlots=Array.from({length:7},(_,day)=>day+'-2').filter(key=>!cardsInSlot(p,key).length);p.emptyNights=p.emptyNightSlots.length;settleSupport(clone,p);for(const s of slots())resolveSlot(clone,p,s);if(clone.inspection.wellbeing)log(clone,p,'试算未扣除精神状态事件造成的停工、撤回或弃牌损失；按周初预告安排。','warning');endResources(clone,p);return {income:p.income,money:p.money,sanity:p.sanity,inspiration:inspirationCount(p),warnings:clone.logs.filter(l=>l.tone==='warning')};};const low=run('low'),high=run('high');return {...high,incomeLow:low.income,incomeHigh:high.income,uncertain:!!g.inspection.inspectionCount||!!g.inspection.wellbeing||g.players[id].cards.some(c=>findPlacement(g.players[id],c.uid)&&(getCard(c).dice||getCard(c).opportunity||getCard(c).hireFee||getCard(c).inspirationGenerate||getCard(c).handDiscardBonus||getCard(c).mechanic?.eventSplit||getCard(c).mechanic?.salaryDice||getCard(c).mechanic?.inspirationDice||getCard(c).mechanic?.focusDraw))};}
+export function preview(g,id){const retired=g.players[id];if(retired.escaped)return {income:retired.income,money:retired.money,sanity:retired.sanity,inspiration:inspirationCount(retired),warnings:[],incomeLow:retired.income,incomeHigh:retired.income,uncertain:false,retired:true};const run=mode=>{const clone=structuredClone(g),p=clone.players[id];clone.logs=[];clone.previewMode=mode;clone.inspection.times=[];clone.inspection.playerTimes={};clone.phase='resolving';if(p.tokens)Splice.snapshotSchedule(clone,p);delete p.supportWeek;resetExecution(p);for(const c of p.cards)delete c.lastExecutedWeek;p.emptyNightSlots=Array.from({length:7},(_,day)=>day+'-2').filter(key=>!cardsInSlot(p,key).length);p.emptyNights=p.emptyNightSlots.length;settleSupport(clone,p);for(const s of slots())resolveSlot(clone,p,s);if(clone.inspection.wellbeing)log(clone,p,'试算未扣除精神状态事件造成的停工、撤回或弃牌损失；按周初预告安排。','warning');endResources(clone,p);return {income:p.income,money:p.money,sanity:p.sanity,inspiration:inspirationCount(p),warnings:clone.logs.filter(l=>l.tone==='warning')};};const low=run('low'),high=run('high');return {...high,incomeLow:low.income,incomeHigh:high.income,uncertain:!!g.inspection.inspectionCount||!!g.inspection.wellbeing||g.players[id].cards.some(c=>findPlacement(g.players[id],c.uid)&&(getCard(c).dice||getCard(c).opportunity||getCard(c).hireFee||getCard(c).inspirationGenerate||getCard(c).handDiscardBonus||getCard(c).mechanic?.eventSplit||getCard(c).mechanic?.salaryDice||getCard(c).mechanic?.inspirationDice||getCard(c).mechanic?.focusDraw))};}
 
 function expectedIncome(d){return (d.maturation?.mature??d.fixedProfit)+(d.dice?.resource==='profit'?d.dice.faces.reduce((a,b)=>a+b,0)/6:0)+(d.conditionalBonus||0)*.5;}
 function botValue(g,p,c){if(getCard(c).splice)return Splice.botValue(g,p,c);const d=getCard(c),counts=skillCounts(p),missing=skillMissing(p,d).length,ownedCount=p.cards.filter(x=>x.type===c.type).length,owned=ownedCount>0;

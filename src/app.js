@@ -95,7 +95,7 @@ function scheduleCardActions(){
  const p=current(),c=detailUid&&E.cardAt(p,detailUid),slot=c&&E.findPlacement(p,c.uid);
  if(!slot)return '';
  const can=editable(p);
- return `<div class="card-detail-actions"><p>${esc(slotLabel(slot))} · 点击移动后，在日程中选择新位置。</p><div><button data-action="select" data-uid="${c.uid}" ${can&&game.day===2?'':'disabled'}>移动这张牌</button><button data-action="unplace" data-uid="${c.uid}" ${can&&[2,3,4].includes(game.day)?'':'disabled'}>撤回手牌</button>${can&&game.day===2&&p.tokens.W&&!c.brace&&slot.period<2?'<button data-action="install" data-kind="W" data-uid="'+c.uid+'">装支护</button>':''}${can&&game.day===2&&p.tokens.B&&!c.weld&&getCard(c).hours===4?'<button data-action="install" data-kind="B" data-uid="'+c.uid+'">装焊件</button>':''}${c.uiTargetChoice?`<button data-action="forget-target" data-uid="${c.uid}">取消沿用目标，下次询问</button>`:''}</div>${!can||game.day!==2?'<small>周三可移动；周三至周五可撤回，均须轮到你。</small>':''}</div>`;
+ return `<div class="card-detail-actions"><p>${esc(slotLabel(slot))} · 点击移动后，在日程中选择新位置。</p><div><button data-action="select" data-uid="${c.uid}" ${can&&game.day===2?'':'disabled'}>移动这张牌</button><button data-action="unplace" data-uid="${c.uid}" ${can&&[2,3,4].includes(game.day)?'':'disabled'}>撤回手牌</button>${can&&game.day===2&&p.tokens.W&&!c.brace&&slot.period<2?'<button data-action="install" data-kind="W" data-uid="'+c.uid+'">戴头盔</button>':''}${can&&game.day===2&&p.tokens.B&&!c.weld&&getCard(c).hours===4?'<button data-action="install" data-kind="B" data-uid="'+c.uid+'">装零件</button>':''}${c.uiTargetChoice?`<button data-action="forget-target" data-uid="${c.uid}">取消沿用目标，下次询问</button>`:''}</div>${!can||game.day!==2?'<small>周三可移动；周三至周五可撤回，均须轮到你。</small>':''}</div>`;
 }
 function exchangeForm(p){
  const cards=p.cards.map(c=>{
@@ -103,7 +103,7 @@ function exchangeForm(p){
   return '<label><input type="checkbox" name="exchange-card" value="'+esc(c.uid)+'"> '+esc(getCard(c).name)+' · '+(s?slotLabel(s):'手牌')+'</label>';
  }).join('');
  return '<div class="marker-form" id="exchange-form">'+cards+
-  '<label>指示物 <select id="exchange-kind"><option value="inspiration">灵感</option><option value="auto">焊件</option><option value="principal">货箱</option><option value="duty">支护</option></select></label>'+
+  '<label>指示物 <select id="exchange-kind"><option value="inspiration">灵感</option><option value="auto">零件</option><option value="principal">货箱</option><option value="duty">头盔</option></select></label>'+
   '<label>放置位置 <select id="exchange-target"></select></label><button data-action="exchange-confirm" disabled>确认兑换</button></div>';
 }
 function updateExchangeForm(){

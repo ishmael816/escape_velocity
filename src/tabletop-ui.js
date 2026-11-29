@@ -24,7 +24,7 @@ export function mountTabletop(g,p,selected){
  const side=node('div','physical-board-side');
  const stock=node('div','board-stock');stock.textContent=p.tokens?stockText(p):`库存货品 ${p.principal||0} · 自动 ${p.auto||0}　·　履职 ${p.duty||0}`;
  const salary=node('div','board-salary');salary.textContent=`资金 ${p.money}`;
- const archive=node('div','board-archive');archive.textContent=`归档 ${p.skills.length} 张 · 可交付 ${p.skills.filter(c=>!c.delivered).length} 张`;
+ const archive=node('div','board-archive');archive.textContent=`归档 ${p.skills.length} 张 · 未结算 ${p.skills.filter(c=>!c.delivered).length} 张`;
  const reserved=main.querySelector('.reserved-tray');side.append(stock,salary);if(reserved)side.append(reserved);side.append(archive);board.append(side);
  if(p.weekend||p.tempWeekend){const overlay=node('img','saturday-overlay');overlay.src='/assets/tabletop/saturday-'+(p.weekend?'permanent':'temporary')+'.png';overlay.alt=p.weekend?'永久双休':'本周双休';calendar.append(overlay);}
  const hand=main.querySelector('.simple-hand'),drawer=node('section','tabletop-hand-drawer');

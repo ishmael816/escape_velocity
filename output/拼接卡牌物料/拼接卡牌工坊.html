@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逃逸计划 · 拼接卡牌工坊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9ebe6;color:#232824;font:15px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+header{background:#232824;color:#fff9ec;display:flex;align-items:center;justify-content:space-between;padding:14px max(4vw,18px);gap:16px}h1{font-size:19px;letter-spacing:.05em;margin:0}button,input,select,textarea{font:inherit;color:inherit}button,select,input,textarea{border:1px solid #a2a8a0;border-radius:4px;padding:7px 10px;background:#fffefa}button,select{cursor:pointer}button:hover{border-color:#216f60}button.primary{color:white;background:#216f60;border-color:#216f60}
+main{max-width:1020px;margin:24px auto;display:grid;grid-template-columns:1fr 1fr;border:1px solid #bcc1ba;background:#fbfaf5}
+.proof{background-color:#dce1d9;background-image:radial-gradient(#bac1b6 .8px,transparent 1px);background-size:13px 13px;display:grid;place-items:center;padding:24px;align-content:center}
+#preview{width:min(100%,330px);line-height:0;filter:drop-shadow(0 4px 6px #20282427)}#preview.long{width:min(100%,232px)}#preview svg{width:100%;height:auto}
+.editor{padding:24px;min-width:0;display:grid;gap:15px;align-content:start}.line,.actions{display:flex;gap:10px;align-items:flex-end}.line>label{flex:1;min-width:0}label{display:grid;gap:4px;font-size:13px;color:#414941}input,select,textarea{width:100%;min-width:0;color:#232824}textarea{resize:vertical}fieldset{margin:0;padding:0;border:0;display:grid;gap:10px}[hidden]{display:none!important}
+.actions{flex-wrap:wrap}.notice{margin:0;font-size:13px;color:#43534a;min-height:20px}.error{color:#a32928}#printing{display:none}button:disabled{opacity:.55}hr{width:100%;margin:0;border:0;border-top:1px solid #cdd1c8}
+@media(max-width:650px){main{grid-template-columns:1fr;margin:0}.proof{padding:14px}.editor{padding:16px}#preview{width:186px}#preview.long{width:128px}}
+@page{size:A4 portrait;margin:0}@media print{body{background:white}main,header{display:none}#printing{display:block}.sheet{display:block;width:210mm;height:297mm;break-after:page}.sheet:last-child{break-after:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<header><h1>逃逸计划 · 拼接卡牌工坊</h1></header>
+<main><section class="proof" aria-label="牌面预览"><div id="preview"></div></section>
+<section class="editor" aria-label="卡牌编辑">
+<label>选牌<select id="pick"></select></label><hr>
+<div class="line"><label style="flex:2">牌名<input id="name" maxlength="16" required></label><label>流派<select id="faction"></select></label></div>
+<div class="line"><label>买价（元）<input id="price" type="number" min="0" max="99" required></label><label id="progressRow">归档进度<select id="progress"></select></label></div>
+<div class="line"><label>上槽<select id="top"></select></label><label>下槽<select id="bottom"></select></label></div>
+<label>效果<textarea id="effect" rows="2" required></textarea></label>
+<fieldset id="axis"><label>交付材料<textarea id="materials" rows="2" required></textarea></label>
+<div class="line"><label>交付费<input id="fee" type="number" min="0" max="99" required></label><label>轨道<select id="track"><option>星际信用</option><option>精神健康</option></select></label><label>推进<input id="points" type="number" min="1" max="10" required></label></div></fieldset>
+<hr><label>裁切尺寸<select id="size"><option value="47.25" data-height="66">桌测版 · 47.25 × 66 / 132 mm</option><option value="63" data-height="88">原尺寸 · 63 × 88 / 176 mm</option><option value="53" data-height="74">参考版 · 53 × 74 / 148 mm</option></select></label>
+<div class="actions"><button id="one">本牌 PNG</button><button id="all">整套 PNG</button><button class="primary" id="print">A4 打印 / PDF</button></div>
+<div class="actions"><button id="save">保存牌稿</button><button id="load">载入牌稿</button><input type="file" id="upload" accept=".json" hidden></div>
+<p class="notice" id="notice" role="status">修改后可保存副本。打印请选择实际大小（100%）。</p>
+</section></main><div id="printing"></div>
+<script>// Classic script as well as a side-effect module so the offline studio can open from disk.
+globalThis.spliceMarkerArt = {
+  // All four silhouettes share a 64-unit square centred on the trim line.
+  头盔: {color:'#9a4a22', path:'M-26 9C-26-4-20-15-10-19L-9-8H-5L-6-22Q0-25 6-22L5-8H9L10-19C20-15 26-4 26 9ZM-29 12H29V18Q0 26-29 18Z'},
+  灵感: {color:'#883a61', path:'M0-25C-12-25-19-17-19-7C-19 2-11 7-9 14H9C11 7 19 2 19-7C19-17 12-25 0-25ZM-4 9V0L-11-7L-8-10L0-3L8-10L11-7L4 0V9ZM-8 18H8V22H-8ZM-6 25H6Q3 32-3 29Z'},
+  零件: {color:'#14665e', path:'M-14-25H14L29 0L14 25H-14L-29 0ZM11 0A11 11 0 1 0-11 0A11 11 0 1 0 11 0Z'},
+  货箱: {color:'#80511d', path:'M-25-12L0-26L9-21L-16-7ZM-9-3L16-17L25-12L0 2ZM-26-8L-17-3V6L-10 10V1L-2 6V29L-26 15ZM2 6L26-8V15L2 29Z'}
+};
+</script><script>// Shared by the browser demo and the self-contained print studio.
+globalThis.spliceDeliveryArt = (() => {
+  const schools = {
+    矿工: { ink: '#526477', icon: 'M2 10Q11 1 25 6L30 11Q21 8 17 10L9 29L5 27L14 9Q8 7 2 10Z' },
+    歌者: { ink: '#b83b42', icon: 'M20 3v17q0 8-7 9t-6-5q1-6 9-6V5l12-3v7l-8 2Z' },
+    炉匠: { ink: '#207768', icon: 'M13 1h6l1 5 3 1 4-2 4 5-4 4v4l4 4-4 5-4-2-3 1-1 5h-6l-1-5-3-1-4 2-4-5 4-4v-4l-4-4 4-5 4 2 3-1Zm3 9a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z' },
+    掮客: { ink: '#996019', icon: 'M4 10l12-7 12 7v14l-12 7-12-7Zm3 1 9 5 9-5-9-5Zm7 8-7-4v7l7 4Zm4 0v7l7-4v-7Z' }
+  };
+  const ink = '#272b2b', paper = '#fffcf5';
+  function material({field, school}) {
+    const suit = schools[school];
+    const name = (suit ? school : '任意') + (field ? '在场Ⅰ级牌' : '归档牌');
+    const cardBack = `<rect x="6" y="2" width="42" height="66" rx="5" fill="${ink}"/>
+      <rect x="10" y="6" width="34" height="58" rx="2" fill="none" stroke="${paper}" stroke-width="1.8"/>
+      <path fill="${paper}" d="M18 13h18v4h-5v15h5v4H18v-4h5V17h-5z"/>`;
+    const archiveBox = `<g fill="${paper}" stroke="${ink}" stroke-width="3.5" stroke-linejoin="round">
+      <path d="M5 26h44l-3 33H8z"/>
+      <path d="M2 19l8-8h34l8 8v9H2z"/>
+      <path d="M3 19h48" fill="none"/></g>
+      <path d="M20 31h14" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+    const badge = suit ? `<path transform="translate(16 ${field ? 39 : 34}) scale(.70)" fill="${field ? paper : suit.ink}" fill-rule="evenodd" d="${suit.icon}"/>` : '';
+    const drawing = (field ? cardBack : archiveBox) + badge;
+    return `<g role="img" aria-label="${name}"><title>${name}</title>${drawing}</g>`;
+  }
+  function cost(materials,fee) {
+    const plus = x => `<path d="M${x-6} 35h12m-6-6v12" fill="none" stroke="${ink}" stroke-width="3"/>`;
+    return material(materials[0]) + plus(71)
+      + `<g transform="translate(88 0)">${material(materials[1])}</g>` + plus(159)
+      + `<g role="img" aria-label="支付金币${Number(fee)}"><circle cx="196" cy="35" r="19" fill="#e8b84e"/><path d="M187 35h18" stroke="${ink}" stroke-width="4"/><text x="211" y="55" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="${ink}">${Number(fee)}</text></g>`;
+  }
+  return {schools, cost};
+})();
+</script><script>// Shared by the game and the offline print studio.
+globalThis.spliceActivities = [
+  {"id":"W01","job":"reserveMiner","name":"探井取样","faction":"矿工","tier":1,"price":2,"progress":2,"top":"","bottom":"头盔","effect":"归档时，可预留一张市场上的矿工Ⅰ级牌。"},
+  {"id":"W02","job":"wage","name":"支架维护","faction":"矿工","tier":1,"price":3,"progress":0,"top":"","bottom":"","effect":"获得金币2。"},
+  {"id":"W03","job":"buySafety","name":"深井加固班","faction":"矿工","tier":1,"price":2,"progress":2,"top":"","bottom":"","effect":"本牌被查岗暂停时，可付金币1使它本周照常执行。"},
+  {"id":"W04","job":"helmetProgress","name":"矿脉勘测","faction":"矿工","tier":1,"price":2,"progress":2,"top":"头盔","bottom":"","effect":"本牌放有头盔时，额外推进1格。"},
+  {"id":"W05","job":"keepHelmet","name":"井底接班","faction":"矿工","tier":1,"price":2,"progress":3,"top":"灵感","bottom":"头盔","effect":"归档时，将本牌上的头盔收回库存。"},
+  {"id":"W06","job":"soloSafety","name":"坑口巡检","faction":"矿工","tier":1,"price":2,"progress":2,"top":"","bottom":"零件","effect":"本牌独占一个工作日的白天时，免查岗。"},
+  {"id":"W10","job":"eventOrder","name":"矿灯点检","faction":"矿工","tier":1,"price":2,"progress":2,"top":"","bottom":"灵感","effect":"归档时，可看公共事件堆顶2张，自选顺序放回。"},
+  {"id":"W11","job":"wild","name":"井壁测绘","faction":"矿工","tier":1,"price":3,"progress":3,"top":"","bottom":"","effect":"本牌用作在场交付材料时，可视为任意流派。"},
+  {"id":"W12","job":"nightPay","name":"夜班推车","faction":"矿工","tier":1,"price":3,"progress":0,"top":"","bottom":"货箱","effect":"白天获得金币1，夜晚获得金币2。"},
+  {"id":"W13","job":"followingArchive","name":"轨道验收","faction":"矿工","tier":1,"price":2,"progress":2,"top":"零件","bottom":"","effect":"若今天已有你的其他牌归档，本牌额外推进1格。"},
+  {"id":"W15","job":"closeMine","name":"露天采矿","faction":"矿工","tier":1,"price":3,"progress":0,"top":"","bottom":"头盔","effect":"获得金币1，或弃掉本牌获得金币3。"},
+  {"id":"A01","job":"discardProgress","name":"整理歌稿","faction":"歌者","tier":1,"price":2,"progress":2,"top":"灵感","bottom":"","effect":"可弃1张手牌，使本牌额外推进1格。"},
+  {"id":"A02","job":"rehearseOther","name":"改编矿谣","faction":"歌者","tier":1,"price":2,"progress":2,"top":"","bottom":"","effect":"可用1灵感，使另一张在场的可归档牌推进1格。"},
+  {"id":"A03","job":"duet","name":"排演小调","faction":"歌者","tier":1,"price":2,"progress":2,"top":"","bottom":"灵感","effect":"若本牌是今天第二张成功执行的牌，额外推进1格。"},
+  {"id":"A04","job":"minerMaterial","name":"采集乡音","faction":"歌者","tier":1,"price":2,"progress":2,"top":"头盔","bottom":"","effect":"本牌用作在场交付材料时，也可视为矿工牌。"},
+  {"id":"A05","job":"soloPay","name":"矿口说书","faction":"歌者","tier":1,"price":3,"progress":0,"top":"","bottom":"","effect":"若本日只有本牌排入日程，获得金币2。"},
+  {"id":"A06","job":"handDuet","name":"即兴对唱","faction":"歌者","tier":1,"price":3,"progress":3,"top":"灵感","bottom":"货箱","effect":"可弃1张手牌，使另一张在场的可归档Ⅰ级牌推进1格。"},
+  {"id":"A07","job":"quick","name":"街头采风","faction":"歌者","tier":1,"price":3,"progress":1,"top":"","bottom":"","effect":"成功执行即归档。"},
+  {"id":"A10","job":"echo","name":"井下回声","faction":"歌者","tier":1,"price":2,"progress":2,"top":"","bottom":"头盔","effect":"本牌已有进度时，若作为在场材料交付，结算后回到手中。"},
+  {"id":"A11","job":"freeNight","name":"粉笔壁画","faction":"歌者","tier":1,"price":2,"progress":3,"top":"零件","bottom":"","effect":"本牌排在夜晚时，该夜不占排程余量。"},
+  {"id":"A15","job":"streetPay","name":"码头驻唱","faction":"歌者","tier":1,"price":3,"progress":0,"top":"货箱","bottom":"灵感","effect":"获得金币1，若今天已有你的其他流派牌成功执行，改为获得金币2。"},
+  {"id":"B01","job":"weldSelf","name":"学徒锉刀","faction":"炉匠","tier":1,"price":2,"progress":2,"top":"零件","bottom":"","effect":"可将库存里的1个零件装到本牌上。"},
+  {"id":"B02","job":"passWeld","name":"拆旧泵","faction":"炉匠","tier":1,"price":2,"progress":2,"top":"","bottom":"零件","effect":"归档时，可把本牌的零件移给另一张在场Ⅰ级牌。"},
+  {"id":"B03","job":"cheapMaterial","name":"废铁打样","faction":"炉匠","tier":1,"price":2,"progress":2,"top":"","bottom":"","effect":"本牌作为在场材料交付时，这次少付金币1。"},
+  {"id":"B04","job":"weldBelow","name":"炉前试焊","faction":"炉匠","tier":1,"price":2,"progress":2,"top":"","bottom":"头盔","effect":"可把库存里的1个零件装到本牌的下邻Ⅰ级牌上。"},
+  {"id":"B05","job":"flip","name":"活接支架","faction":"炉匠","tier":1,"price":3,"progress":3,"top":"头盔","bottom":"零件","effect":"本周拼接时，可将本牌的上下槽对调使用。"},
+  {"id":"B06","job":"salvage","name":"拆件分类","faction":"炉匠","tier":1,"price":2,"progress":2,"top":"货箱","bottom":"","effect":"归档时，将本牌上剩余的头盔和零件收回库存。"},
+  {"id":"B07","job":"neighborDiscount","name":"仪表校准","faction":"炉匠","tier":1,"price":2,"progress":2,"top":"","bottom":"灵感","effect":"本牌的上邻Ⅱ级牌交付时，少付金币1。"},
+  {"id":"B08","job":"keepPart","name":"二手钻头魔改","faction":"炉匠","tier":1,"price":3,"progress":2,"top":"零件","bottom":"","effect":"用本牌作在场材料交付时，将牌上的零件收回库存。"},
+  {"id":"B11","job":"replace","name":"出炉验货","faction":"炉匠","tier":1,"price":3,"progress":2,"top":"","bottom":"货箱","effect":"归档时，可将手中一张Ⅰ级牌安排到本格。"},
+  {"id":"B13","job":"shiftPart","name":"公共修理台","faction":"炉匠","tier":1,"price":3,"progress":0,"top":"头盔","bottom":"货箱","effect":"可将任一在场Ⅰ级牌上的零件移给另一张在场Ⅰ级牌。"},
+  {"id":"C01","job":"exchange","name":"码头问价","faction":"掮客","tier":1,"price":2,"progress":2,"top":"货箱","bottom":"","effect":"可用一张市场Ⅰ级牌换掉自己待买区的Ⅰ级牌。"},
+  {"id":"C02","job":"barter","name":"样品试卖","faction":"掮客","tier":1,"price":2,"progress":2,"top":"","bottom":"货箱","effect":"可交1箱，从市场拿一张价格为金币2的Ⅰ级牌入手。"},
+  {"id":"C03","job":"sale","name":"星港摆摊","faction":"掮客","tier":1,"price":3,"progress":0,"top":"货箱","bottom":"","effect":"可按本周行情卖出任意数量的货箱。"},
+  {"id":"C04","job":"brokerCargo","name":"紧俏货展柜","faction":"掮客","tier":1,"price":2,"progress":3,"top":"","bottom":"货箱","effect":"归档时，可交1箱，从市场拿一张掮客Ⅰ级牌入手。"},
+  {"id":"C05","job":"manifest","name":"清点舱单","faction":"掮客","tier":1,"price":2,"progress":2,"top":"","bottom":"零件","effect":"若自己的待买区有牌，本牌额外推进1格。"},
+  {"id":"C07","job":"scout","name":"联系货主","faction":"掮客","tier":1,"price":2,"progress":2,"top":"灵感","bottom":"","effect":"归档时，可从一个自选流派的Ⅰ级堆顶看2张并预留其中1张。"},
+  {"id":"C08","job":"bulk","name":"拼单运输","faction":"掮客","tier":1,"price":3,"progress":0,"top":"货箱","bottom":"灵感","effect":"可一次卖恰好2箱，按本周行情收款，整单额外获得金币2。"},
+  {"id":"C09","job":"retail","name":"零散出货","faction":"掮客","tier":1,"price":2,"progress":0,"top":"货箱","bottom":"","effect":"可按本周行情卖1箱，最低卖金币3。"},
+  {"id":"C10","job":"buyReserved","name":"代客采买","faction":"掮客","tier":1,"price":2,"progress":2,"top":"","bottom":"","effect":"可按原价买下自己待买区的一张Ⅰ级牌。"},
+  {"id":"C11","job":"reserveAxis","name":"预订舱位","faction":"掮客","tier":1,"price":2,"progress":2,"top":"","bottom":"头盔","effect":"归档时，可预留一张市场Ⅱ级牌。"},
+];
+</script><script>const printDeck = [
+  ...globalThis.spliceActivities,
+  {"name": "深井联合班", "faction": "矿工", "tier": 2, "price": 4, "top": "", "bottom": "头盔", "effect": "获得金币2。", "materials": "结算矿工归档\n再结算任意归档", "fee": 3, "track": "星际信用", "points": 3},
+  {"name": "矿山救援站", "faction": "矿工", "tier": 2, "price": 4, "top": "", "bottom": "", "effect": "本牌放有头盔时获得金币3，否则获得金币2。", "materials": "结算矿工归档\n弃在场歌者Ⅰ级牌", "fee": 3, "track": "精神健康", "points": 3},
+  {"name": "井口互助社", "faction": "矿工", "tier": 2, "price": 4, "top": "", "bottom": "", "effect": "本牌放有头盔时获得金币3，否则获得金币2。", "materials": "结算矿工归档\n弃在场炉匠Ⅰ级牌", "fee": 3, "track": "精神健康", "points": 3},
+  {"name": "矿区专栏签约", "faction": "歌者", "tier": 2, "price": 4, "top": "", "bottom": "", "effect": "获得金币2。", "materials": "结算歌者归档\n再结算任意归档", "fee": 3, "track": "精神健康", "points": 3},
+  {"name": "坑口巡演", "faction": "歌者", "tier": 2, "price": 4, "top": "", "bottom": "货箱", "effect": "获得金币2，可用1灵感使在场牌推进1格。", "materials": "结算歌者归档\n弃在场掮客Ⅰ级牌", "fee": 3, "track": "星际信用", "points": 3},
+  {"name": "矿脉歌会", "faction": "歌者", "tier": 2, "price": 5, "top": "", "bottom": "灵感", "effect": "获得金币2，可锁1张市场Ⅰ级待购。", "materials": "结算歌者归档\n再结算任意归档", "fee": 3, "track": "精神健康", "points": 3},
+  {"name": "工棚剧场", "faction": "歌者", "tier": 2, "price": 4, "top": "", "bottom": "", "effect": "获得金币2，可用1灵感使在场牌推进1格。", "materials": "结算歌者归档\n弃任意在场Ⅰ级牌", "fee": 3, "track": "精神健康", "points": 2},
+  {"name": "自费唱片", "faction": "歌者", "tier": 2, "price": 4, "top": "", "bottom": "", "effect": "获得金币2。", "materials": "结算歌者归档\n弃在场歌者Ⅰ级牌", "fee": 3, "track": "星际信用", "points": 3},
+  {"name": "备件合作社", "faction": "炉匠", "tier": 2, "price": 4, "top": "", "bottom": "零件", "effect": "获得金币2，可给在场Ⅰ级牌装上1个零件。", "materials": "结算炉匠归档\n再结算任意归档", "fee": 3, "track": "星际信用", "points": 3},
+  {"name": "炉前联营", "faction": "炉匠", "tier": 2, "price": 4, "top": "", "bottom": "", "effect": "获得金币2，可给在场Ⅰ级牌装上1个零件。", "materials": "结算炉匠归档\n弃任意在场Ⅰ级牌", "fee": 3, "track": "星际信用", "points": 2},
+  {"name": "旧城修复队", "faction": "炉匠", "tier": 2, "price": 4, "top": "", "bottom": "头盔", "effect": "获得金币2，可给在场Ⅰ级牌装上1个零件。", "materials": "结算炉匠归档\n弃在场矿工Ⅰ级牌", "fee": 3, "track": "精神健康", "points": 3},
+  {"name": "公共工坊", "faction": "炉匠", "tier": 2, "price": 5, "top": "", "bottom": "", "effect": "获得金币2，可用手中Ⅰ级换下已执行的Ⅰ级。", "materials": "结算炉匠归档\n再结算任意归档", "fee": 3, "track": "精神健康", "points": 3},
+  {"name": "星际集散站", "faction": "掮客", "tier": 2, "price": 5, "top": "", "bottom": "货箱", "effect": "获得金币2，可按行情卖货箱。", "materials": "结算掮客归档\n再结算任意归档", "fee": 3, "track": "星际信用", "points": 3},
+  {"name": "码头夜市", "faction": "掮客", "tier": 2, "price": 4, "top": "", "bottom": "灵感", "effect": "获得金币2，可锁1张市场Ⅰ级待购。", "materials": "结算掮客归档\n弃任意在场Ⅰ级牌", "fee": 3, "track": "精神健康", "points": 2},
+  {"name": "远航补给行", "faction": "掮客", "tier": 2, "price": 4, "top": "", "bottom": "", "effect": "获得金币2，可用手中Ⅰ级换下已执行的Ⅰ级。", "materials": "结算掮客归档\n弃在场炉匠Ⅰ级牌", "fee": 3, "track": "星际信用", "points": 3}
+];
+</script><script>const schools = globalThis.spliceDeliveryArt.schools;
+// Each socket is drawn whole around the SAME trim coordinate, then clipped by
+// the card viewport. A pair reconstructs the emblem, including in monochrome.
+const markers = globalThis.spliceMarkerArt;
+const markerPattern = Object.keys(markers).join('|');
+const iconRuns = new RegExp('(' + '金币\\d+(?:\\.\\d+)?|(?:' + markerPattern + ')\\d*)','gu');
+const countedMarkers = new RegExp('(\\d+)\\s*(?:个|枚|顶|张)?\\s*(' + markerPattern + '|箱)','gu');
+const wrapTokens = new RegExp('(?:否则|改为|额外)?获得金币\\d+(?:\\.\\d+)?|(?:预付|少付|付)?金币\\d+(?:\\.\\d+)?|(?:' + markerPattern + ')\\d*|\\d+(?:\\.\\d+)?(?:张|格|枚|次)?|.','gu');
+const ink = '#242726', paper = '#f5f1e9', cream = '#fff9ec';
+const font = "Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif";
+const measure = document.createElement('canvas').getContext('2d');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+const rect = (x,y,w,h,color) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${color}"/>`;
+function label(x,y,value,size,color=ink,weight=700,anchor='start') {
+  return `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" font-weight="${weight}" text-anchor="${anchor}">${esc(value)}</text>`;
+}
+function width(value,size,weight=700) {
+  measure.font = `${weight} ${size}px ${font}`;
+  return measure.measureText(value).width;
+}
+function moneyText(value) {
+  return value.replace(/(\d+(?:\.\d+)?)元/g,'金币$1')
+    .replace(/多得(?=金币\d)/g,'额外获得')
+    .replace(/改得(?=金币\d)/g,'改为获得')
+    .replace(/(?<!获)得(?=金币\d)/g,'获得');
+}
+function coinWidth(amount,size) {
+  return size*.82 + width(amount,size*.64) + size*.08;
+}
+function coin(x,baseline,amount,size,color,background) {
+  const r=size*.44, cx=x+size*.48, cy=baseline-size*.39;
+  const number=label(x+size*.82,baseline+size*.10,amount,size*.64,color);
+  return `<g aria-label="金币${esc(amount)}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#e8b84e"/>`
+    +rect(cx-r*.49,cy-r*.11,r*.98,r*.22,ink)
+    +`<g stroke="${background}" stroke-width="${size*.065}" paint-order="stroke">${number}</g></g>`;
+}
+function markerGlyph(name,x,y,size) {
+  const {color,path}=markers[name];
+  return `<path aria-label="${name}" transform="translate(${x} ${y}) scale(${size/64})" d="${path}" fill="${color}" fill-rule="evenodd"/>`;
+}
+// Measuring and drawing use the same runs, including their quantity subscripts.
+function inlineLine(value,size,weight,x=0,baseline=0,background=paper,draw=false) {
+  let advance=0, svg='';
+  for (const run of value.split(iconRuns)) {
+    if (!run) continue;
+    const amount=/^金币(\d+(?:\.\d+)?)$/.exec(run);
+    const name=run.slice(0,2);
+    if (amount) {
+      if (draw) svg+=coin(x+advance,baseline,amount[1],size,ink,background);
+      advance+=coinWidth(amount[1],size);
+    } else if (Object.hasOwn(markers,name)) {
+      const count=run.slice(2);
+      if (draw) {
+        svg+=markerGlyph(name,x+advance+size*.57,baseline-size*.38,size*1.16);
+        if (count) svg+=label(x+advance+size*1.01,baseline+size*.10,count,size*.64);
+      }
+      advance+=size*1.15+(count?width(count,size*.64):0);
+    } else {
+      if (draw) svg+=label(x+advance,baseline,run,size,ink,weight);
+      advance+=width(run,size,weight);
+    }
+  }
+  return {advance,svg};
+}
+function wrap(value,size,limit,weight=700) {
+  const text=moneyText(value).replace(countedMarkers,(_,n,mark)=>(mark==='箱'?'货箱':mark)+n).replaceAll('每箱','每货箱');
+  return text.split('\n').flatMap(para => {
+    const lines = [];
+    let line = '';
+    for (const token of para.match(wrapTokens) || []) {
+      if (line && inlineLine(line+token,size,weight).advance > limit && !/^[，。、；：！？）]/.test(token)) {
+        lines.push(line); line = '';
+      }
+      line += token;
+    }
+    if (line) lines.push(line);
+    return lines;
+  });
+}
+function paragraph(value,x,top,w,h,maxSize) {
+  for (let size=maxSize; size>=25; size--) {
+    const lines=wrap(value,size,w), step=Math.round(size*1.53);
+    if (lines.some(s=>inlineLine(s,size,700).advance>w+4) || (lines.length-1)*step+size>h) continue;
+    const baseline=top+(h-(lines.length-1)*step-size)/2+size*.87;
+    return lines.map((s,i)=>inlineLine(s,size,700,x,baseline+i*step,paper,true).svg).join('');
+  }
+  throw Error('文字超出可印区域，请缩短牌文。');
+}
+// In 63 mm trim coordinates, each half occupies 20.8 × 12 mm at the right edge.
+const socketFrame = {left:420, right:628, depth:120, iconSize:202};
+function socket(mark,h,bottom) {
+  if (!mark) return '';
+  const {color}=markers[mark], y=bottom?h:0, sign=bottom?-1:1;
+  const {left,right,depth,iconSize}=socketFrame;
+  const end=y+sign*depth;
+  return `<path d="M${left} ${y}V${end}H${right}V${y}" fill="${cream}" stroke="${color}" stroke-width="3"/>`
+    + markerGlyph(mark,(left+right)/2,y,iconSize);
+}
+function printMaterial(line) {
+  const archive=/^(?:再)?(?:结算|横置)?(矿工|歌者|炉匠|掮客|任意)归档$/.exec(line);
+  if (archive) return {field:false, school:archive[1]};
+  const field=/^(?:弃)?(任意在场|在场(?:矿工|歌者|炉匠|掮客|任意))[ⅠI]级牌$/.exec(line);
+  if (field) return {field:true, school:field[1].replace('在场','')};
+}
+function deliveryCost(card,textX,y,w) {
+  const materials=card.materials.trim().split(/\r?\n/).map(line=>printMaterial(line.trim()));
+  if (materials.length===2 && materials.every(Boolean)) {
+    return {svg:`<g transform="translate(${textX} ${y+69}) scale(1.85)">${globalThis.spliceDeliveryArt.cost(materials,card.fee)}</g>`, rewardY:y+264};
+  }
+  // Preserve free-form recipes imported from a custom studio deck.
+  const cost=card.materials+'\n付金币'+card.fee;
+  let size=37, rows=wrap(cost,size,w-48,600);
+  const fits=()=>rows.length<=6 && rows.every(line=>inlineLine(line,size,600).advance<=w-45);
+  while(size>25 && !fits()) {
+    rows=wrap(cost,--size,w-48,600);
+  }
+  if(!fits()) throw Error('交付材料超出可印区域，请缩短文字。');
+  const step=Math.round(size*1.42), first=y+109;
+  return {svg:rows.map((line,i)=>inlineLine(line,size,600,textX,first+i*step,'#fffcf5',true).svg).join(''),rewardY:first+(rows.length-1)*step+70};
+}
+function delivery(card,y,color) {
+  const x=61, w=508, textX=x+24;
+  const {svg,rewardY}=deliveryCost(card,textX,y,w);
+  const boxHeight=rewardY-y+29;
+  let s=`<g aria-label="可选交付"><rect x="${x}" y="${y}" width="${w}" height="${boxHeight}" rx="6" fill="#fffcf5" stroke="${color}" stroke-width="3"/>`;
+  s+=label(textX,y+46,'可交付',30,color);
+  s+=svg;
+  s+=`<path d="M${textX+6} ${rewardY-39}v23h38m-12-12 12 12-12 12" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="square"/>`;
+  return s+label(textX+65,rewardY,card.track+' +'+card.points,43,color)+'</g>';
+}
+function face(card) {
+  const long=card.tier===2, h=long?1760:880, { ink:color, icon }=schools[card.faction];
+  const titleY=long?735:336, bodyY=titleY+111, foot=h-116;
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 ${h}" font-family="${font}" overflow="hidden" role="img" aria-label="${esc(card.name)}">`;
+  s+=`<rect width="630" height="${h}" rx="26" fill="${color}"/>`;
+  const stripeTop=100, stripeHeight=titleY-stripeTop;
+  s+=rect(39,31,552,foot-31,ink)+rect(39,stripeTop,552,stripeHeight,'#f8f7f2');
+  // Manually clip the diagonal bands to the picture window so SVGs can be
+  // repeated on the same printed sheet without duplicate clip/pattern IDs.
+  s+=`<svg x="39" y="${stripeTop}" width="552" height="${stripeHeight}" overflow="hidden">`;
+  for(let x=-titleY; x<560; x+=126) s+=`<path d="m${x} ${stripeHeight} ${stripeHeight} -${stripeHeight}h58l-${stripeHeight} ${stripeHeight}Z" fill="#b9bcb7"/>`;
+  s+='</svg>';
+  s+=`<path d="M67 29h106v122l-53 25-53-25Z" fill="${color}"/><path transform="translate(88 50) scale(2)" d="${icon}" fill-rule="evenodd" fill="${cream}"/>`;
+  s+=rect(39,bodyY,552,foot-bodyY,paper)+rect(15,titleY,453,111,ink)+rect(468,titleY,123,111,color);
+  let titleSize=68;
+  while(width(card.name,titleSize)>423 && titleSize>29) titleSize--;
+  if(width(card.name,titleSize)>423) throw Error('牌名超出标题栏。');
+  s+=label(34,titleY+76,card.name,titleSize,cream);
+  if (!long && card.progress) s+=label(536,titleY+78,card.progress,65,cream,700,'middle');
+  if(long) {
+    s+=paragraph(card.effect,70,bodyY+40,490,180,40);
+    s+=delivery(card,bodyY+260,color);
+  } else {
+    s+=paragraph(card.effect,70,bodyY+23,490,foot-bodyY-46,card.effect.length<=9?48:39);
+  }
+  s+=rect(15,foot,600,100,ink)+coin(48,foot+68,card.price,58,cream,ink);
+  return s+socket(card.top,h,false)+socket(card.bottom,h,true)+'</svg>';
+}
+</script><script>const el=id=>document.getElementById(id);
+let cards=structuredClone(printDeck), current=Math.max(0,cards.findIndex(c=>c.name==='活接支架'));
+const fields=['name','faction','price','progress','top','bottom','effect','materials','fee','track','points'];
+function options(id,items) {
+  el(id).replaceChildren(...items.map(([v,t])=>new Option(t,v)));
+}
+options('faction',Object.keys(schools).map(v=>[v,v]));
+for(const id of ['top','bottom']) options(id,[['','空边'],...Object.keys(markers).map(v=>[v,v])]);
+options('progress',Array.from({length:10},(_,i)=>[i,i?i+' 格':'常驻']));
+function validate(c) {
+  const num=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
+  const str=s=>typeof s==='string'&&s.trim().length>0;
+  if(![1,2].includes(c.tier)||!Object.hasOwn(schools,c.faction)||!str(c.name)||!str(c.effect)||!num(c.price,0,99)) throw Error('请检查牌名、流派、买价和效果。');
+  if([c.top,c.bottom].some(m=>m!==''&&!Object.hasOwn(markers,m))) throw Error('槽位类型无效。');
+  if(c.tier===1&&!num(c.progress,0,9)) throw Error('归档进度无效。');
+  if(c.tier===2&&(c.top!==''||!str(c.materials)||!num(c.fee,0,99)||!num(c.points,1,10)||!['星际信用','精神健康'].includes(c.track))) throw Error('请检查Ⅱ级交付字段。');
+  return face(c);
+}
+function picks() {
+  options('pick',cards.map((c,i)=>[i,(c.tier===1?'Ⅰ':'Ⅱ')+' · '+c.faction+'　'+c.name]));
+  el('pick').value=current;
+}
+function status(msg,error=false) {
+  el('notice').textContent=msg;el('notice').classList.toggle('error',error);
+}
+function select(i) {
+  current=i;
+  const c=cards[i],long=c.tier===2;
+  for(const key of fields) el(key).value=c[key]??'';
+  el('progressRow').hidden=long; el('axis').hidden=!long; el('top').disabled=long;
+  el('preview').classList.toggle('long',long);el('preview').innerHTML=face(c);
+}
+function edit() {
+  const c={...cards[current]};
+  try {
+    for(const key of fields.filter(k=>Object.hasOwn(c,k))) {
+      if(!el(key).checkValidity()) throw Error('请检查当前字段。');
+      c[key]=typeof c[key]==='number'?Number(el(key).value):el(key).value;
+    }
+    const drawing=validate(c);
+    cards[current]=c;el('preview').innerHTML=drawing;picks();
+    status('修改已应用。保存牌稿可供下次载入。');
+    return true;
+  } catch(e) {status(e.message,true);return false;}
+}
+function dimensions() {
+  const option=el('size').selectedOptions[0];
+  return {w:Number(option.value),h:Number(option.dataset.height)};
+}
+function sheets() {
+  const {w,h}=dimensions(), gap=3;
+  // Allow 6 mm at the sides for crop marks and 12 mm at the ends for the scale.
+  const cols=Math.floor((210-12+gap)/(w+gap)), rows=Math.floor((297-24+gap)/(h+gap));
+  const left=(210-cols*w-(cols-1)*gap)/2, top=(297-rows*h-(rows-1)*gap)/2;
+  const short=cards.filter(c=>c.tier===1),long=cards.filter(c=>c.tier===2), pages=[];
+  while(short.length||long.length) {
+    const placements=[];
+    for(let col=0; col<cols; col++) {
+      let y=top, slots=rows;
+      if(long.length) {
+        placements.push([long.shift(),left+col*(w+gap),y,2*h]);
+        slots-=2;y+=2*h+gap;
+      }
+      for(let n=0;n<slots&&short.length;n++,y+=h+gap) placements.push([short.shift(),left+col*(w+gap),y,h]);
+    }
+    pages.push(placements);
+  }
+  return pages.map((placements,i)=>{
+    const parts=[`<svg xmlns="http://www.w3.org/2000/svg" class="sheet" viewBox="0 0 210 297">`];
+    for(const [c,x,y,height] of placements) {
+      parts.push(face(c).replace('<svg ',`<svg x="${x}" y="${y}" width="${w}" height="${height}" `));
+      for(const [px,dx] of [[x,-1],[x+w,1]]) for(const [py,dy] of [[y,-1],[y+height,1]]) {
+        parts.push(`<path d="M${px+dx*.25} ${py}h${dx*1.1}M${px} ${py+dy*.25}v${dy*1.1}" fill="none" stroke="#444" stroke-width=".13"/>`);
+      }
+    }
+    parts.push(`<path d="M12 288v2m0-1h50m0-1v2" fill="none" stroke="#242726" stroke-width=".2"/>`);
+    parts.push(`<text x="65" y="290" font-family="Arial" font-size="2.6">50 mm</text><text x="198" y="290" text-anchor="end" font-family="Arial" font-size="2.6">A4  /  100%  /  ${i+1}–${pages.length}</text></svg>`);
+    return parts.join('');
+  }).join('');
+}
+function download(blob,name) {
+  const a=document.createElement('a'), url=URL.createObjectURL(blob);
+  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);
+}
+const u32=(n,little=false)=>{const b=new Uint8Array(4);new DataView(b.buffer).setUint32(0,n,little);return b;};
+const crcTable=Uint32Array.from({length:256},(_,i)=>{
+  let n=i;for(let k=0;k<8;k++) n=(n>>>1)^((n&1)?0xedb88320:0);return n;
+});
+function crc(bytes) {
+  let n=0xffffffff;for(const b of bytes)n=(n>>>8)^crcTable[(n^b)&255];return (n^0xffffffff)>>>0;
+}
+async function png(c) {
+  const {w,h}=dimensions(), canvas=document.createElement('canvas');
+  canvas.width=Math.round(w*300/25.4);canvas.height=Math.round(h*c.tier*300/25.4);
+  const img=new Image(),url=URL.createObjectURL(new Blob([face(c).replace('<svg ',`<svg width="${canvas.width}" height="${canvas.height}" preserveAspectRatio="none" `)],{type:'image/svg+xml'}));
+  try {img.src=url;await img.decode();canvas.getContext('2d').drawImage(img,0,0);} finally {URL.revokeObjectURL(url);}
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  const bytes=new Uint8Array(await blob.arrayBuffer());
+  const phys=new Uint8Array([...new TextEncoder().encode('pHYs'),...u32(11811),...u32(11811),1]);
+  const chunks=[bytes.slice(0,33),u32(9),phys,u32(crc(phys))];
+  const view=new DataView(bytes.buffer);
+  for(let i=33;i<bytes.length;) {
+    const end=i+12+view.getUint32(i);
+    if(String.fromCharCode(...bytes.slice(i+4,i+8))!=='pHYs') chunks.push(bytes.slice(i,end));
+    i=end;
+  }
+  return new Blob(chunks,{type:'image/png'});
+}
+// Store PNGs unchanged. ZIP's UTF-8 flag keeps Chinese filenames portable.
+async function zipDeck(deck,onProgress=()=>{}) {
+  const local=[],central=[];let offset=0,dirLength=0;
+  for(const [i,c] of deck.entries()) {
+    const name=new TextEncoder().encode(String(i+1).padStart(2,'0')+'-'+c.name.replace(/[\\/:*?"<>|]/g,'_')+'.png');
+    const data=new Uint8Array(await (await png(c)).arrayBuffer()),sum=crc(data);
+    const record=(isDir)=>{
+      const b=new Uint8Array(isDir?46:30),v=new DataView(b.buffer);
+      v.setUint32(0,isDir?0x02014b50:0x04034b50,true);
+      let p=isDir?6:4;
+      if(isDir)v.setUint16(4,20,true);
+      v.setUint16(p,20,true);v.setUint16(p+2,0x800,true);v.setUint16(p+8,0x21,true);
+      v.setUint32(p+10,sum,true);v.setUint32(p+14,data.length,true);v.setUint32(p+18,data.length,true);v.setUint16(p+22,name.length,true);
+      if(isDir)v.setUint32(42,offset,true);return b;
+    };
+    local.push(record(false),name,data);central.push(record(true),name);
+    dirLength+=46+name.length;offset+=30+name.length+data.length;onProgress(i+1);
+  }
+  const end=new Uint8Array(22),v=new DataView(end.buffer);
+  v.setUint32(0,0x06054b50,true);v.setUint16(8,deck.length,true);v.setUint16(10,deck.length,true);v.setUint32(12,dirLength,true);v.setUint32(16,offset,true);
+  return new Blob([...local,...central,end],{type:'application/zip'});
+}
+picks();select(current);
+for(const key of fields) el(key).addEventListener('input',edit);
+el('pick').onchange=e=>select(Number(e.target.value));
+el('save').onclick=()=>{if(edit())download(new Blob([JSON.stringify(cards,null,2)],{type:'application/json'}),'逃逸计划-拼接牌稿.json');};
+el('load').onclick=()=>el('upload').click();
+el('upload').onchange=async e=>{
+  try {
+    const uploaded=JSON.parse(await e.target.files[0].text());
+    if(!Array.isArray(uploaded)||!uploaded.length)throw Error('牌稿应包含至少一张牌。');
+    // Older editable decks stored the display names in their socket fields.
+    for(const card of uploaded) {
+      for(const field of ['top','bottom','effect','materials']) {
+        if(typeof card?.[field]==='string') card[field]=card[field].replaceAll('支护','头盔').replace(/焊件|转接头/g,'零件');
+      }
+    }
+    uploaded.forEach(validate);cards=uploaded;current=0;picks();select(0);status('已载入 '+cards.length+' 张牌。');
+  } catch(err){status(err.message,true);} finally {e.target.value='';}
+};
+el('one').onclick=async()=>{if(edit())try{download(await png(cards[current]),cards[current].name+'.png');status('本牌 PNG 已导出。');}catch(e){status(e.message,true);}};
+el('all').onclick=async()=>{
+  if(!edit())return;
+  document.querySelector('main').inert=true;
+  try {download(await zipDeck(cards,n=>status('正在生成 '+n+' / '+cards.length)),'逃逸计划-卡面PNG.zip');status('整套 PNG 已导出。');}
+  catch(e){status(e.message,true);}finally{document.querySelector('main').inert=false;}
+};
+window.addEventListener('beforeprint',()=>{el('printing').innerHTML=sheets();});
+el('print').onclick=()=>{if(edit())window.print();};
+</script>
+</html>

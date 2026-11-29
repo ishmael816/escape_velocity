@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逃逸计划 · 拼接卡牌工坊</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9ebe6;color:#232824;font:15px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+header{background:#232824;color:#fff9ec;display:flex;align-items:center;justify-content:space-between;padding:14px max(4vw,18px);gap:16px}h1{font-size:19px;letter-spacing:.05em;margin:0}button,input,select,textarea{font:inherit;color:inherit}button,select,input,textarea{border:1px solid #a2a8a0;border-radius:4px;padding:7px 10px;background:#fffefa}button,select{cursor:pointer}button:hover{border-color:#216f60}button.primary{color:white;background:#216f60;border-color:#216f60}
+main{max-width:1020px;margin:24px auto;display:grid;grid-template-columns:1fr 1fr;border:1px solid #bcc1ba;background:#fbfaf5}
+.proof{background-color:#dce1d9;background-image:radial-gradient(#bac1b6 .8px,transparent 1px);background-size:13px 13px;display:grid;place-items:center;padding:24px;align-content:center}
+#preview{width:min(100%,330px);line-height:0;filter:drop-shadow(0 4px 6px #20282427)}#preview.long{width:min(100%,232px)}#preview svg{width:100%;height:auto}
+.editor{padding:24px;min-width:0;display:grid;gap:15px;align-content:start}.line,.actions{display:flex;gap:10px;align-items:flex-end}.line>label{flex:1;min-width:0}label{display:grid;gap:4px;font-size:13px;color:#414941}input,select,textarea{width:100%;min-width:0;color:#232824}textarea{resize:vertical}fieldset{margin:0;padding:0;border:0;display:grid;gap:10px}[hidden]{display:none!important}
+.actions{flex-wrap:wrap}.notice{margin:0;font-size:13px;color:#43534a;min-height:20px}.error{color:#a32928}#printing{display:none}button:disabled{opacity:.55}hr{width:100%;margin:0;border:0;border-top:1px solid #cdd1c8}
+@media(max-width:650px){main{grid-template-columns:1fr;margin:0}.proof{padding:14px}.editor{padding:16px}#preview{width:186px}#preview.long{width:128px}}
+@page{size:A4 portrait;margin:0}@media print{body{background:white}main,header{display:none}#printing{display:block}.sheet{display:block;width:210mm;height:297mm;break-after:page}.sheet:last-child{break-after:auto}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<header><h1>逃逸计划 · 拼接卡牌工坊</h1></header>
+<main><section class="proof" aria-label="牌面预览"><div id="preview"></div></section>
+<section class="editor" aria-label="卡牌编辑">
+<label>选牌<select id="pick"></select></label><hr>
+<div class="line"><label style="flex:2">牌名<input id="name" maxlength="16" required></label><label>流派<select id="faction"></select></label></div>
+<div class="line"><label>买价（元）<input id="price" type="number" min="0" max="99" required></label><label id="progressRow">归档进度<select id="progress"></select></label></div>
+<div class="line"><label>上槽<select id="top"></select></label><label>下槽<select id="bottom"></select></label></div>
+<label>效果<textarea id="effect" rows="2" required></textarea></label>
+<fieldset id="axis"><label>交付材料<textarea id="materials" rows="2" required></textarea></label>
+<div class="line"><label>交付费<input id="fee" type="number" min="0" max="99" required></label><label>轨道<select id="track"><option>星际信用</option><option>精神健康</option></select></label><label>推进<input id="points" type="number" min="1" max="10" required></label></div></fieldset>
+<hr><label>裁切尺寸<select id="size"><option value="47.25" data-height="66">桌测版 · 47.25 × 66 / 132 mm</option><option value="63" data-height="88">原尺寸 · 63 × 88 / 176 mm</option><option value="53" data-height="74">参考版 · 53 × 74 / 148 mm</option></select></label>
+<div class="actions"><button id="one">本牌 PNG</button><button id="all">整套 PNG</button><button class="primary" id="print">A4 打印 / PDF</button></div>
+<div class="actions"><button id="save">保存牌稿</button><button id="load">载入牌稿</button><input type="file" id="upload" accept=".json" hidden></div>
+<p class="notice" id="notice" role="status">修改后可保存副本。打印请选择实际大小（100%）。</p>
+</section></main><div id="printing"></div>
+<script src="../../src/marker-art.js"></script><script src="../../src/delivery-art.js"></script><script src="../../src/splice-activities.js"></script><script src="deck.js"></script><script src="faces.js"></script><script src="studio.js"></script>
+</html>
